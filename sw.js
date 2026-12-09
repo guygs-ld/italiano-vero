@@ -1,23 +1,37 @@
-// Service worker de Parliamo : met l'appli en cache pour qu'elle marche hors ligne.
-// Après chaque modification de l'appli, change le numéro de version ci-dessous.
-const VERSION = 'parliamo-v1';
+// Service worker de Parliamo.
+// Stratégie « réseau d'abord » : à chaque ouverture avec internet, l'appli télécharge
+// la dernière version publiée (plus besoin de changer de numéro de version).
+// Sans internet, elle s'ouvre depuis le cache.
+const CACHE = 'parliamo-cache';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const TIMEOUT_MS = 4000; // réseau trop lent : on prend la copie en cache
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).catch(() => caches.match('index.html')))
-  );
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  e.respondWith(networkFirst(req));
 });
+
+async function networkFirst(req) {
+  const cache = await caches.open(CACHE);
+  const fromCache = () => cache.match(req, { ignoreSearch: true }).then(r => r || cache.match('index.html'));
+  try {
+    const net = fetch(req.url, { cache: 'no-cache' }); // force la vérification auprès du serveur
+    const res = await Promise.race([
+      net,
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), TIMEOUT_MS))
+    ]);
+    if (res && res.ok) cache.put(req, res.clone());
+    return res;
+  } catch (err) {
+    return fromCache();
+  }
+}

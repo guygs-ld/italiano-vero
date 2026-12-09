@@ -9,7 +9,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 |---|---|
 | `index.html` | L'appli complète (fiches, grammaire, vocabulaire, exercices) |
 | `manifest.webmanifest` | Nom, couleurs et icônes pour l'installation |
-| `sw.js` | Mode hors ligne (mise en cache) |
+| `sw.js` | Mode hors ligne et mises à jour automatiques |
 | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Icônes |
 | `.nojekyll` | Dit à GitHub de servir les fichiers tels quels |
 
@@ -41,12 +41,22 @@ Ouvre l'adresse ci-dessus **une première fois avec internet**.
 L'icône « P » apparaît sur l'écran d'accueil. L'appli s'ouvre en plein écran, sans barre de navigateur,
 et marche ensuite sans connexion.
 
-## 3. Mettre à jour l'appli plus tard
+## 3. Mises à jour automatiques
 
-1. Remplace `index.html` dans le dépôt (bouton **Add file → Upload files**, mêmes noms de fichiers).
-2. Dans `sw.js`, change le numéro de version : `parliamo-v1` → `parliamo-v2`, etc.
-   Sans ça, les téléphones peuvent garder l'ancienne version en cache.
-3. Sur le téléphone, ferme puis rouvre l'appli (parfois deux fois) pour récupérer la nouvelle version.
+L'appli installée vérifie à chaque ouverture (avec internet) s'il existe une version plus récente sur GitHub
+et la télécharge toute seule. **Il n'y a plus de numéro de version à changer ni de réinstallation à faire.**
+Sans internet, elle s'ouvre avec la dernière version enregistrée.
+
+Pour publier une nouvelle version, il suffit que `index.html` soit mis à jour dans le dépôt GitHub.
+Trois façons de le faire, de la plus simple à la plus manuelle :
+
+1. **Claude Code (appli Mac)** : clone le dépôt sur ton ordinateur (`git clone`), ouvre le dossier dans Claude Code
+   et demande par exemple « ajoute 50 mots de vocabulaire, puis publie ». Claude Code modifie `index.html`
+   et fait le `git push` ; GitHub Pages republie en une à deux minutes, et le téléphone suit.
+2. **Connecteur GitHub dans Claude** (si ton compte en propose un dans Paramètres → Connecteurs) :
+   Claude peut alors envoyer les fichiers directement depuis la discussion.
+3. **À la main** : sur la page du dépôt, **Add file → Upload files**, glisse le nouvel `index.html` (même nom,
+   il remplace l'ancien) → **Commit changes**.
 
 ## À savoir
 
