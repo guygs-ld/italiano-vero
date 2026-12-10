@@ -64,6 +64,16 @@ function wotdKeys(gs,ans){
  return ks;
 }
 
+// Indice au clavier : à partir du 3e essai, une lettre du mot pas encore trouvée est surlignée ;
+// à partir du 4e essai, deux. Toujours les mêmes lettres pour un mot donné.
+function wotdHints(st,ks){
+ const n=st.g.length>=3?2:st.g.length>=2?1:0;if(!n)return new Set();
+ const ls=[...new Set(st.w.split(''))].filter(c=>!ks[c]);
+ let h=0;for(const c of st.w)h=(h*31+c.charCodeAt(0))>>>0;
+ ls.sort((a,b)=>((a.charCodeAt(0)*h)%97)-((b.charCodeAt(0)*h)%97));
+ return new Set(ls.slice(0,n));
+}
+
 function motDuJour(){
  const st=wotdState(),ans=st.w,done=wotdDone(st),rev=WREV;WREV=-1;
  const pop=WPOP;WPOP=-1;
@@ -75,6 +85,7 @@ function motDuJour(){
  const cur=fixed.slice();free.forEach((p,j)=>cur[p]=WCUR[j]||'');
  // Les touches ne prennent leur couleur qu’une fois les cases retournées.
  const ks=wotdKeys(st.g,ans),ksPrev=rev>=0?wotdKeys(st.g.slice(0,-1),ans):ks;
+ const hints=done?new Set():wotdHints(st,ks);
  const rows=[];
  for(let r=0;r<WT;r++){
   if(r<st.g.length){const sc=wotdScore(st.g[r],ans);rows.push(st.g[r].split('').map((c,i)=>`<span class="wc ${sc[i]}${r===rev?' rev':''}" style="--i:${i}">${c}</span>`).join(''))}
@@ -85,7 +96,7 @@ function motDuJour(){
  const KB=['qwertyuiop','asdfghjkl','⏎zxcvbnm⌫'];
  const key=k=>k==='⏎'?`<button class="key wide" data-k="enter" aria-label="Valider">${ic('enter')}</button>`
   :k==='⌫'?`<button class="key wide" data-k="back" aria-label="Effacer">${ic('back')}</button>`
-  :`<button class="key ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}" data-k="${k}">${k}</button>`;
+  :`<button class="key ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}${hints.has(k)?' hint':''}" data-k="${k}"${hints.has(k)?' aria-label="'+k+', indice : cette lettre est dans le mot"':''}>${k}</button>`;
  const kb=done?'':`<div class="kb">${KB.map(r=>`<div class="kr">${r.split('').map(key).join('')}</div>`).join('')}</div>`;
  const hint=e?`<span class="whint" aria-label="Indice : catégorie ${WC[e[3]].n}">${ic(IC[e[3]]||'help')}${WC[e[3]].n}</span>`:'';
  const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p><strong>${wotdWon(st)?`Trovato ! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}${WOTD_ILLIMITE?`<div class="row end"><button class="go" id="wn">${ic('refresh')}Mot suivant</button></div>`:'<p class="def note">Un nouveau mot t’attend demain.</p>'}</div>`:'';

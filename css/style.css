@@ -217,9 +217,13 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 
 /* ---------- Mot du jour ---------- */
 /* Taille des cases calculée sur la hauteur de l’écran : tout tient sans faire défiler. */
-.wcard{--cs:clamp(34px,calc((100vh - 470px) / 5),52px);--kh:50px;padding-top:12px}
-@supports (height:100svh){.wcard{--cs:clamp(34px,calc((100svh - 470px) / 5),52px)}}
-@media (max-height:700px){.wcard{--kh:44px}}
+.wcard{--vh:100vh;--cs:clamp(34px,calc((var(--vh) - 470px) / 5),58px);--kh:clamp(44px,calc((var(--vh) - 5 * var(--cs) - 300px) / 3),66px);padding-top:12px;display:flex;flex-direction:column}
+@supports (height:100svh){.wcard{--vh:100svh}}
+/* Sur téléphone, la carte occupe toute la hauteur libre : le clavier se cale en bas, juste au-dessus des onglets. */
+@media (max-width:520px){
+ main:has(.wcard){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .wcard{min-height:calc(var(--vh) - 156px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin-bottom:0}}
+@media (min-width:521px){.wcard{--cs:clamp(34px,calc((var(--vh) - 540px) / 5),58px);--kh:clamp(44px,calc((var(--vh) - 5 * var(--cs) - 380px) / 3),60px)}}
 .wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .wtop h2{margin:0;flex:1;min-width:0}
 .whint{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--hl);color:var(--accent);font:600 .78rem/1.2 var(--sans);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -252,15 +256,20 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 .wg.small{justify-content:start;gap:4px;perspective:none}
 .wr.mini{grid-template-columns:repeat(5,16px);gap:3px}
 .wr.mini .wc{height:16px;border-radius:3px;border-width:0}
-.kb{display:grid;gap:6px;margin-top:12px;user-select:none;-webkit-user-select:none}
-.kr{display:flex;gap:4px;justify-content:center}
-.key{flex:1;max-width:40px;height:var(--kh,50px);border:0;border-radius:6px;background:var(--surface-2);color:var(--ink);font:600 1rem/1 var(--sans);text-transform:uppercase;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
-.key.wide{max-width:60px;flex:1.5}
+.kb{display:grid;gap:6px;margin-top:auto;padding-top:12px;user-select:none;-webkit-user-select:none}
+.kr{display:flex;gap:5px;justify-content:center}
+.key{flex:1;min-width:0;max-width:64px;height:var(--kh,50px);border:0;border-radius:6px;background:var(--surface-2);color:var(--ink);font:600 1rem/1 var(--sans);text-transform:uppercase;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.key.wide{max-width:96px;flex:1.6}
+.key{font-size:1.1rem}.key svg.i{width:22px;height:22px}
 .key.gn{background:#5a9a4f;color:#fff}.key.ye{background:#c9a227;color:#fff}.key.gr{background:#8a8d93;color:#fff;opacity:.75}
 /* Une touche ne change de couleur qu’après la révélation des cases. */
 .key.late{animation:wKeyLate 1.55s step-end}
 @keyframes wKeyLate{0%{background:var(--surface-2);color:var(--ink);opacity:1}100%{background:var(--surface-2);color:var(--ink);opacity:1}}
-@media (max-width:380px){.key{font-size:.9rem}}
+/* Indice : lettre du mot surlignée sur le clavier, avec une lueur qui pulse doucement. */
+.key.hint{background:var(--hl);color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);animation:wHint 1.8s ease-in-out infinite}
+.key.hint.late{animation:wKeyLate 1.55s step-end,wHint 1.8s ease-in-out 1.55s infinite}
+@keyframes wHint{0%,100%{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 0 transparent}50%{box-shadow:inset 0 0 0 2px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}}
+@media (max-width:380px){.key{font-size:1rem}}
 
 /* ---------- Mobile ---------- */
 @media (max-width:520px){
