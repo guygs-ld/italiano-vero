@@ -101,13 +101,17 @@ details .tw{margin:6px 0 8px}
 .star{font-size:1.2rem}.star[aria-pressed="true"]{color:var(--lemon)}
 .spk:hover,.star:hover{background:var(--th)}
 .tools{margin-left:auto;display:flex;gap:2px;align-items:center;flex:none}
-.tile{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;cursor:pointer;display:block;box-shadow:var(--sh)}
-.tile strong{display:block;font-family:var(--serif);font-size:1.12rem}.tile span{color:var(--mute);font-size:.9rem}
-.in.ta{width:100%;min-height:170px;resize:vertical;margin-top:12px;line-height:1.5;display:block}
-.kw{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;margin:3px 4px 0 0;border:1px solid}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;display:block;box-shadow:var(--sh)}
+.tile strong{display:block;font-family:var(--serif);font-size:1rem;line-height:1.25}.tile span{color:var(--mute);font-size:.76rem;line-height:1.3;display:block;margin-top:2px}
+.in.ta{width:100%;min-height:96px;resize:vertical;margin-top:8px;line-height:1.45;display:block;padding:10px 12px}
+.kw{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.78rem;margin:2px 3px 0 0;border:1px solid var(--line)}
 .kw.ok{background:var(--basil-bg);border-color:var(--basil);color:var(--basil)}
 .kw.ko{background:var(--coral-bg);border-color:var(--coral);color:var(--coral)}
-.rs{padding:12px 0;border-top:1px solid var(--line)}.rs .fr{color:var(--mute);font-size:.93rem}.rs .it{font-weight:600;color:var(--sea)}
+.rs{padding:7px 0;border-top:1px solid var(--line);line-height:1.4}.rs .it{font-weight:600;color:var(--sea);font-size:.95rem}
+.card.rd{padding:14px}.rh{display:flex;align-items:center;gap:10px;margin-bottom:8px}.rh h2{margin:0;font-size:1.15rem}
+.rtx{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--lemon);background:var(--hl);border-radius:0 10px 10px 0;font-size:.95rem;line-height:1.5}
+.go.sm,.ghost.sm{padding:8px 16px;font-size:.92rem;border-radius:12px}.rd .row{margin-top:8px;gap:8px}.rd details.vb{margin:0}.rd details.vb summary{padding:6px 10px;font-size:.88rem}.gl{padding:6px 10px 8px}.leg{margin:10px 0 2px;font-size:.78rem;color:var(--mute)}
 details.vb .sb{padding:6px 6px 10px}details.vb{margin:6px 0}details.vb summary{font-weight:600;padding:10px 12px}
 #pw .chips{margin:0 0 8px;gap:6px}
 #pw .chip{padding:5px 11px;font-size:.82rem}
@@ -139,7 +143,7 @@ details.vb .sb{padding:6px 6px 10px}details.vb{margin:6px 0}details.vb summary{f
 <section id="view"></section>
 </main>
 <script>
-const APP_BUILD="2026-12-10.5";
+const APP_BUILD="2026-12-10.6";
 const Q={
 passato:[
 {q:"Ieri sera io ___ al cinema.",o:["sono andato","andavo","ho andato"],a:0,e:"Andare se conjugue avec essere, et c’est un événement précis : passato prossimo.",x:"Ieri sera sono andato al cinema."},
@@ -1054,7 +1058,7 @@ function quizHome(){
  let body="";
  if(QS==="q")body=`<div class="card"><h2>Questions de grammaire</h2><p class="def">Des questions à l’infini, sur le thème de ton choix.</p><p class="lbl">Thème</p><div class="chips" id="ch">${Object.keys(CATS).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${CATS[k]}</button>`).join("")}</div><p class="lbl">Format</p>${chips([["qcm","Choix multiple"],["write","Écrire la réponse"],["mix","Mixte"]],"m",QM)}<button class="go wide" id="gs">Commencer</button></div>`;
  else if(QS==="c")body=`<div class="card"><h2>Tableau de conjugaison</h2><p class="def">Un verbe, un temps : remplis les cases vides du tableau.</p><p class="lbl">Temps</p>${chips([["all","Tous les temps"],["pres","Présent"],["imp","Imparfait"],["fut","Futur"],["pc","Passé composé"]],"cj",CT)}<button class="go wide" id="gc">Commencer le tableau</button></div>`;
- else if(QS==="r")body=RS.i===null?`<div class="card"><h2>Rédaction</h2><p class="def">Je te donne un texte en français : traduis-le toi-même en italien, puis compare avec la proposition.</p></div>${RED.map((t,i)=>`<button class="tile" data-r="${i}"><strong>${t.t}</strong><span>${t.m} · ${t.s.length} phrases</span></button>`).join("")}`:"";
+ else if(QS==="r")body=RS.i===null?`<p class="def" style="margin:0 0 10px">Choisis un texte français, traduis-le en italien, puis compare.</p><div class="tiles">${RED.map((t,i)=>`<button class="tile" data-r="${i}"><strong>${t.t}</strong><span>${t.m}</span></button>`).join("")}</div>`:"";
  else body=`<div class="card" id="pw"></div>`;
  V.innerHTML=seg+body;
  V.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{QS=b.dataset.s;quizHome()});
@@ -1063,13 +1067,13 @@ function quizHome(){
  V.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;quizHome()});V.querySelectorAll(".chip[data-m]").forEach(b=>b.onclick=()=>{QM=b.dataset.m;quizHome()});V.querySelectorAll(".chip[data-cj]").forEach(b=>b.onclick=()=>{CT=b.dataset.cj;quizHome()});
  if($("#gs"))$("#gs").onclick=startQuiz;if($("#gc"))$("#gc").onclick=conj}
 function redac(i){
- const t=RED[i],sg=quizSeg();
- V.innerHTML=sg+`<button class="ghost" id="rb" style="margin-bottom:12px">← Tous les textes</button><div class="card"><h2>${t.t}</h2><p class="def">${t.m}</p><div class="rule"><b>Texte à traduire en italien</b><p style="margin:4px 0 0">${t.s.map(x=>x[0]).join(" ")}</p></div><details class="vb"><summary>Aide : vocabulaire utile</summary><div class="sb">${T(["Français","Italien"],t.g)}</div></details><textarea class="in ta" id="rt" placeholder="Écris ta traduction en italien ici…" spellcheck="false" autocapitalize="none" autocorrect="off" aria-label="Ta traduction"></textarea><div class="row"><button class="go" id="rv">Vérifier</button><button class="ghost" id="rx">Effacer</button></div><div id="rr"></div></div>`;
+ const t=RED[i];
+ V.innerHTML=quizSeg()+`<div class="card rd"><div class="rh"><button class="ghost sm" id="rb" aria-label="Tous les textes">←</button><h2>${t.t}</h2></div><p class="rtx">${t.s.map(x=>x[0]).join(" ")}</p><details class="vb"><summary>Aide : vocabulaire</summary><div class="sb gl">${t.g.map(g=>`<span class="kw">${g[0]} → <b>${g[1]}</b></span>`).join("")}</div></details><textarea class="in ta" id="rt" rows="4" placeholder="Ta traduction en italien…" spellcheck="false" autocapitalize="none" autocorrect="off" aria-label="Ta traduction"></textarea><div class="row"><button class="go sm" id="rv">Vérifier</button><button class="ghost sm" id="rx">Effacer</button></div><div id="rr"></div></div>`;
  wireSeg();$("#rb").onclick=()=>{RS.i=null;quizHome()};
  const ta=$("#rt");ta.value=RS.d[i]||"";ta.oninput=()=>{RS.d[i]=ta.value};
  $("#rx").onclick=()=>{ta.value="";RS.d[i]="";$("#rr").innerHTML=""};
- $("#rv").onclick=()=>{const nt=" "+norm(ta.value)+" ";if(!ta.value.trim()){$("#rr").innerHTML=`<p class="def" style="margin-top:12px">Écris d’abord ta traduction.</p>`;return}
-  $("#rr").innerHTML=`<h3>Proposition et vérification</h3><p class="def">Plusieurs traductions sont possibles. Les ✓ indiquent les mots ou expressions attendus que tu as utilisés ; les ✗ ceux qui manquent dans ton texte (ils peuvent être remplacés par un synonyme correct).</p>`+t.s.map(x=>`<div class="rs"><div class="fr">${x[0]}</div><div class="it">${x[1]} ${spk(x[1])}</div><div>${x[2].map(k=>{const alts=k.split("|"),ok=alts.some(a=>nt.includes(norm(a)));return `<span class="kw ${ok?"ok":"ko"}">${ok?"✓":"✗"} ${alts[0]}</span>`}).join("")}</div></div>`).join("")}};
+ $("#rv").onclick=()=>{const nt=" "+norm(ta.value)+" ";if(!ta.value.trim()){$("#rr").innerHTML=`<p class="def" style="margin:10px 0 0">Écris d’abord ta traduction.</p>`;return}
+  $("#rr").innerHTML=`<p class="leg">✓ trouvé · ✗ manquant (un synonyme correct est possible)</p>`+t.s.map(x=>`<div class="rs"><div class="it">${x[1]} ${spk(x[1])}</div><div>${x[2].map(k=>{const alts=k.split("|"),ok=alts.some(a=>nt.includes(norm(a)));return `<span class="kw ${ok?"ok":"ko"}">${ok?"✓":"✗"} ${alts[0]}</span>`}).join("")}</div></div>`).join("")}};
 function quizSeg(){return `<div class="seg" role="tablist">${[["q","❓","Questions"],["c","🧩","Conjugaison"],["v","🃏","Cartes"],["r","✍️","Rédaction"]].map(m=>`<button role="tab" data-s="${m[0]}" aria-selected="${QS===m[0]}"><i>${m[1]}</i>${m[2]}</button>`).join("")}</div>`}
 function wireSeg(){V.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{QS=b.dataset.s;quizHome()})}
 let CT='all';
@@ -1205,12 +1209,10 @@ const IRR=['essere','avere','andare','fare','venire','uscire','dire','volere','p
 const TN=[['pres','Présent'],['imp','Imparfait'],['fut','Futur'],['pc','Passé composé']];
 function verbSheets(){
  const vs=IRR.map(n=>CJ.find(v=>v.inf===n)).filter(Boolean).sort((a,b)=>a.inf.localeCompare(b.inf,'it'));
- return `<input class="in" id="vsr" placeholder="Chercher un verbe…" aria-label="Chercher un verbe" style="width:100%;margin:8px 0 6px"><div id="vfl">${vs.map(v=>{const F=TN.map(t=>cjForms(v,t[0]));return `<details class="vb"><summary><span><b>${v.inf}</b> · ${v.fr}</span><span class="tools">${spk(v.inf)}</span></summary><div class="sb">${T([''].concat(TN.map(t=>t[1])),['io','tu','lui / lei','noi','voi','loro'].map((p,i)=>[p].concat(F.map(f=>f[i].show))))}</div></details>`}).join('')}</div>`}
-const GF={q:'',f:false};
-function applyG(){const n=norm(GF.q);let c=0;V.querySelectorAll('details.sec').forEach(d=>{const t=d.querySelector('h2').textContent;if(d._n===undefined)d._n=norm(d.textContent);const ok=(!n||d._n.includes(n))&&(!GF.f||S.fav.g.includes(t));d.hidden=!ok;if(ok){c++;if(n){if(!d.open)d._so=true;d.open=true}else if(d._so){d.open=false;d._so=false}}});$('#gnone').hidden=c>0}
+ return `<div id="vfl" style="margin-top:6px">${vs.map(v=>{const F=TN.map(t=>cjForms(v,t[0]));return `<details class="vb"><summary><span><b>${v.inf}</b> · ${v.fr}</span><span class="tools">${spk(v.inf)}</span></summary><div class="sb">${T([''].concat(TN.map(t=>t[1])),['io','tu','lui / lei','noi','voi','loro'].map((p,i)=>[p].concat(F.map(f=>f[i].show))))}</div></details>`}).join('')}</div>`}
 function grammar(){
- const sec=(t,d,b)=>`<details class="card sec"><summary><h2>${t}</h2><span class="tools">${star("g",t)}</span></summary><div class="sb"><p class="def">${d}</p>${GX[t]||""}${exs(t,b)}</div></details>`;
- V.innerHTML=`<div class="row" style="margin:0 0 14px"><input class="in" id="gq" placeholder="Chercher dans la grammaire…" aria-label="Chercher dans la grammaire"><button class="chip" id="gf" aria-pressed="${GF.f}">⭐ Favoris</button></div>`+
+ const sec=(t,d,b)=>`<details class="card sec"><summary><h2>${t}</h2></summary><div class="sb"><p class="def">${d}</p>${GX[t]||""}${exs(t,b)}</div></details>`;
+ V.innerHTML=
  sec("Presente","Action habituelle, action en cours, vérité générale, ou futur proche.",
   "<h3>Verbes réguliers</h3>"+T(["","-are : parlare","-ere : vendere","-ire : dormire","-ire (-isc) : finire"],[["io","parlo","vendo","dormo","finisco"],["tu","parli","vendi","dormi","finisci"],["lui / lei","parla","vende","dorme","finisce"],["noi","parliamo","vendiamo","dormiamo","finiamo"],["voi","parlate","vendete","dormite","finite"],["loro","parlano","vendono","dormono","finiscono"]])+
   "<h3>Irréguliers très fréquents</h3>"+T(["Verbe","io","tu","lui / lei","noi","voi","loro"],[["essere","sono","sei","è","siamo","siete","sono"],["avere","ho","hai","ha","abbiamo","avete","hanno"],["andare","vado","vai","va","andiamo","andate","vanno"],["fare","faccio","fai","fa","facciamo","fate","fanno"],["venire","vengo","vieni","viene","veniamo","venite","vengono"],["volere","voglio","vuoi","vuole","vogliamo","volete","vogliono"],["dire","dico","dici","dice","diciamo","dite","dicono"]])+
@@ -1264,10 +1266,7 @@ function grammar(){
   '<h3>De 0 à 21</h3>'+T(['Nombre','Italien','Nombre','Italien'],[['0','zero','11','undici'],['1','uno','12','dodici'],['2','due','13','tredici'],['3','tre','14','quattordici'],['4','quattro','15','quindici'],['5','cinque','16','sedici'],['6','sei','17','diciassette'],['7','sette','18','diciotto'],['8','otto','19','diciannove'],['9','nove','20','venti'],['10','dieci','21','ventuno']])+
   '<h3>Les dizaines, cent, mille</h3>'+T(['Nombre','Italien','Nombre','Italien'],[['30','trenta','70','settanta'],['40','quaranta','80','ottanta'],['50','cinquanta','90','novanta'],['60','sessanta','100','cento'],['1000','mille','2000','duemila']])+
   '<h3>Former un nombre</h3>'+T(['Règle','Exemple'],[['Dizaine + unité, collées','trenta + due = trentadue (32)'],['La voyelle finale tombe devant uno et otto','ventuno (21), ventotto (28)'],['Tre final prend un accent','ventitré (23)'],['Mille devient mila au pluriel','tremila (3000)']])+
-  '<h3>Emplois</h3>'+T(['Emploi','Exemple','Français'],[['Âge','Ho ventitré anni.','J’ai 23 ans.'],['Prix','Costa quarantacinque euro.','Ça coûte 45 euros.'],['Heure','Sono le otto.','Il est huit heures.']]))+`<p class="def" id="gnone" hidden>Aucun résultat.</p>`;
- $('#gq').oninput=e=>{GF.q=e.target.value;applyG()};$('#gf').onclick=e=>{GF.f=!GF.f;e.currentTarget.setAttribute('aria-pressed',GF.f);applyG()};
- const vs=$('#vsr');if(vs)vs.oninput=e=>{const n=norm(e.target.value);V.querySelectorAll('#vfl details').forEach(d=>{d.hidden=!!n&&!norm(d.textContent).includes(n)})};
- applyG()
+  '<h3>Emplois</h3>'+T(['Emploi','Exemple','Français'],[['Âge','Ho ventitré anni.','J’ai 23 ans.'],['Prix','Costa quarantacinque euro.','Ça coûte 45 euros.'],['Heure','Sono le otto.','Il est huit heures.']]));
 }
 (()=>{
 const NEW={aggettivi:['Adjectifs',1],professioni:['Métiers'],fruttaverdura:['Fruits et légumes'],sport:['Sport'],banca:['Banque et administration'],hotel:['Hôtel'],feste:['Fêtes et traditions'],bricolage:['Bricolage et outils']};
