@@ -3,7 +3,32 @@
 // la dernière version publiée (plus besoin de changer de numéro de version).
 // Sans internet, elle s'ouvre depuis le cache.
 const CACHE = 'parliamo-cache';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/style.css',
+  'js/utils.js',
+  'js/donnees/questions.js',
+  'js/donnees/vocabulaire.js',
+  'js/donnees/conjugaison.js',
+  'js/donnees/grammaire.js',
+  'js/donnees/redaction.js',
+  'js/app.js',
+  'js/grammaire.js',
+  'js/vocabulaire.js',
+  'js/entrainement.js',
+  'js/revision.js',
+  'js/dictee.js',
+  'js/motdujour.js',
+  'js/session.js',
+  'js/sauvegarde.js',
+  'js/demarrage.js',
+  'icon-192.png',
+  'icon-512.png',
+  'icon-maskable-512.png',
+  'apple-touch-icon.png'
+];
 const TIMEOUT_MS = 4000; // réseau trop lent : on prend la copie en cache
 
 self.addEventListener('install', e => {

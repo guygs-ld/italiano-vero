@@ -7,10 +7,26 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | L'appli complète : 3 onglets (Grammaire, Vocabulaire, S'entraîner) |
+| `index.html` | La page : en-tête, 4 onglets (Aujourd'hui, Grammaire, Vocabulaire, S'entraîner), numéro de version |
+| `css/style.css` | Toute la mise en forme (thème clair et sombre) |
+| `js/utils.js` | Outils communs : texte, dates, icônes |
+| `js/app.js` | Cœur : progression enregistrée, thème, audio, favoris, onglets, mises à jour |
+| `js/grammaire.js` | Onglet Grammaire |
+| `js/vocabulaire.js` | Onglet Vocabulaire, pluriels automatiques, cartes |
+| `js/entrainement.js` | Onglet S'entraîner : questions, conjugaison, rédaction |
+| `js/revision.js` | Révision espacée des mots |
+| `js/dictee.js` | Dictée |
+| `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |
+| `js/session.js` | Onglet Aujourd'hui et session du jour |
+| `js/sauvegarde.js` | Télécharger et restaurer la progression |
+| `js/demarrage.js` | Lance l'appli (chargé en dernier) |
+| `js/donnees/*.js` | Contenu seul : questions, vocabulaire, conjugaisons, fiches de grammaire, textes de rédaction |
 | `manifest.webmanifest` | Nom, couleurs et icônes pour l'installation |
-| `sw.js` | Mode hors ligne (réseau d'abord, cache en secours) |
+| `sw.js` | Mode hors ligne (réseau d'abord, cache en secours) ; liste de tous les fichiers à garder |
 | `icon-*.png`, `apple-touch-icon.png` | Icônes |
+
+Les fichiers `js/` sont chargés dans l'ordre de `index.html` et partagent les mêmes variables.
+Un nouveau fichier doit être ajouté à la fois dans `index.html` et dans la liste `FILES` de `sw.js`.
 
 ## Règles de l'appli
 
@@ -18,8 +34,17 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 - Dans l'onglet Vocabulaire, les mots de chaque catégorie sont **toujours rangés par ordre alphabétique**
   (sans tenir compte de l'article ni des accents). Le tri est fait automatiquement : un nouveau mot ajouté
   n'importe où dans les données est classé tout seul.
-- Fonctions : grammaire (recherche, favoris ⭐, fiches de verbes irréguliers, prépositions articulées), vocabulaire (favoris, mots à revoir), S'entraîner (questions, conjugaison, cartes, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
-- Pas de points ni de records ; exercices illimités ; tout en français, niveau B1.
+- **Pas de système de progression façon Duolingo** : ni points, ni séries de jours, ni records. Exercices illimités ; tout en français, niveau B1.
+
+## Fonctions
+
+- **Aujourd'hui** : session du jour (mots à réviser, 4 mots nouveaux, 3 questions de grammaire, une dictée) et mot du jour.
+- **Révision espacée** : un mot réussi revient après 1, 3, 7, 21, 60 puis 120 jours ; un mot raté revient le jour même.
+  Les cartes de vocabulaire et la session du jour l'alimentent ; « À réviser aujourd'hui » dans les cartes.
+- **Dictée** : écouter une phrase (vitesse normale ou lente), l'écrire, correction mot à mot (vert juste, jaune accent, rouge faux).
+- **Mot du jour** : un mot de 5 lettres tiré du vocabulaire, le même pour toute la journée ; vert, jaune, gris ; les lettres vertes restent en place.
+- **Sauvegarde** (bouton en haut à gauche) : télécharger un fichier de sauvegarde et le restaurer plus tard.
+- Grammaire (fiches, verbes irréguliers), vocabulaire (favoris ⭐, recherche), S'entraîner (questions, conjugaison, cartes, dictée, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
 
 ## Installer sur le téléphone
 
