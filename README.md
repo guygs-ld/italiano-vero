@@ -20,13 +20,16 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/session.js` | Onglet Aujourd'hui et session du jour |
 | `js/sauvegarde.js` | Télécharger et restaurer la progression |
 | `js/demarrage.js` | Lance l'appli (chargé en dernier) |
-| `js/donnees/*.js` | Contenu seul : questions, vocabulaire, conjugaisons, fiches de grammaire, textes de rédaction |
+| `js/donnees/*.js` | Contenu seul : questions, vocabulaire (une ligne par mot), conjugaisons, fiches de grammaire, textes de rédaction |
 | `manifest.webmanifest` | Nom, couleurs et icônes pour l'installation |
-| `sw.js` | Mode hors ligne (réseau d'abord, cache en secours) ; liste de tous les fichiers à garder |
+| `sw.js` | Ouverture instantanée et hors ligne : fichiers servis depuis le téléphone, seule la page vérifie le réseau |
+| `outils/version.py` | Nouveau numéro de version (à lancer avant chaque publication) |
+| `outils/verifier.py` | Vérification des données et test complet dans un navigateur |
+| `CLAUDE.md` | Guide du code pour Claude |
 | `icon-*.png`, `apple-touch-icon.png` | Icônes |
 
 Les fichiers `js/` sont chargés dans l'ordre de `index.html` et partagent les mêmes variables.
-Un nouveau fichier doit être ajouté à la fois dans `index.html` et dans la liste `FILES` de `sw.js`.
+Un nouveau fichier s'ajoute seulement dans `index.html` ; `outils/version.py` lui donne son numéro de version.
 
 ## Règles de l'appli
 

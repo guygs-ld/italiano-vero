@@ -1,62 +1,73 @@
-// Service worker de Promemoria.
-// Stratégie « réseau d'abord » : à chaque ouverture avec internet, l'appli télécharge
-// la dernière version publiée (plus besoin de changer de numéro de version).
-// Sans internet, elle s'ouvre depuis le cache.
-const CACHE = 'parliamo-cache';
-const FILES = [
-  './',
-  'index.html',
-  'manifest.webmanifest',
-  'css/style.css',
-  'js/utils.js',
-  'js/donnees/questions.js',
-  'js/donnees/vocabulaire.js',
-  'js/donnees/conjugaison.js',
-  'js/donnees/grammaire.js',
-  'js/donnees/redaction.js',
-  'js/app.js',
-  'js/grammaire.js',
-  'js/vocabulaire.js',
-  'js/entrainement.js',
-  'js/revision.js',
-  'js/dictee.js',
-  'js/motdujour.js',
-  'js/session.js',
-  'js/sauvegarde.js',
-  'js/demarrage.js',
-  'icon-192.png',
-  'icon-512.png',
-  'icon-maskable-512.png',
-  'apple-touch-icon.png'
-];
-const TIMEOUT_MS = 4000; // réseau trop lent : on prend la copie en cache
+// Service worker de Promemoria : ouverture instantanée et fonctionnement hors ligne.
+//
+// - La page (index.html) : réseau d’abord, pour voir tout de suite une nouvelle version ;
+//   si le réseau ne répond pas en 2,5 s ou est absent, la copie enregistrée est utilisée.
+// - Les autres fichiers (CSS, JS, icônes) : copie enregistrée d’abord, donc aucun téléchargement.
+//   index.html les appelle avec ?v=<numéro de version> : à chaque publication, les adresses changent
+//   et les nouveaux fichiers sont téléchargés une seule fois ; les anciennes copies sont supprimées.
+// Ce fichier n’a pas besoin d’être modifié quand on ajoute un fichier à l’appli.
+const CACHE = 'promemoria-v2';
+const PAGE_TIMEOUT = 2500;
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // Enregistre la page et tous les fichiers qu’elle appelle, pour un premier usage hors ligne.
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    const res = await fetch('index.html', { cache: 'no-store' });
+    if (res.ok) {
+      const html = await res.clone().text();
+      await cache.put('index.html', res);
+      const urls = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css|png|webmanifest)(?:\?v=[^"]*)?)"/g)].map(m => m[1]);
+      await Promise.all(urls.map(u => cache.add(u).catch(() => {})));
+    }
+    self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  e.respondWith(networkFirst(req));
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  e.respondWith(isPage ? page(req) : asset(req, url));
 });
 
-async function networkFirst(req) {
+async function page(req) {
   const cache = await caches.open(CACHE);
-  const fromCache = () => cache.match(req, { ignoreSearch: true }).then(r => r || cache.match('index.html'));
   try {
-    const net = fetch(req.url, { cache: 'no-cache' }); // force la vérification auprès du serveur
     const res = await Promise.race([
-      net,
-      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), TIMEOUT_MS))
+      fetch(req.url, { cache: 'no-store' }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), PAGE_TIMEOUT))
     ]);
-    if (res && res.ok) cache.put(req, res.clone());
+    if (res && res.ok) cache.put('index.html', res.clone());
     return res;
   } catch (err) {
-    return fromCache();
+    return (await cache.match('index.html')) || Response.error();
+  }
+}
+
+async function asset(req, url) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (res && res.ok) {
+      await cache.put(req, res.clone());
+      // Supprime les anciennes versions du même fichier.
+      for (const k of await cache.keys()) {
+        const u = new URL(k.url);
+        if (u.pathname === url.pathname && u.search !== url.search) cache.delete(k);
+      }
+    }
+    return res;
+  } catch (err) {
+    return (await cache.match(req, { ignoreSearch: true })) || Response.error();
   }
 }

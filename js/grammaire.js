@@ -2,9 +2,13 @@
 function verbSheets(){
  const vs=IRR.map(n=>CJ.find(v=>v.inf===n)).filter(Boolean).sort((a,b)=>a.inf.localeCompare(b.inf,'it'));
  return `<div id="vfl" style="margin-top:6px">${vs.map(v=>{const F=TN.map(t=>cjForms(v,t[0]));return `<details class="vb"><summary><span><b>${v.inf}</b> · ${v.fr}</span><span class="tools">${spk(v.inf)}</span></summary><div class="sb">${T([''].concat(TN.map(t=>t[1])),['io','tu','lui / lei','noi','voi','loro'].map((p,i)=>[p].concat(F.map(f=>f[i].show))))}</div></details>`}).join('')}</div>`}
+// Onglet Grammaire. Le HTML est préparé une seule fois ; le contenu d’une fiche n’est créé qu’à son ouverture.
+let GRAM=null;
 function grammar(){
- const sec=(t,d,b)=>`<details class="card sec"><summary><h2>${t}</h2></summary><div class="sb"><p class="def">${d}</p>${GX[t]||""}${exs(t,b)}</div></details>`;
- V.innerHTML=
+ if(!GRAM){
+ const bodies=[];
+ const sec=(t,d,b)=>{bodies.push(`<p class="def">${d}</p>${GX[t]||""}${exs(t,b)}`);return `<details class="card sec" data-g="${bodies.length-1}"><summary><h2>${t}</h2></summary><div class="sb"></div></details>`};
+ GRAM={bodies,html:
  sec("Presente","Action habituelle, action en cours, vérité générale, ou futur proche.",
   "<h3>Verbes réguliers</h3>"+T(["","-are : parlare","-ere : vendere","-ire : dormire","-ire (-isc) : finire"],[["io","parlo","vendo","dormo","finisco"],["tu","parli","vendi","dormi","finisci"],["lui / lei","parla","vende","dorme","finisce"],["noi","parliamo","vendiamo","dormiamo","finiamo"],["voi","parlate","vendete","dormite","finite"],["loro","parlano","vendono","dormono","finiscono"]])+
   "<h3>Irréguliers très fréquents</h3>"+T(["Verbe","io","tu","lui / lei","noi","voi","loro"],[["essere","sono","sei","è","siamo","siete","sono"],["avere","ho","hai","ha","abbiamo","avete","hanno"],["andare","vado","vai","va","andiamo","andate","vanno"],["fare","faccio","fai","fa","facciamo","fate","fanno"],["venire","vengo","vieni","viene","veniamo","venite","vengono"],["volere","voglio","vuoi","vuole","vogliamo","volete","vogliono"],["dire","dico","dici","dice","diciamo","dite","dicono"]])+
@@ -58,5 +62,8 @@ function grammar(){
   '<h3>De 0 à 21</h3>'+T(['Nombre','Italien','Nombre','Italien'],[['0','zero','11','undici'],['1','uno','12','dodici'],['2','due','13','tredici'],['3','tre','14','quattordici'],['4','quattro','15','quindici'],['5','cinque','16','sedici'],['6','sei','17','diciassette'],['7','sette','18','diciotto'],['8','otto','19','diciannove'],['9','nove','20','venti'],['10','dieci','21','ventuno']])+
   '<h3>Les dizaines, cent, mille</h3>'+T(['Nombre','Italien','Nombre','Italien'],[['30','trenta','70','settanta'],['40','quaranta','80','ottanta'],['50','cinquanta','90','novanta'],['60','sessanta','100','cento'],['1000','mille','2000','duemila']])+
   '<h3>Former un nombre</h3>'+T(['Règle','Exemple'],[['Dizaine + unité, collées','trenta + due = trentadue (32)'],['La voyelle finale tombe devant uno et otto','ventuno (21), ventotto (28)'],['Tre final prend un accent','ventitré (23)'],['Mille devient mila au pluriel','tremila (3000)']])+
-  '<h3>Emplois</h3>'+T(['Emploi','Exemple','Français'],[['Âge','Ho ventitré anni.','J’ai 23 ans.'],['Prix','Costa quarantacinque euro.','Ça coûte 45 euros.'],['Heure','Sono le otto.','Il est huit heures.']]));
+  '<h3>Emplois</h3>'+T(['Emploi','Exemple','Français'],[['Âge','Ho ventitré anni.','J’ai 23 ans.'],['Prix','Costa quarantacinque euro.','Ça coûte 45 euros.'],['Heure','Sono le otto.','Il est huit heures.']]))};
+ }
+ V.innerHTML=GRAM.html;
+ V.querySelectorAll('details.sec[data-g]').forEach(d=>d.addEventListener('toggle',()=>{const b=d.querySelector('.sb');if(d.open&&!b.firstChild)b.innerHTML=GRAM.bodies[+d.dataset.g]}));
 }

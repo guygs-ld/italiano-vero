@@ -17,13 +17,42 @@ function pl(w,k){const it=w[0];if(PLO[it])return PLO[it];if(NP.includes(it))retu
  else p=n;
  return (f?'le':a==='il'?'i':'gli')+' '+p+(tail?' '+tail:'')}
 let VF=false;
-function vocab(){
+// Onglet Vocabulaire. Pour rester rapide avec ~1 800 mots :
+// - le tri alphabétique est fait une seule fois ;
+// - une catégorie fermée n’est pas construite : son tableau est créé à la première ouverture ;
+// - la recherche utilise un index préparé une fois, et attend que l’on ait fini de taper.
+let VSORTED=false,VINDEX=null,VTIMER=0;
+function vocabSort(){
+ if(VSORTED)return;VSORTED=true;
  // Tri alphabétique automatique (sans tenir compte de l’article ni des accents) : les nouveaux mots sont rangés tout seuls.
- const key=w=>noart(norm(w[0]));Object.values(WC).forEach(c=>c.w.sort((a,b)=>key(a).localeCompare(key(b),'it')||a[0].localeCompare(b[0],'it')));
+ const coll=new Intl.Collator('it'),K=new Map();
+ Object.values(WC).forEach(c=>{c.w.forEach(w=>K.set(w,noart(norm(w[0]))));c.w.sort((a,b)=>coll.compare(K.get(a),K.get(b))||coll.compare(a[0],b[0]))});
+}
+// Index de recherche : pour chaque mot, l’italien sans article, le français et le pluriel, normalisés.
+const vocabIndex=()=>VINDEX||(VINDEX=new Map(allWords().map(w=>[w[0],[noart(norm(w[0])),norm(w[0]),norm(w[1]),norm(pl(w,w[3])||'')]])));
+function vocabMatch(w,n){
+ const x=vocabIndex().get(w[0]);if(!x)return false;
+ // Une seule lettre : mots qui commencent par cette lettre ; sinon, recherche dans le mot, la traduction et le pluriel.
+ return n.length===1?x[0].startsWith(n)||x[2].startsWith(n):x[1].includes(n)||x[2].includes(n)||x[3].includes(n);
+}
+function vocab(){
+ vocabSort();
  const ks=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
  V.innerHTML=`<div class='toolbar'><label class='field'>${ic('search')}<input class='in' id='sr' type='search' placeholder='Chercher un mot…' aria-label='Chercher un mot'></label><button class='ghost tog' id='vf' aria-pressed='${VF}'>${ic('star')}Favoris</button></div><div id='vl'></div>`;
- const draw=q=>{const n=norm(q);$('#vl').innerHTML=ks.map(k=>{const r=WC[k].w.filter(w=>(!VF||S.fav.w.includes(w[0]))&&(!n||norm(w[0]).includes(n)||norm(w[1]).includes(n)||norm(pl(w,k)||'').includes(n)));return r.length?`<details class='card sec'${n||VF?' open':''}><summary><span class='ci'>${ic(IC[k])}</span><h2>${WC[k].n}</h2><span class='cnt'>${r.length}</span></summary><div class='sb'>${T(['Italien','Pluriel','Français'],r.map(w=>[star(w[0])+' '+w[0],pl(w,k)||'—',w[1]]))}</div></details>`:''}).join('')||(VF?`<p class='def empty'>Aucun favori pour l’instant : touche l’étoile à côté d’un mot.</p>`:`<p class='def empty'>Aucun mot trouvé.</p>`)};
- draw('');$('#sr').oninput=e=>draw(e.target.value);$('#vf').onclick=()=>{VF=!VF;vocab()}}
+ const table=(k,r)=>T(['Italien','Pluriel','Français'],r.map(w=>[star(w[0])+' '+w[0],pl(w,k)||'—',w[1]]));
+ const draw=q=>{
+  const n=norm(q.trim()),filt=!!n||VF;
+  const html=ks.map(k=>{
+   const r=filt?WC[k].w.filter(w=>(!VF||S.fav.w.includes(w[0]))&&(!n||vocabMatch(w,n))):WC[k].w;
+   return r.length?`<details class='card sec' data-k='${k}'${filt?' open':''}><summary><span class='ci'>${ic(IC[k])}</span><h2>${WC[k].n}</h2><span class='cnt'>${r.length}</span></summary><div class='sb'>${filt?table(k,r):''}</div></details>`:'';
+  }).join('');
+  $('#vl').innerHTML=html||(VF?`<p class='def empty'>Aucun favori pour l’instant : touche l’étoile à côté d’un mot.</p>`:`<p class='def empty'>Aucun mot trouvé.</p>`);
+  if(!filt)$('#vl').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{const b=d.querySelector('.sb');if(d.open&&!b.firstChild)b.innerHTML=table(d.dataset.k,WC[d.dataset.k].w)}));
+ };
+ draw('');
+ $('#sr').oninput=e=>{clearTimeout(VTIMER);const v=e.target.value;VTIMER=setTimeout(()=>draw(v),150)};
+ $('#vf').onclick=()=>{VF=!VF;vocab()};
+}
 // Cartes de vocabulaire (S’entraîner > Cartes). Chaque réponse tapée alimente la révision espacée (revision.js).
 function words(){
  W.dir=W.dir||'it';

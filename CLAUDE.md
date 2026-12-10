@@ -1,0 +1,51 @@
+# Promemoria (dépôt italiano-vero) — guide pour Claude
+
+Appli web d’apprentissage de l’italien pour Guy, francophone, niveau B1. Site statique (GitHub Pages, branche `main`),
+installable sur téléphone, sans outil de compilation : on modifie directement les fichiers.
+Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à Guy en français.
+
+## Règles voulues par Guy
+- Pas de système de progression façon Duolingo : ni points, ni séries de jours, ni records.
+- Pas de traduction libre.
+- Vocabulaire toujours trié par ordre alphabétique (fait automatiquement à l’affichage).
+- Noms des sections de grammaire en italien.
+- Mot du jour : 5 lettres, 5 essais, seuls les mots du vocabulaire sont acceptés ; pour l’instant sans limite
+  d’un mot par jour (`WOTD_ILLIMITE` dans `js/motdujour.js`).
+
+## Où est quoi
+| Besoin | Fichier |
+|---|---|
+| Ajouter / corriger un mot | `js/donnees/vocabulaire.js` : une ligne `italien|français|exemple|traduction` sous `#catégorie`. Pluriel irrégulier → `PLO`, sans pluriel → `NP` |
+| Questions de grammaire (S’entraîner) | `js/donnees/questions.js` |
+| Fiches de grammaire (textes, exemples) | `js/donnees/grammaire.js` (`GX`, `EXS`) et la mise en page dans `js/grammaire.js` |
+| Conjugaisons | `js/donnees/conjugaison.js` |
+| Textes de rédaction | `js/donnees/redaction.js` |
+| État sauvegardé, thème, audio, onglets, haptique | `js/app.js` |
+| Outils (texte, dates, icônes `ICO`) | `js/utils.js` |
+| Onglet Aujourd’hui + session du jour | `js/session.js` |
+| Mot du jour | `js/motdujour.js` |
+| Révision espacée | `js/revision.js` |
+| Dictée | `js/dictee.js` |
+| Sauvegarde fichier | `js/sauvegarde.js` |
+| Styles | `css/style.css` (une section commentée par écran) |
+| Hors ligne | `sw.js` (à ne pas modifier pour ajouter un fichier) |
+
+Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` et partagent leurs variables
+(`S`, `WC`, `TR`, `V`, `$`, `ic`, `say`, `haptic`…). Un nouveau fichier JS : l’ajouter dans `index.html` avant
+`js/demarrage.js`. Les données ne doivent rien appeler au chargement en dehors d’elles-mêmes.
+
+## Performances (à préserver)
+- Onglets Vocabulaire et Grammaire : le contenu d’une section n’est créé qu’à son ouverture (événement `toggle`).
+  Ne pas tout construire d’avance.
+- Recherche du vocabulaire : index préparé une fois (`vocabIndex`) et saisie différée de 150 ms.
+- Les listes dérivées sont mises en cache (`allWords`, `wotdList`, `wotdOk`, `GRAM`) : si on ajoute des mots
+  pendant l’exécution, remettre ces caches à `null`.
+- `sw.js` sert les fichiers depuis le téléphone ; seule la page est vérifiée sur le réseau.
+
+## Publier une modification
+1. `python3 outils/version.py` : nouveau numéro de version et `?v=` des fichiers (sinon les téléphones gardent l’ancienne version).
+2. `python3 outils/verifier.py` : données + test complet dans un navigateur (`--captures` pour des captures dans `/tmp`).
+3. Commit en français, puis push sur `main`.
+
+L’appli s’ouvre sans serveur (`file://…/index.html`) pour les tests ; le mode hors ligne ne se teste qu’en HTTP
+(`python3 -m http.server`).
