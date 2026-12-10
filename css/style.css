@@ -224,6 +224,15 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
  main:has(.wcard){padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .wcard{min-height:calc(var(--vh) - 156px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin-bottom:0}}
 @media (min-width:521px){.wcard{--cs:clamp(34px,calc((var(--vh) - 540px) / 5),58px);--kh:clamp(44px,calc((var(--vh) - 5 * var(--cs) - 380px) / 3),60px)}}
+/* Pendant le jeu, la barre d’onglets disparaît : cases et clavier prennent la place libérée. */
+body.jeu nav{display:none}
+/* La grille se centre dans l’espace libre au-dessus du clavier. */
+.wcard:has(.kb) .wg{margin:auto 0}
+.wcard:has(.kb) .kb{margin-top:0}
+@media (max-width:520px){
+ body.jeu main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ body.jeu .wcard{--cs:clamp(34px,min(calc((var(--vh) - 400px) / 5),calc((100vw - 80px) / 5)),64px);--kh:clamp(46px,calc((var(--vh) - 5 * var(--cs) - 230px) / 3),76px);min-height:calc(var(--vh) - 84px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+@media (min-width:521px){body.jeu main{padding-bottom:24px}body.jeu .wcard{--cs:clamp(34px,calc((var(--vh) - 460px) / 5),60px);--kh:clamp(44px,calc((var(--vh) - 5 * var(--cs) - 300px) / 3),64px)}}
 .wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .wtop h2{margin:0;flex:1;min-width:0}
 .whint{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--hl);color:var(--accent);font:600 .78rem/1.2 var(--sans);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
@@ -246,7 +255,7 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 @keyframes wPop{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .wr.shake{animation:wShake .4s ease}
 @keyframes wShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.wtoast{position:absolute;left:50%;top:-4px;transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 .82rem/1.2 var(--sans);white-space:nowrap;opacity:0;pointer-events:none}
+.wtoast{position:absolute;left:50%;top:-34px;z-index:3;transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 .82rem/1.2 var(--sans);white-space:nowrap;opacity:0;pointer-events:none}
 .wtoast.show{animation:wToast 1.5s ease both}
 @keyframes wToast{0%{opacity:0;transform:translate(-50%,-4px)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .wend{margin-top:12px}
@@ -260,6 +269,14 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 .kr{display:flex;gap:5px;justify-content:center}
 .key{flex:1;min-width:0;max-width:64px;height:var(--kh,50px);border:0;border-radius:6px;background:var(--surface-2);color:var(--ink);font:600 1rem/1 var(--sans);text-transform:uppercase;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
 .key.wide{max-width:96px;flex:1.6}
+/* Touche pressée : elle s’enfonce, rebondit, et la lettre apparaît en grand au-dessus (comme un clavier de téléphone). */
+.key{position:relative;transition:transform .08s ease}
+.key:active{transform:scale(.9)}
+.key.tap{animation:wTap .24s ease-out}
+.key.hint.tap{animation:wTap .24s ease-out,wHint 1.8s ease-in-out infinite}
+@keyframes wTap{0%{transform:scale(.88);filter:brightness(.88)}60%{transform:scale(1.07)}100%{transform:none;filter:none}}
+.key[data-l].tap::after{content:attr(data-l);position:absolute;left:50%;bottom:calc(100% + 6px);min-width:46px;height:54px;display:grid;place-items:center;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 22px rgba(0,0,0,.2);font:700 1.7rem/1 var(--sans);text-transform:uppercase;pointer-events:none;z-index:2;animation:wBubble .5s ease-out both}
+@keyframes wBubble{0%{opacity:0;transform:translate(-50%,8px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1)}70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
 .key{font-size:1.1rem}.key svg.i{width:22px;height:22px}
 .key.gn{background:#5a9a4f;color:#fff}.key.ye{background:#c9a227;color:#fff}.key.gr{background:#8a8d93;color:#fff;opacity:.75}
 /* Une touche ne change de couleur qu’après la révélation des cases. */

@@ -45,7 +45,22 @@ let tab="today",cat="mix",G=null,W={i:0,flip:false,deck:null};
 const enter=()=>{V.classList.remove("enter");void V.offsetWidth;V.classList.add("enter");clearTimeout(enter.t);enter.t=setTimeout(()=>V.classList.remove("enter"),400)};
 const selectTab=t=>{tab=t;G=null;W.cat=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render();enter();scrollTo(0,0)};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
-function render(){({today:todayView,gram:grammar,vocab:vocab,quiz:quizHome})[tab]()}
+// Mode jeu (mot du jour) : la barre d’onglets est masquée pour laisser la place au clavier.
+const jeu=on=>document.body.classList.toggle('jeu',!!on);
+
+// ---------- Retour haptique ----------
+// Android : vibration. iPhone (iOS 18 ou plus) : le clic sur un interrupteur natif caché fait vibrer.
+const HAP=(()=>{try{const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapsw';i.tabIndex=-1;i.setAttribute('aria-hidden','true');
+ const l=document.createElement('label');l.htmlFor='hapsw';l.setAttribute('aria-hidden','true');
+ [i,l].forEach(x=>x.style.cssText='position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none');document.body.append(i,l);return l}catch(e){return null}})();
+const coarse=matchMedia('(pointer:coarse)').matches;
+function haptic(p){
+ if(!coarse)return;
+ try{if(navigator.vibrate&&navigator.vibrate(p))return}catch(e){}
+ if(HAP){const n=Array.isArray(p)?Math.ceil(p.length/2):1;for(let i=0;i<n;i++)setTimeout(()=>HAP.click(),i*90)}
+}
+
+function render(){jeu(false);({today:todayView,gram:grammar,vocab:vocab,quiz:quizHome})[tab]()}
 
 // ---------- Mises à jour ----------
 const UPD_RE=/APP_BUILD\s*=\s*"([^"]+)"/;

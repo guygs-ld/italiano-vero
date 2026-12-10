@@ -43,6 +43,7 @@ Un nouveau fichier doit être ajouté à la fois dans `index.html` et dans la li
   Les cartes de vocabulaire et la session du jour l'alimentent ; « À réviser aujourd'hui » dans les cartes.
 - **Dictée** : écouter une phrase (vitesse normale ou lente), l'écrire, correction mot à mot (vert juste, jaune accent, rouge faux).
 - **Mot du jour** : un mot de 5 lettres tiré du vocabulaire ; pour l'instant sans limite (« Mot suivant » après chaque partie, réglage `WOTD_ILLIMITE` dans `js/motdujour.js`) ; vert, jaune, gris ; les lettres vertes restent en place.
+- Mot du jour : seuls les mots de 5 lettres du vocabulaire sont acceptés comme essais ; barre d'onglets masquée pendant le jeu ; retour haptique (vibration sur Android, iPhone sous iOS 18 ou plus).
 - **Sauvegarde** (bouton en haut à gauche) : télécharger un fichier de sauvegarde et le restaurer plus tard.
 - Grammaire (fiches, verbes irréguliers), vocabulaire (favoris ⭐, recherche), S'entraîner (questions, conjugaison, cartes, dictée, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
 

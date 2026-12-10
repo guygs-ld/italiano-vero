@@ -7,6 +7,7 @@ function backupSummary(d){
 }
 
 function showBackup(){
+ jeu(false);
  V.innerHTML=`<button class="ghost back" id="bb">${ic('left')}Retour</button><div class="card"><h2>Sauvegarde</h2>
  <p class="def">Ta progression est enregistrée dans ce navigateur. Télécharge une sauvegarde de temps en temps : tu pourras la restaurer si tu changes de téléphone ou si les données du navigateur sont effacées.</p>
  <p class="def"><b>Actuellement :</b> ${backupSummary(S)}.<br><b>Dernière sauvegarde :</b> ${S.bk?frDate(S.bk):'jamais'}.</p>

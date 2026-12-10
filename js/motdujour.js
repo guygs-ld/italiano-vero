@@ -2,13 +2,21 @@
 // Vert : bonne lettre au bon endroit (elle reste en place pour les essais suivants).
 // L’indice (catégorie du mot) est affiché dès le départ. Les cases se retournent une à une à chaque essai.
 // Jaune : la lettre est dans le mot, mais ailleurs. Gris : la lettre n’est pas dans le mot.
+// Seuls les mots de 5 lettres de la liste de vocabulaire sont acceptés comme essais.
 
 const WL=5,WT=5;
 
 // Mots possibles : mots du vocabulaire de 5 lettres sans accent (article retiré).
 // Mots empruntés à l’anglais ou au français : exclus du jeu.
 const WOTD_EXCLU=['beige','gilet','hobby','jeans','mouse'];
-let WOTD_LIST=null;
+let WOTD_LIST=null,WOTD_OK=null;
+// Essais acceptés : uniquement les mots de 5 lettres de la liste de vocabulaire.
+function wotdOk(){
+ if(WOTD_OK)return WOTD_OK;
+ WOTD_OK=new Set();
+ allWords().forEach(w=>{const m=w[0].replace(/^(il|lo|la|i|gli|le) /,'').replace(/^l’/,'');if(/^[a-z]{5}$/.test(m))WOTD_OK.add(m)});
+ return WOTD_OK;
+}
 function wotdList(){
  if(WOTD_LIST)return WOTD_LIST;
  const seen=new Set(),a=[];
@@ -54,6 +62,7 @@ let WCUR=[];      // lettres tapées pour l’essai en cours (hors lettres verte
 let WREV=-1;     // ligne qui vient d’être validée : ses cases se retournent une à une
 let WPOP=-1;     // case qui vient d’être remplie : petit rebond
 let WBUSY=false; // pendant l’animation, le clavier attend
+let WTAP='';     // touche qui vient d’être pressée : petite animation
 let wotdKeyH=null;
 const WFLIP=220; // décalage entre deux cases (ms)
 
@@ -75,7 +84,9 @@ function wotdHints(st,ks){
 }
 
 function motDuJour(){
+ jeu(true);
  const st=wotdState(),ans=st.w,done=wotdDone(st),rev=WREV;WREV=-1;
+ const tap=WTAP;WTAP='';
  const pop=WPOP;WPOP=-1;
  // Lettres vertes déjà trouvées : elles restent en place dans la ligne suivante.
  const fixed=Array(WL).fill(null);
@@ -94,9 +105,9 @@ function motDuJour(){
  }
  const e=wotdEntry(st);
  const KB=['qwertyuiop','asdfghjkl','⏎zxcvbnm⌫'];
- const key=k=>k==='⏎'?`<button class="key wide" data-k="enter" aria-label="Valider">${ic('enter')}</button>`
-  :k==='⌫'?`<button class="key wide" data-k="back" aria-label="Effacer">${ic('back')}</button>`
-  :`<button class="key ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}${hints.has(k)?' hint':''}" data-k="${k}"${hints.has(k)?' aria-label="'+k+', indice : cette lettre est dans le mot"':''}>${k}</button>`;
+ const key=k=>k==='⏎'?`<button class="key wide${tap==='enter'?' tap':''}" data-k="enter" aria-label="Valider">${ic('enter')}</button>`
+  :k==='⌫'?`<button class="key wide${tap==='back'?' tap':''}" data-k="back" aria-label="Effacer">${ic('back')}</button>`
+  :`<button data-l="${k}" class="key${tap===k?' tap':''} ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}${hints.has(k)?' hint':''}" data-k="${k}"${hints.has(k)?' aria-label="'+k+', indice : cette lettre est dans le mot"':''}>${k}</button>`;
  const kb=done?'':`<div class="kb">${KB.map(r=>`<div class="kr">${r.split('').map(key).join('')}</div>`).join('')}</div>`;
  const hint=e?`<span class="whint" aria-label="Indice : catégorie ${WC[e[3]].n}">${ic(IC[e[3]]||'help')}${WC[e[3]].n}</span>`:'';
  const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p><strong>${wotdWon(st)?`Trovato ! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}${WOTD_ILLIMITE?`<div class="row end"><button class="go" id="wn">${ic('refresh')}Mot suivant</button></div>`:'<p class="def note">Un nouveau mot t’attend demain.</p>'}</div>`:'';
@@ -104,16 +115,24 @@ function motDuJour(){
  $('#wb').onclick=()=>{render();scrollTo(0,0)};
  const nextWord=()=>{wotdNext();motDuJour()};
  if($('#wn'))$('#wn').onclick=nextWord;
- if(rev>=0){WBUSY=true;setTimeout(()=>{WBUSY=false},WFLIP*(WL-1)+700)}
+ if(rev>=0){
+  WBUSY=true;setTimeout(()=>{WBUSY=false},WFLIP*(WL-1)+700);
+  // Une petite vibration à chaque case retournée, plus marquée pour une lettre verte ; une salve si c’est gagné.
+  const sc=wotdScore(st.g[rev],ans);sc.forEach((c,i)=>setTimeout(()=>haptic(c==='gn'?18:c==='ye'?12:6),i*WFLIP+300));
+  if(wotdWon(st))setTimeout(()=>haptic([25,60,25,60,50]),WFLIP*(WL-1)+900);
+ }
  const toast=t=>{const m=$('#wm');m.textContent=t;m.classList.remove('show');void m.offsetWidth;m.classList.add('show')};
+ const refuse=t=>{const r=$('.wr.cur');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}toast(t);haptic([30,50,30])};
  const press=k=>{
   if(WBUSY)return;
-  if(wotdDone(st)){if(k==='enter'&&WOTD_ILLIMITE)nextWord();return}
-  if(k==='back'){WCUR.pop();motDuJour();return}
+  if(wotdDone(st)){if(k==='enter'&&WOTD_ILLIMITE){haptic(10);nextWord()}return}
+  if(k==='back'){haptic(8);WCUR.pop();WTAP='back';motDuJour();return}
   if(k==='enter'){
-   if(WCUR.length<free.length){const r=$('.wr.cur');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}toast('Il manque des lettres');return}
-   st.g.push(cur.join(''));WCUR=[];WREV=st.g.length-1;save();motDuJour();return}
-  if(/^[a-z]$/.test(k)&&WCUR.length<free.length){WCUR.push(k);WPOP=free[WCUR.length-1];motDuJour()}
+   if(WCUR.length<free.length){refuse('Il manque des lettres');return}
+   const g=cur.join('');
+   if(!wotdOk().has(g)){refuse(`« ${g} » n’est pas dans le vocabulaire`);return}
+   haptic(12);st.g.push(g);WCUR=[];WREV=st.g.length-1;save();motDuJour();return}
+  if(/^[a-z]$/.test(k)&&WCUR.length<free.length){haptic(8);WCUR.push(k);WPOP=free[WCUR.length-1];WTAP=k;motDuJour()}
  };
  V.querySelectorAll('.key').forEach(b=>b.onclick=()=>press(b.dataset.k));
  if(wotdKeyH)document.removeEventListener('keydown',wotdKeyH);
