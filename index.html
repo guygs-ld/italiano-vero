@@ -49,15 +49,14 @@ h1{margin:0;font:700 1.75rem/1.1 var(--serif);letter-spacing:-.015em}
 h2{margin:0 0 4px;font:700 1.25rem/1.3 var(--serif);letter-spacing:-.01em}
 h3{margin:22px 0 8px;font:600 .98rem/1.35 var(--sans);display:flex;align-items:center;gap:8px}
 h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
-.sub{margin:3px 0 0;color:var(--mute);font-size:.88rem}
 .def{margin:0 0 14px;color:var(--ink-2);font-size:.94rem}
 .def.intro{margin:0 0 12px}.def.note{margin:10px 0 0}.def.empty{text-align:center;padding:24px 0}
 .lead{margin:4px 0 12px}
 legend,.lbl{padding:0;margin:0 0 8px;font:600 .7rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 
 /* ---------- Structure ---------- */
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 18px}
-#th{width:38px;height:38px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;flex:none}
+header{position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 50px;margin:2px 0 18px}
+#th{position:absolute;right:0;width:38px;height:38px;display:grid;place-items:center;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);color:var(--ink-2);cursor:pointer;flex:none}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:20px;margin-bottom:12px;box-shadow:var(--sh-1)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .row.end{justify-content:flex-end}
@@ -220,7 +219,7 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 <body>
 <main>
 <header>
-  <div><h1>Promemoria</h1><p class="sub">L’italien, par petites touches.</p></div>
+  <h1>Promemoria</h1>
   <button id="th" aria-label="Changer de thème"></button>
 </header>
 <nav role="tablist" id="tabs">
@@ -231,7 +230,7 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 <section id="view"></section>
 </main>
 <script>
-const APP_BUILD="2026-12-10.8";
+const APP_BUILD="2026-12-10.9";
 const Q={
 passato:[
 {q:"Ieri sera io ___ al cinema.",o:["sono andato","andavo","ho andato"],a:0,e:"Andare se conjugue avec essere, et c’est un événement précis : passato prossimo.",x:"Ieri sera sono andato al cinema."},
