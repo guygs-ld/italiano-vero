@@ -118,7 +118,7 @@ details .tw{margin:0}
 <section id="view"></section>
 </main>
 <script>
-const APP_BUILD="2026-12-10.1";
+const APP_BUILD="2026-12-10.2";
 const FICHES=[
 {t:"Passato prossimo",s:"Le passé composé",d:"Temps du passé pour une action terminée. Il se forme avec l’auxiliaire avere ou essere + le participe passé.",r:"Avec essere (verbes de mouvement, pronominaux), le participe s’accorde avec le sujet : lei è andata, loro sono andati. Avec avere, pas d’accord (sauf devant lo, la, li, le).",ex:[["Ieri ho mangiato una pizza.","Hier, j’ai mangé une pizza."],["Sono andato al cinema.","Je suis allé au cinéma."],["Maria si è alzata presto.","Maria s’est levée tôt."]]},
 {t:"Imperfetto",s:"L’imparfait",d:"Temps du passé pour une habitude, une description ou une action en cours dans le passé.",r:"Terminaisons en -vo, -vi, -va, -vamo, -vate, -vano : parlavo, parlavi, parlava… Il sert de décor, le passato prossimo de l’événement.",ex:[["Da bambino andavo sempre al mare.","Enfant, j’allais toujours à la mer."],["Mentre guardavo la TV, il telefono è squillato.","Pendant que je regardais la télé, le téléphone a sonné."],["Faceva freddo e pioveva.","Il faisait froid et il pleuvait."]]},
@@ -1559,6 +1559,72 @@ cinquecento|cinq cents|Cinquecento grammi.|Cinq cents grammes.
 il milione|le million|Un milione di euro.|Un million d’euros.`.split('\n').forEach(l=>{if(l[0]==='#'){c=l.slice(1);return}const p=l.split('|');if(!p[2]||!WC[c])return;WC[c].w.push([p[0],p[1],p[2]]);TR[p[0]]=p[3]});
 Object.assign(PLO,{'vecchio':'vecchi / vecchie','il giornalista':'i giornalisti','il dentista':'i dentisti','l’autista':'gli autisti','il cacciavite':'i cacciavite','il conto corrente':'i conti correnti','la camera singola':'le camere singole','la camera doppia':'le camere doppie','il garage':'i garage','il mouse':'i mouse','la serie':'le serie','l’assunzione':'le assunzioni','il fuso orario':'i fusi orari'});
 NP.push('la pensione completa','il Natale','la Pasqua','il Capodanno','il miele','la farina','il sangue','la lana','il cotone','la seta','la matematica','l’altro ieri');
+})();
+(()=>{
+let c;
+`#verbi
+decidere|décider|Devo decidere presto.|Je dois décider vite.
+ricordare|se souvenir de, rappeler|Ricordo il suo nome.|Je me souviens de son nom.
+spiegare|expliquer|Il professore spiega la regola.|Le professeur explique la règle.
+usare|utiliser|Uso il telefono ogni giorno.|J’utilise le téléphone tous les jours.
+aiutare|aider|Posso aiutarti ?|Je peux t’aider ?
+incontrare|rencontrer, croiser|Incontro un amico in centro.|Je croise un ami en ville.
+cambiare|changer|Voglio cambiare casa.|Je veux changer de maison.
+mostrare|montrer|Mi mostri la foto ?|Tu me montres la photo ?
+immaginare|imaginer|Immagino che sia stanco.|J’imagine qu’il est fatigué.
+sembrare|sembler, avoir l’air|Sembra facile.|Ça a l’air facile.
+preferire|préférer|Preferisco il tè al caffè.|Je préfère le thé au café.
+smettere|arrêter|Smetto di fumare.|J’arrête de fumer.
+#lavoro
+l’esperienza|l’expérience|Ho molta esperienza.|J’ai beaucoup d’expérience.
+il responsabile|le responsable|Parlo con il responsabile.|Je parle avec le responsable.
+il guadagno|le gain, le bénéfice|Il guadagno è buono.|Le bénéfice est bon.
+#general
+soprattutto|surtout|Mi piace soprattutto la pizza.|J’aime surtout la pizza.
+almeno|au moins|Almeno chiama !|Appelle au moins !
+ormai|désormais, à présent|Ormai è troppo tardi.|À présent, il est trop tard.
+infatti|en effet|Infatti, hai ragione.|En effet, tu as raison.
+comunque|de toute façon, quand même|Comunque, grazie.|Quoi qu’il en soit, merci.
+probabilmente|probablement|Probabilmente domani piove.|Demain, il pleuvra probablement.
+altrimenti|sinon|Sbrigati, altrimenti perdi il treno.|Dépêche-toi, sinon tu rates le train.
+mentre|pendant que|Mentre mangio, leggo.|Pendant que je mange, je lis.
+#emozioni
+la fiducia|la confiance|Ho fiducia in te.|J’ai confiance en toi.
+il dubbio|le doute|Ho un dubbio.|J’ai un doute.
+l’imbarazzo|la gêne|Provo imbarazzo.|Je ressens de la gêne.
+la rabbia|la colère|Ho tanta rabbia.|J’ai beaucoup de colère.
+#tempo
+ogni tanto|de temps en temps|Ogni tanto vado al cinema.|De temps en temps, je vais au cinéma.
+di recente|récemment|Ho cambiato lavoro di recente.|J’ai changé de travail récemment.
+da tempo|depuis longtemps|Ti aspetto da tempo.|Je t’attends depuis longtemps.
+per sempre|pour toujours|Resterò qui per sempre.|Je resterai ici pour toujours.
+#espressioni
+Che fortuna !|Quelle chance !|Hai vinto ? Che fortuna !|Tu as gagné ? Quelle chance !
+Non importa|Ça n’a pas d’importance|Non importa, è lo stesso.|Peu importe, c’est pareil.
+Fammi sapere|Fais-moi savoir|Fammi sapere domani.|Fais-moi savoir demain.
+Tieni duro !|Tiens bon !|Tieni duro, ce la fai !|Tiens bon, tu y arrives !
+Che sollievo !|Quel soulagement !|È finito ? Che sollievo !|C’est fini ? Quel soulagement !
+Mi raccomando|Surtout, je te recommande|Mi raccomando, non tardare.|Surtout, ne sois pas en retard.
+#casa
+il vicinato|le voisinage|Il vicinato è tranquillo.|Le voisinage est tranquille.
+l’affitto|le loyer, la location|L’affitto è alto.|Le loyer est élevé.
+il condominio|l’immeuble (copropriété)|Abito in un condominio.|J’habite dans un immeuble.
+#citta
+il traffico|la circulation|C’è molto traffico.|Il y a beaucoup de circulation.
+la metropolitana|le métro|Prendo la metropolitana.|Je prends le métro.
+il cartello|le panneau|Leggi il cartello.|Lis le panneau.
+#salute
+la salute|la santé|La salute è importante.|La santé est importante.
+il sintomo|le symptôme|Ho un sintomo strano.|J’ai un symptôme étrange.
+guarire|guérir|Spero di guarire presto.|J’espère guérir vite.
+#scuola
+l’argomento|le sujet|L’argomento è interessante.|Le sujet est intéressant.
+l’errore|l’erreur|Ho fatto un errore.|J’ai fait une erreur.
+la pronuncia|la prononciation|La pronuncia è difficile.|La prononciation est difficile.
+#tecno
+lo smartphone|le smartphone|Lo smartphone è nuovo.|Le smartphone est neuf.`.split('\n').forEach(l=>{if(l[0]==='#'){c=l.slice(1);return}const p=l.split('|');if(!p[2]||!WC[c])return;WC[c].w.push([p[0],p[1],p[2]]);TR[p[0]]=p[3]});
+Object.assign(PLO,{'il condominio':'i condomini','lo smartphone':'gli smartphone','il responsabile':'i responsabili'});
+NP.push('la fiducia','la rabbia','il traffico','la salute','il vicinato');
 })();
 function vocab(){
  const ks=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
