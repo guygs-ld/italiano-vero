@@ -18,6 +18,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 - Dans l'onglet Vocabulaire, les mots de chaque catégorie sont **toujours rangés par ordre alphabétique**
   (sans tenir compte de l'article ni des accents). Le tri est fait automatiquement : un nouveau mot ajouté
   n'importe où dans les données est classé tout seul.
+- Fonctions : grammaire (recherche, favoris ⭐, fiches de verbes irréguliers, prépositions articulées), vocabulaire (favoris, mots à revoir), S'entraîner (questions, conjugaison, cartes, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
 - Pas de points ni de records ; exercices illimités ; tout en français, niveau B1.
 
 ## Installer sur le téléphone
