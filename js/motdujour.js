@@ -22,10 +22,21 @@ function wotdList(){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return WOTD_LIST=a;
 }
+// Pour l’instant, pas de limite : une fois le mot trouvé (ou raté), on peut enchaîner avec un autre.
+// Mettre false pour revenir à un seul mot par jour.
+const WOTD_ILLIMITE=true;
+
 function wotdState(){
  const t=today();
- if(!S.wotd||S.wotd.d!==t){const l=wotdList(),e=l[dayNumber(t)%l.length];S.wotd={d:t,w:e.m,k:e.w[0],g:[]};save()}
+ if(!S.wotd||S.wotd.d!==t){const l=wotdList(),e=l[dayNumber(t)%l.length];S.wotd={d:t,w:e.m,k:e.w[0],g:[],h:(S.wotd&&S.wotd.h)||[]};save()}
  return S.wotd;
+}
+// Mot suivant, au hasard, sans reprendre un des 150 derniers mots joués.
+function wotdNext(){
+ const l=wotdList(),cur=S.wotd?S.wotd.w:null;let h=((S.wotd&&S.wotd.h)||[]).concat(cur?[cur]:[]).slice(-150);
+ let pool=l.filter(x=>!h.includes(x.m));if(!pool.length){h=cur?[cur]:[];pool=l.filter(x=>x.m!==cur)}
+ const e=pool[Math.floor(Math.random()*pool.length)];
+ S.wotd={d:today(),w:e.m,k:e.w[0],g:[],h};WCUR=[];save();
 }
 const wotdEntry=st=>wordByKey(st.k)||allWords().find(x=>x[0].endsWith(st.w));
 
@@ -77,13 +88,16 @@ function motDuJour(){
   :`<button class="key ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}" data-k="${k}">${k}</button>`;
  const kb=done?'':`<div class="kb">${KB.map(r=>`<div class="kr">${r.split('').map(key).join('')}</div>`).join('')}</div>`;
  const hint=e?`<span class="whint" aria-label="Indice : catégorie ${WC[e[3]].n}">${ic(IC[e[3]]||'help')}${WC[e[3]].n}</span>`:'';
- const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p><strong>${wotdWon(st)?`Trovato ! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}<p class="def note">Un nouveau mot t’attend demain.</p></div>`:'';
+ const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p><strong>${wotdWon(st)?`Trovato ! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}${WOTD_ILLIMITE?`<div class="row end"><button class="go" id="wn">${ic('refresh')}Mot suivant</button></div>`:'<p class="def note">Un nouveau mot t’attend demain.</p>'}</div>`:'';
  V.innerHTML=`<div class="card wcard" id="wd"><div class="wtop"><button class="ghost icon" id="wb" aria-label="Retour">${ic('left')}</button><h2>Mot du jour</h2>${hint}</div><div class="wg" aria-label="Grille">${rows.map((r,i)=>`<div class="wr${i===st.g.length&&!done?' cur':''}">${r}</div>`).join('')}<p class="wtoast" id="wm" role="status"></p></div>${end}${kb}</div>`;
  $('#wb').onclick=()=>{render();scrollTo(0,0)};
+ const nextWord=()=>{wotdNext();motDuJour()};
+ if($('#wn'))$('#wn').onclick=nextWord;
  if(rev>=0){WBUSY=true;setTimeout(()=>{WBUSY=false},WFLIP*(WL-1)+700)}
  const toast=t=>{const m=$('#wm');m.textContent=t;m.classList.remove('show');void m.offsetWidth;m.classList.add('show')};
  const press=k=>{
-  if(wotdDone(st)||WBUSY)return;
+  if(WBUSY)return;
+  if(wotdDone(st)){if(k==='enter'&&WOTD_ILLIMITE)nextWord();return}
   if(k==='back'){WCUR.pop();motDuJour();return}
   if(k==='enter'){
    if(WCUR.length<free.length){const r=$('.wr.cur');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}toast('Il manque des lettres');return}

@@ -42,7 +42,7 @@ Un nouveau fichier doit être ajouté à la fois dans `index.html` et dans la li
 - **Révision espacée** : un mot réussi revient après 1, 3, 7, 21, 60 puis 120 jours ; un mot raté revient le jour même.
   Les cartes de vocabulaire et la session du jour l'alimentent ; « À réviser aujourd'hui » dans les cartes.
 - **Dictée** : écouter une phrase (vitesse normale ou lente), l'écrire, correction mot à mot (vert juste, jaune accent, rouge faux).
-- **Mot du jour** : un mot de 5 lettres tiré du vocabulaire, le même pour toute la journée ; vert, jaune, gris ; les lettres vertes restent en place.
+- **Mot du jour** : un mot de 5 lettres tiré du vocabulaire ; pour l'instant sans limite (« Mot suivant » après chaque partie, réglage `WOTD_ILLIMITE` dans `js/motdujour.js`) ; vert, jaune, gris ; les lettres vertes restent en place.
 - **Sauvegarde** (bouton en haut à gauche) : télécharger un fichier de sauvegarde et le restaurer plus tard.
 - Grammaire (fiches, verbes irréguliers), vocabulaire (favoris ⭐, recherche), S'entraîner (questions, conjugaison, cartes, dictée, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
 

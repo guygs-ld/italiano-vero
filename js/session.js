@@ -13,11 +13,11 @@ function todayView(){
   ${done?`<p class="def note">${ic('check')} Session faite aujourd’hui. Tu peux en refaire une si tu veux.</p>`:''}
   <div class="row"><button class="go" id="ss">${ic('play')}${done?'Refaire une session':'Commencer'}</button></div></div>
   <div class="card"><h2>Mot du jour</h2>
-  ${wd?`<div class="wg small">${wotdMini()}</div><p class="def">${wotdWon(st)?'Trouvé':'Pas trouvé'} aujourd’hui. Un nouveau mot t’attend demain.</p><div class="row"><button class="ghost" id="wo">Revoir le mot</button></div>`
+  ${wd?`<div class="wg small">${wotdMini()}</div>${WOTD_ILLIMITE?`<p class="def">${wotdWon(st)?'Trouvé':'Pas trouvé'} : <b>${st.w}</b>. Tu peux enchaîner avec un autre mot.</p><div class="row"><button class="go" id="wo">${ic('refresh')}Mot suivant</button></div>`:`<p class="def">${wotdWon(st)?'Trouvé':'Pas trouvé'} aujourd’hui. Un nouveau mot t’attend demain.</p><div class="row"><button class="ghost" id="wo">Revoir le mot</button></div>`}`
      :`<p class="def">Devine le mot italien de 5 lettres en 5 essais.${st.g.length?` (${st.g.length} essai${st.g.length>1?'s':''} sur 5)`:''}</p><div class="row"><button class="go" id="wo">${ic('grid')}${st.g.length?'Continuer':'Jouer'}</button></div>`}</div>
   ${remind?`<p class="def note">Pense à <button class="link" id="br">sauvegarder ta progression</button> de temps en temps.</p>`:''}`;
  $('#ss').onclick=sesStart;
- $('#wo').onclick=()=>{motDuJour();scrollTo(0,0)};
+ $('#wo').onclick=()=>{if(wd&&WOTD_ILLIMITE)wotdNext();motDuJour();scrollTo(0,0)};
  if($('#br'))$('#br').onclick=showBackup;
 }
 
@@ -87,7 +87,7 @@ function sesEnd(){
  S.ses=today();save();SES=null;
  const tomorrow=srsDueOn(addDays(today(),1)),st=wotdState();
  V.innerHTML=`<div class="card hero"><h2>Session terminée</h2><p class="def">C’est fait pour aujourd’hui. Demain, ${tomorrow?`${tomorrow} mot${tomorrow>1?'s':''} à réviser`:'pas de mot à réviser'}.</p>
- <div class="row">${wotdDone(st)?'':`<button class="go" id="wo">${ic('grid')}Mot du jour</button>`}<button class="ghost" id="bh">Retour</button></div></div>`;
- if($('#wo'))$('#wo').onclick=()=>{motDuJour();scrollTo(0,0)};
+ <div class="row">${wotdDone(st)&&!WOTD_ILLIMITE?'':`<button class="go" id="wo">${ic('grid')}Mot du jour</button>`}<button class="ghost" id="bh">Retour</button></div></div>`;
+ if($('#wo'))$('#wo').onclick=()=>{if(wotdDone(st)&&WOTD_ILLIMITE)wotdNext();motDuJour();scrollTo(0,0)};
  $('#bh').onclick=()=>{render();scrollTo(0,0)};
 }
