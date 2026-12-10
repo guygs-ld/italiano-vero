@@ -1,5 +1,6 @@
 // Mot du jour : deviner un mot italien de 5 lettres en 5 essais, un nouveau mot chaque jour.
 // Vert : bonne lettre au bon endroit (elle reste en place pour les essais suivants).
+// L’indice (catégorie du mot) est affiché dès le départ. Les cases se retournent une à une à chaque essai.
 // Jaune : la lettre est dans le mot, mais ailleurs. Gris : la lettre n’est pas dans le mot.
 
 const WL=5,WT=5;
@@ -38,39 +39,56 @@ function wotdScore(guess,ans){
 const wotdDone=st=>st.g.includes(st.w)||st.g.length>=WT;
 const wotdWon=st=>st.g.includes(st.w);
 
-let WCUR=[];   // lettres tapées pour l’essai en cours (hors lettres vertes fixées)
+let WCUR=[];      // lettres tapées pour l’essai en cours (hors lettres vertes fixées)
+let WREV=-1;     // ligne qui vient d’être validée : ses cases se retournent une à une
+let WPOP=-1;     // case qui vient d’être remplie : petit rebond
+let WBUSY=false; // pendant l’animation, le clavier attend
 let wotdKeyH=null;
+const WFLIP=220; // décalage entre deux cases (ms)
+
+// État des touches du clavier d’après une liste d’essais (vert > jaune > gris).
+function wotdKeys(gs,ans){
+ const ks={};
+ gs.forEach(g=>wotdScore(g,ans).forEach((c,i)=>{const o=ks[g[i]];if(c==='gn'||(c==='ye'&&o!=='gn')||!o)ks[g[i]]=c}));
+ return ks;
+}
 
 function motDuJour(){
- const st=wotdState(),ans=st.w,done=wotdDone(st);
+ const st=wotdState(),ans=st.w,done=wotdDone(st),rev=WREV;WREV=-1;
+ const pop=WPOP;WPOP=-1;
  // Lettres vertes déjà trouvées : elles restent en place dans la ligne suivante.
  const fixed=Array(WL).fill(null);
  st.g.forEach(g=>wotdScore(g,ans).forEach((c,i)=>{if(c==='gn')fixed[i]=g[i]}));
  const free=fixed.map((f,i)=>f?null:i).filter(i=>i!==null);
  WCUR=WCUR.slice(0,free.length);
  const cur=fixed.slice();free.forEach((p,j)=>cur[p]=WCUR[j]||'');
- // État des touches du clavier
- const ks={};st.g.forEach(g=>wotdScore(g,ans).forEach((c,i)=>{const o=ks[g[i]];if(c==='gn'||(c==='ye'&&o!=='gn')||(!o))ks[g[i]]=c}));
+ // Les touches ne prennent leur couleur qu’une fois les cases retournées.
+ const ks=wotdKeys(st.g,ans),ksPrev=rev>=0?wotdKeys(st.g.slice(0,-1),ans):ks;
  const rows=[];
  for(let r=0;r<WT;r++){
-  if(r<st.g.length){const sc=wotdScore(st.g[r],ans);rows.push(st.g[r].split('').map((c,i)=>`<span class="wc ${sc[i]}">${c}</span>`).join(''))}
-  else if(r===st.g.length&&!done)rows.push(cur.map((c,i)=>`<span class="wc ${fixed[i]?'gn fix':c?'in':''}">${c||''}</span>`).join(''));
+  if(r<st.g.length){const sc=wotdScore(st.g[r],ans);rows.push(st.g[r].split('').map((c,i)=>`<span class="wc ${sc[i]}${r===rev?' rev':''}" style="--i:${i}">${c}</span>`).join(''))}
+  else if(r===st.g.length&&!done)rows.push(cur.map((c,i)=>`<span class="wc ${fixed[i]?'gn fix'+(rev>=0?' late':''):c?'in':''}${i===pop?' pop':''}">${c||''}</span>`).join(''));
   else rows.push('<span class="wc"></span>'.repeat(WL));
  }
  const e=wotdEntry(st);
  const KB=['qwertyuiop','asdfghjkl','⏎zxcvbnm⌫'];
- const kb=done?'':`<div class="kb">${KB.map(r=>`<div class="kr">${r.split('').map(k=>k==='⏎'?`<button class="key wide" data-k="enter" aria-label="Valider">${ic('enter')}</button>`:k==='⌫'?`<button class="key wide" data-k="back" aria-label="Effacer">${ic('back')}</button>`:`<button class="key ${ks[k]||''}" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}</div>`;
- const hint=!done&&st.g.length>=3&&e?`<p class="def note">Indice : catégorie « ${WC[e[3]].n} ».</p>`:'';
- const end=done&&e?`<div class="fb"><p><strong>${wotdWon(st)?`Trovato ! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}<p class="def note">Un nouveau mot t’attend demain.</p></div>`:'';
- V.innerHTML=`<button class="ghost back" id="wb">${ic('left')}Retour</button><div class="card" id="wd"><h2>Mot du jour</h2><p class="def">Trouve le mot italien de 5 lettres en 5 essais. Vert : bonne place · jaune : mauvaise place · gris : absente.</p><div class="wg" aria-label="Grille">${rows.map(r=>`<div class="wr">${r}</div>`).join('')}</div><p class="def note" id="wm" role="status"></p>${hint}${end}${kb}</div>`;
+ const key=k=>k==='⏎'?`<button class="key wide" data-k="enter" aria-label="Valider">${ic('enter')}</button>`
+  :k==='⌫'?`<button class="key wide" data-k="back" aria-label="Effacer">${ic('back')}</button>`
+  :`<button class="key ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}" data-k="${k}">${k}</button>`;
+ const kb=done?'':`<div class="kb">${KB.map(r=>`<div class="kr">${r.split('').map(key).join('')}</div>`).join('')}</div>`;
+ const hint=e?`<span class="whint" aria-label="Indice : catégorie ${WC[e[3]].n}">${ic(IC[e[3]]||'help')}${WC[e[3]].n}</span>`:'';
+ const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p><strong>${wotdWon(st)?`Trovato ! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}<p class="def note">Un nouveau mot t’attend demain.</p></div>`:'';
+ V.innerHTML=`<div class="card wcard" id="wd"><div class="wtop"><button class="ghost icon" id="wb" aria-label="Retour">${ic('left')}</button><h2>Mot du jour</h2>${hint}</div><div class="wg" aria-label="Grille">${rows.map((r,i)=>`<div class="wr${i===st.g.length&&!done?' cur':''}">${r}</div>`).join('')}<p class="wtoast" id="wm" role="status"></p></div>${end}${kb}</div>`;
  $('#wb').onclick=()=>{render();scrollTo(0,0)};
+ if(rev>=0){WBUSY=true;setTimeout(()=>{WBUSY=false},WFLIP*(WL-1)+700)}
+ const toast=t=>{const m=$('#wm');m.textContent=t;m.classList.remove('show');void m.offsetWidth;m.classList.add('show')};
  const press=k=>{
-  if(wotdDone(st))return;
+  if(wotdDone(st)||WBUSY)return;
   if(k==='back'){WCUR.pop();motDuJour();return}
   if(k==='enter'){
-   if(WCUR.length<free.length){$('#wm').textContent='Il manque des lettres.';return}
-   st.g.push(cur.join(''));WCUR=[];save();motDuJour();return}
-  if(/^[a-z]$/.test(k)&&WCUR.length<free.length){WCUR.push(k);motDuJour()}
+   if(WCUR.length<free.length){const r=$('.wr.cur');if(r){r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake')}toast('Il manque des lettres');return}
+   st.g.push(cur.join(''));WCUR=[];WREV=st.g.length-1;save();motDuJour();return}
+  if(/^[a-z]$/.test(k)&&WCUR.length<free.length){WCUR.push(k);WPOP=free[WCUR.length-1];motDuJour()}
  };
  V.querySelectorAll('.key').forEach(b=>b.onclick=()=>press(b.dataset.k));
  if(wotdKeyH)document.removeEventListener('keydown',wotdKeyH);

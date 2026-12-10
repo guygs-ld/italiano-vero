@@ -216,23 +216,51 @@ td .fix{display:block;margin-top:4px;color:var(--ok);font-size:.84rem}
 .kw.acc{display:inline-flex;margin:0;background:var(--hl);color:var(--accent);border-color:transparent;gap:4px}
 
 /* ---------- Mot du jour ---------- */
-.wg{display:grid;gap:6px;justify-content:center;margin:14px 0 6px}
-.wr{display:grid;grid-template-columns:repeat(5,52px);gap:6px}
-.wc{display:grid;place-items:center;height:52px;border:2px solid var(--line);border-radius:6px;font:700 1.5rem/1 var(--sans);text-transform:uppercase;color:var(--ink);background:var(--surface)}
+/* Taille des cases calculée sur la hauteur de l’écran : tout tient sans faire défiler. */
+.wcard{--cs:clamp(34px,calc((100vh - 470px) / 5),52px);--kh:50px;padding-top:12px}
+@supports (height:100svh){.wcard{--cs:clamp(34px,calc((100svh - 470px) / 5),52px)}}
+@media (max-height:700px){.wcard{--kh:44px}}
+.wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wtop h2{margin:0;flex:1;min-width:0}
+.whint{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--hl);color:var(--accent);font:600 .78rem/1.2 var(--sans);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.whint svg.i{width:14px;height:14px}
+.wg{position:relative;display:grid;gap:6px;justify-content:center;margin:4px 0 0;perspective:600px}
+.wr{display:grid;grid-template-columns:repeat(5,var(--cs,52px));gap:6px}
+.wc{display:grid;place-items:center;height:var(--cs,52px);border:2px solid var(--line);border-radius:6px;font:700 calc(var(--cs,52px) * .48)/1 var(--sans);text-transform:uppercase;color:var(--ink);background:var(--surface);backface-visibility:hidden}
 .wc.in{border-color:var(--line-2)}
 .wc.gn{background:#5a9a4f;border-color:#5a9a4f;color:#fff}
 .wc.ye{background:#c9a227;border-color:#c9a227;color:#fff}
 .wc.gr{background:#8a8d93;border-color:#8a8d93;color:#fff}
 .wc.fix{opacity:.85}
-.wg.small{justify-content:start;gap:4px}
+/* Révélation : chaque case se retourne, puis rebondit (verte), oscille (jaune) ou s’enfonce (grise). */
+.wc.rev{animation-duration:.9s;animation-timing-function:ease;animation-fill-mode:both;animation-delay:calc(var(--i) * .22s)}
+.wc.rev.gn{animation-name:wFlipGn}.wc.rev.ye{animation-name:wFlipYe}.wc.rev.gr{animation-name:wFlipGr}
+@keyframes wFlipGn{0%,30%{background:var(--surface);border-color:var(--line-2);color:var(--ink)}0%{transform:rotateX(0)}30%{transform:rotateX(90deg)}31%{transform:rotateX(90deg);background:#5a9a4f;border-color:#5a9a4f;color:#fff}60%{transform:rotateX(0)}76%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes wFlipYe{0%,30%{background:var(--surface);border-color:var(--line-2);color:var(--ink)}0%{transform:rotateX(0)}30%{transform:rotateX(90deg)}31%{transform:rotateX(90deg);background:#c9a227;border-color:#c9a227;color:#fff}60%{transform:rotateX(0)}72%{transform:rotate(-6deg)}86%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+@keyframes wFlipGr{0%,30%{background:var(--surface);border-color:var(--line-2);color:var(--ink)}0%{transform:rotateX(0)}30%{transform:rotateX(90deg)}31%{transform:rotateX(90deg);background:#8a8d93;border-color:#8a8d93;color:#fff}60%{transform:rotateX(0)}78%{transform:scale(.9)}100%{transform:scale(1)}}
+.wc.pop{animation:wPop .14s ease-out}
+@keyframes wPop{0%{transform:scale(.82)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.wr.shake{animation:wShake .4s ease}
+@keyframes wShake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.wtoast{position:absolute;left:50%;top:-4px;transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font:600 .82rem/1.2 var(--sans);white-space:nowrap;opacity:0;pointer-events:none}
+.wtoast.show{animation:wToast 1.5s ease both}
+@keyframes wToast{0%{opacity:0;transform:translate(-50%,-4px)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.wend{margin-top:12px}
+.late.wend{animation:wFade .4s ease both;animation-delay:1.5s}
+.wc.fix.late{animation:wFade .3s ease both;animation-delay:1.45s}
+@keyframes wFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wg.small{justify-content:start;gap:4px;perspective:none}
 .wr.mini{grid-template-columns:repeat(5,16px);gap:3px}
 .wr.mini .wc{height:16px;border-radius:3px;border-width:0}
-.kb{display:grid;gap:6px;margin-top:14px;user-select:none;-webkit-user-select:none}
+.kb{display:grid;gap:6px;margin-top:12px;user-select:none;-webkit-user-select:none}
 .kr{display:flex;gap:4px;justify-content:center}
-.key{flex:1;max-width:40px;height:50px;border:0;border-radius:6px;background:var(--surface-2);color:var(--ink);font:600 1rem/1 var(--sans);text-transform:uppercase;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.key{flex:1;max-width:40px;height:var(--kh,50px);border:0;border-radius:6px;background:var(--surface-2);color:var(--ink);font:600 1rem/1 var(--sans);text-transform:uppercase;cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
 .key.wide{max-width:60px;flex:1.5}
 .key.gn{background:#5a9a4f;color:#fff}.key.ye{background:#c9a227;color:#fff}.key.gr{background:#8a8d93;color:#fff;opacity:.75}
-@media (max-width:380px){.wr{grid-template-columns:repeat(5,46px)}.wc{height:46px;font-size:1.3rem}.key{height:46px;font-size:.9rem}}
+/* Une touche ne change de couleur qu’après la révélation des cases. */
+.key.late{animation:wKeyLate 1.55s step-end}
+@keyframes wKeyLate{0%{background:var(--surface-2);color:var(--ink);opacity:1}100%{background:var(--surface-2);color:var(--ink);opacity:1}}
+@media (max-width:380px){.key{font-size:.9rem}}
 
 /* ---------- Mobile ---------- */
 @media (max-width:520px){
