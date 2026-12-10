@@ -1,4 +1,4 @@
-// Service worker de Parliamo.
+// Service worker de Promemoria.
 // Stratégie « réseau d'abord » : à chaque ouverture avec internet, l'appli télécharge
 // la dernière version publiée (plus besoin de changer de numéro de version).
 // Sans internet, elle s'ouvre depuis le cache.

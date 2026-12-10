@@ -1,4 +1,4 @@
-# Parliamo – appli d'italien (PWA, sans traduction)
+# Promemoria – appli d'italien (PWA, sans traduction)
 
 Petit site installable sur téléphone, hébergé sur GitHub Pages. Il marche hors ligne après une première ouverture.
 Aucune clé, aucun serveur : ce sont de simples fichiers.

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parliamo – apprendre l’italien en jouant</title>
+<title>Promemoria – apprendre l’italien en jouant</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#faf7f2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Parliamo">
+<meta name="apple-mobile-web-app-title" content="Promemoria">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -92,6 +92,11 @@ details .tw{margin:6px 0 8px}
 .in.ko{border-color:var(--coral);background:var(--coral-bg);opacity:1}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:10px 0 16px}
 .cats .chip{display:flex;align-items:center;gap:8px;border-radius:14px;text-align:left}
+.seg{display:flex;gap:4px;background:var(--th);padding:4px;border-radius:16px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:none;font:600 .9rem inherit;font-family:inherit;color:var(--mute);padding:10px 4px;border-radius:12px;cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:800;box-shadow:0 1px 4px rgba(70,50,20,.15)}
+.lbl{margin:18px 0 0;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.go.wide{width:100%;margin-top:6px}
 #pw .chips{margin:0 0 8px;gap:6px}
 #pw .chip{padding:5px 11px;font-size:.82rem}
 #pw .flash{min-height:92px;padding:12px;gap:3px;border-radius:16px}
@@ -111,7 +116,7 @@ details .tw{margin:6px 0 8px}
 <body>
 <main>
 <header>
-  <div><h1>Parliamo</h1><p class="sub">L’italien, par petites touches.</p></div>
+  <div><h1>Promemoria</h1><p class="sub">L’italien, par petites touches.</p></div>
   
 </header>
 <nav role="tablist" id="tabs">
@@ -122,7 +127,7 @@ details .tw{margin:6px 0 8px}
 <section id="view"></section>
 </main>
 <script>
-const APP_BUILD="2026-12-10.3";
+const APP_BUILD="2026-12-10.4";
 const Q={
 passato:[
 {q:"Ieri sera io ___ al cinema.",o:["sono andato","andavo","ho andato"],a:0,e:"Andare se conjugue avec essere, et c’est un événement précis : passato prossimo.",x:"Ieri sera sono andato al cinema."},
@@ -1019,9 +1024,19 @@ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.r
 let tab="gram",cat="mix",G=null,W={i:0,flip:false,deck:null};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;G=null;W.cat=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
 function render(){({gram:grammar,vocab:vocab,quiz:quizHome})[tab]()}
+let QS='q';
 function quizHome(){
- V.innerHTML=`<div class="card"><h2>Choisis un thème</h2><div class="chips" id="ch">${Object.keys(CATS).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${CATS[k]}</button>`).join("")}</div><h2 style="margin-top:8px">Format</h2><div class="chips">${[["qcm","Choix multiple"],["write","Écrire la réponse"],["mix","Mixte"]].map(m=>`<button class="chip" data-m="${m[0]}" aria-pressed="${QM===m[0]}">${m[1]}</button>`).join("")}</div><button class="go" id="gs">Commencer</button></div><div class="card"><h2>Tableau de conjugaison</h2><p class="def">Un verbe, un temps : remplis les cases vides du tableau.</p><div class="chips">${[["all","Tous les temps"],["pres","Présent"],["imp","Imparfait"],["fut","Futur"],["pc","Passé composé"]].map(m=>`<button class="chip" data-cj="${m[0]}" aria-pressed="${CT===m[0]}">${m[1]}</button>`).join("")}</div><button class="go" id="gc">Commencer le tableau</button></div>`;
- V.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;quizHome()});V.querySelectorAll(".chip[data-m]").forEach(b=>b.onclick=()=>{QM=b.dataset.m;quizHome()});$("#gs").onclick=startQuiz;$("#gc").onclick=conj;V.querySelectorAll(".chip[data-cj]").forEach(b=>b.onclick=()=>{CT=b.dataset.cj;quizHome()})}
+ const seg=`<div class="seg" role="tablist">${[["q","❓","Questions"],["c","🧩","Conjugaison"],["v","🃏","Vocabulaire"]].map(m=>`<button role="tab" data-s="${m[0]}" aria-selected="${QS===m[0]}">${m[1]} ${m[2]}</button>`).join("")}</div>`;
+ const chips=(a,attr,cur)=>`<div class="chips">${a.map(m=>`<button class="chip" data-${attr}="${m[0]}" aria-pressed="${cur===m[0]}">${m[1]}</button>`).join("")}</div>`;
+ let body="";
+ if(QS==="q")body=`<div class="card"><h2>Questions de grammaire</h2><p class="def">Des questions à l’infini, sur le thème de ton choix.</p><p class="lbl">Thème</p><div class="chips" id="ch">${Object.keys(CATS).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${CATS[k]}</button>`).join("")}</div><p class="lbl">Format</p>${chips([["qcm","Choix multiple"],["write","Écrire la réponse"],["mix","Mixte"]],"m",QM)}<button class="go wide" id="gs">Commencer</button></div>`;
+ else if(QS==="c")body=`<div class="card"><h2>Tableau de conjugaison</h2><p class="def">Un verbe, un temps : remplis les cases vides du tableau.</p><p class="lbl">Temps</p>${chips([["all","Tous les temps"],["pres","Présent"],["imp","Imparfait"],["fut","Futur"],["pc","Passé composé"]],"cj",CT)}<button class="go wide" id="gc">Commencer le tableau</button></div>`;
+ else body=`<div class="card" id="pw"></div>`;
+ V.innerHTML=seg+body;
+ V.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{QS=b.dataset.s;quizHome()});
+ if(QS==="v"){words();return}
+ V.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;quizHome()});V.querySelectorAll(".chip[data-m]").forEach(b=>b.onclick=()=>{QM=b.dataset.m;quizHome()});V.querySelectorAll(".chip[data-cj]").forEach(b=>b.onclick=()=>{CT=b.dataset.cj;quizHome()});
+ if($("#gs"))$("#gs").onclick=startQuiz;if($("#gc"))$("#gc").onclick=conj}
 let CT='all';
 const CJT={pres:['presente','présent'],imp:['imperfetto','imparfait'],fut:['futuro','futur'],pc:['passato prossimo','passé composé']};
 const PR=['io (je)','tu (tu)','lui / lei (il / elle)','noi (nous)','voi (vous)','loro (ils / elles)'];
@@ -1075,7 +1090,7 @@ function cjForms(v,t){const r=cjF0(v,t);if(t!=='pc'||!/si$/.test(v.inf))return r
 function cjF0(v,t){if(t!=='pc')return v[t].map(f=>({show:f,ok:[f]}));const e=v.aux==='e',A=e?['sono','sei','è','siamo','siete','sono']:['ho','hai','ha','abbiamo','avete','hanno'],s=v.pp.slice(0,-1);return A.map((a,i)=>{if(!e)return {show:`${a} ${v.pp}`,ok:[`${a} ${v.pp}`]};return i<3?{show:`${a} ${v.pp}/a`,ok:[`${a} ${v.pp}`,`${a} ${s}a`]}:{show:`${a} ${s}i/e`,ok:[`${a} ${s}i`,`${a} ${s}e`]}})}
 function conj(){
  const ts=CT==='all'?Object.keys(CJT):[CT],t=ts[Math.floor(Math.random()*ts.length)],v=CJ[Math.floor(Math.random()*CJ.length)],f=cjForms(v,t),hid=sh([0,1,2,3,4,5]).slice(0,3+Math.floor(Math.random()*2));
- V.innerHTML=`<button class="ghost" id="bq" style="margin-bottom:12px">Retour aux thèmes</button><div class="card"><h2>${v.inf} — ${CJT[t][0]}</h2><p class="def">${v.fr} · ${CJT[t][1]}. Remplis les cases vides.</p><div class="tw"><table><tbody>${PR.map((p,i)=>`<tr><td>${p}</td><td>${hid.includes(i)?`<input class="in" data-i="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${p}" style="width:100%">`:f[i].show}</td></tr>`).join("")}</tbody></table></div><div class="row"><button class="go" id="cv">Vérifier</button></div></div>`;
+ V.innerHTML=`<button class="ghost" id="bq" style="margin-bottom:12px">Retour</button><div class="card"><h2>${v.inf} — ${CJT[t][0]}</h2><p class="def">${v.fr} · ${CJT[t][1]}. Remplis les cases vides.</p><div class="tw"><table><tbody>${PR.map((p,i)=>`<tr><td>${p}</td><td>${hid.includes(i)?`<input class="in" data-i="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${p}" style="width:100%">`:f[i].show}</td></tr>`).join("")}</tbody></table></div><div class="row"><button class="go" id="cv">Vérifier</button></div></div>`;
  $("#bq").onclick=quizHome;const ins=[...V.querySelectorAll("input[data-i]")];ins[0].focus();let done=false;
  const go=()=>{if(done){conj();return}done=true;ins.forEach(x=>{const c=f[+x.dataset.i],ok=c.ok.some(a=>norm(a)===norm(x.value));x.disabled=true;x.classList.add(ok?"ok":"ko");if(!ok)x.parentNode.insertAdjacentHTML("beforeend",`<small style="display:block;color:var(--basil)">${c.show}</small>`)});$("#cv").textContent="Nouveau tableau"};
  $("#cv").onclick=go;ins.forEach(x=>x.onkeydown=e=>{if(e.key==="Enter"){const k=ins.indexOf(x);if(!done&&k<ins.length-1)ins[k+1].focus();else go()}})}
@@ -1086,7 +1101,7 @@ function more(){let b=sh(G.pool);const l=G.qs[G.qs.length-1];if(l&&b.length>1&&b
 function answerW(v){const q=G.qs[G.n],ans=q.ans||q.o[q.a],good=norm(v)===norm(ans);$("#wa").disabled=true;$("#wk").disabled=true;const g=$("#gp");if(g){g.textContent=good?v.trim():ans;g.className="gap "+(good?"ok":"ko")}G.tot++;if(good)G.ok++;$("#fb").innerHTML=`<div class="fb"><p><strong>${good?"Bravo !":"Pas tout à fait."}</strong> ${good?(v.trim().toLowerCase()!==ans.toLowerCase()?"Écriture exacte : <b>"+ans+"</b>. ":""):"Réponse : <b>"+ans+"</b>. "}${q.e}</p><p class="x">${q.x}</p></div><div class="row"><button class="go" id="nx">Question suivante</button></div>`;$("#nx").onclick=()=>{G.n++;if(G.n>=G.qs.length)more();ask()};$("#nx").focus()}
 function ask(){
  const q=G.qs[G.n],txt=q.q.replace("___",'<span class="gap" id="gp">&nbsp;&nbsp;&nbsp;</span>');
- V.innerHTML=`<div class="row" style="margin:0 0 12px"><button class="ghost" id="bq">Retour aux thèmes</button></div><div class="card"><p class="q">${txt}</p>${q.w?`<div class="row" style="margin:0"><input class="in" id="wa" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="wk">Valider</button></div>`:`<div class="opts">${q.idx.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join("")}</div>`}<div id="fb"></div></div>`;
+ V.innerHTML=`<div class="row" style="margin:0 0 12px"><button class="ghost" id="bq">Retour</button></div><div class="card"><p class="q">${txt}</p>${q.w?`<div class="row" style="margin:0"><input class="in" id="wa" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="wk">Valider</button></div>`:`<div class="opts">${q.idx.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join("")}</div>`}<div id="fb"></div></div>`;
  V.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));$("#bq").onclick=quizHome;if(q.w){const wa=$("#wa"),go=()=>{if(wa.value.trim())answerW(wa.value)};wa.focus();$("#wk").onclick=go;wa.onkeydown=e=>{if(e.key==="Enter")go()}}}
 function answer(k){
  const q=G.qs[G.n],good=k===q.a;
@@ -1640,14 +1655,14 @@ function vocab(){
  // Tri alphabétique automatique (sans tenir compte de l’article ni des accents) : les nouveaux mots sont rangés tout seuls.
  const key=w=>noart(norm(w[0]));Object.values(WC).forEach(c=>c.w.sort((a,b)=>key(a).localeCompare(key(b),'it')||a[0].localeCompare(b[0],'it')));
  const ks=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
- V.innerHTML=`<details class='card sec' open><summary><h2>Cartes de vocabulaire</h2></summary><div class='sb' id='pw'></div></details><h2 style='margin:26px 0 10px;font-size:1.25rem;font-weight:800'>Tous les mots</h2><input class='in' id='sr' placeholder='Chercher un mot…' aria-label='Chercher un mot' style='width:100%;margin-bottom:14px'><div id='vl'></div>`;
+ V.innerHTML=`<input class='in' id='sr' placeholder='Chercher un mot…' aria-label='Chercher un mot' style='width:100%;margin-bottom:14px'><div id='vl'></div>`;
  const draw=q=>{const n=norm(q);$('#vl').innerHTML=ks.map(k=>{const r=WC[k].w.filter(w=>!n||norm(w[0]).includes(n)||norm(w[1]).includes(n)||norm(pl(w,k)||'').includes(n));return r.length?`<details class='card sec'${n?' open':''}><summary><h2><span aria-hidden='true'>${IC[k]}</span> ${WC[k].n}</h2></summary><div class='sb'>${T(['Italien','Pluriel','Français'],r.map(w=>[w[0],pl(w,k)||'—',w[1]]))}</div></details>`:''}).join('')||`<p class='def'>Aucun mot trouvé.</p>`};
- draw('');$('#sr').oninput=e=>draw(e.target.value);words()}
+ draw('');$('#sr').oninput=e=>draw(e.target.value)}
 function words(){
  W.dir=W.dir||'it';
  const src=()=>W.cat&&WC[W.cat]?WC[W.cat].w.map(x=>[...x,W.cat]):Object.keys(WC).flatMap(k=>WC[k].w.map(x=>[...x,k]));if(!W.deck||W.dc!==(W.cat||'')){W.deck=sh(src());W.dc=W.cat||'';W.i=0;W.flip=false;W.res=null;W.v=''}
  const w=W.deck[W.i%W.deck.length],itf=W.dir==='it',front=itf?w[0]:w[1],back=itf?w[1]:w[0],r=W.res;
- $('#pw').innerHTML=`<div class='chips'><button class='chip' data-d='it' aria-pressed='${itf}'>IT → FR</button><button class='chip' data-d='fr' aria-pressed='${!itf}'>FR → IT</button></div>${W.note?`<p class='def'><strong>${W.note}</strong></p>`:''}<button class='flash' id='fl'>${W.flip?`<span class='w'>${back}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span style='color:var(--sea);font-weight:600'>${w[2]}</span>${TR[w[0]]?`<small>${TR[w[0]]}</small>`:''}`:`<span class='w'>${front}</span><small>${itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small>`}</button><div class='row'><input class='in' id='an' placeholder='Ta réponse (ou touche la carte)' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' aria-label='Ta réponse'><button class='go' id='ck'>Mot suivant</button></div>${r?`<div class='fb'><p><strong>${r.ok?'Bravo !':'Pas tout à fait.'}</strong> ${r.ok?'':'Réponse : '+back}</p></div>`:''}`;
+ $('#pw').innerHTML=`<h2>Cartes de vocabulaire</h2><select class='in' id='wc' aria-label='Catégorie' style='width:100%;margin:6px 0 10px'><option value=''>Toutes les catégories</option>${Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr')).map(k=>`<option value='${k}'${W.cat===k?' selected':''}>${IC[k]} ${WC[k].n}</option>`).join('')}</select><div class='chips'><button class='chip' data-d='it' aria-pressed='${itf}'>IT → FR</button><button class='chip' data-d='fr' aria-pressed='${!itf}'>FR → IT</button></div>${W.note?`<p class='def'><strong>${W.note}</strong></p>`:''}<button class='flash' id='fl'>${W.flip?`<span class='w'>${back}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span style='color:var(--sea);font-weight:600'>${w[2]}</span>${TR[w[0]]?`<small>${TR[w[0]]}</small>`:''}`:`<span class='w'>${front}</span><small>${itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small>`}</button><div class='row'><input class='in' id='an' placeholder='Ta réponse (ou touche la carte)' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' aria-label='Ta réponse'><button class='go' id='ck'>Mot suivant</button></div>${r?`<div class='fb'><p><strong>${r.ok?'Bravo !':'Pas tout à fait.'}</strong> ${r.ok?'':'Réponse : '+back}</p></div>`:''}`;
  const an=$('#an');an.value=W.v||'';an.disabled=!!r;W.note='';
  const next=note=>{W.i++;if(W.i>=W.deck.length){W.deck=sh(src());W.i=0}W.flip=false;W.res=null;W.v='';W.note=note||'';words()};
  const chk=()=>{if(W.res){next();return}const v=an.value;if(!v.trim()){next();return}if(same(v,back)){next('Bravo !');return}W.v=v;W.res={ok:false};W.flip=true;words()};
@@ -1656,6 +1671,7 @@ function words(){
  
  
  
+ $('#wc').onchange=e=>{W.cat=e.target.value||null;words()};
  V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{W.dir=b.dataset.d;W.flip=false;W.res=null;W.v='';words()})}
 const UPD_RE=/APP_BUILD\s*=\s*"([^"]+)"/;
 function showUpdate(){if($("#upd"))return;const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");d.innerHTML='<span>Une mise à jour est disponible.</span><button id="updb">Mettre à jour</button>';document.body.appendChild(d);$("#updb").onclick=()=>{$("#updb").disabled=true;$("#updb").textContent="Mise à jour…";location.reload()}}
