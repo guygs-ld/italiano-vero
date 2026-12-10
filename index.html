@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parliamo – apprendre l’italien en jouant</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#14283a">
+<meta name="theme-color" content="#faf7f2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Parliamo">
@@ -13,92 +13,98 @@
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--bg:#f3f6f4;--card:#ffffff;--ink:#14283a;--mute:#5b6b78;--line:#d6dfe3;--lemon:#f5c518;--basil:#23744b;--basil-bg:#dff1e6;--coral:#c8402f;--coral-bg:#fbe3df;--sea:#1b4d73;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c27;--card:#172836;--ink:#eaf1f5;--mute:#9db0bd;--line:#2a3f4f;--basil:#5fcf92;--basil-bg:#16372a;--coral:#ff8a78;--coral-bg:#3d211d;--sea:#7fb8e0;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1c27;--card:#172836;--ink:#eaf1f5;--mute:#9db0bd;--line:#2a3f4f;--basil:#5fcf92;--basil-bg:#16372a;--coral:#ff8a78;--coral-bg:#3d211d;--sea:#7fb8e0;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#faf7f2;--card:#ffffff;--ink:#1f2a37;--mute:#5d6874;--line:#e7e0d4;--lemon:#e3b02a;--hl:#fdf6e3;--th:#f4efe6;--zebra:#fbf9f5;--pri:#1f6b4a;--on-pri:#ffffff;--basil:#1f6b4a;--basil-bg:#e2f2e8;--coral:#b8392a;--coral-bg:#fbe7e2;--sea:#1d4e89;--focus:#1d6fd6;--sh:0 1px 2px rgba(70,50,20,.05),0 8px 22px rgba(70,50,20,.06);--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11181f;--card:#1a242d;--ink:#eef2f5;--mute:#a5b2bd;--line:#2d3a46;--lemon:#f0c64a;--hl:#2a2616;--th:#212d38;--zebra:#1e2933;--pri:#52c08c;--on-pri:#0b1f15;--basil:#6fd6a0;--basil-bg:#16372a;--coral:#ff9484;--coral-bg:#3d211d;--sea:#8dbdf1;--focus:#8dbdf1;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11181f;--card:#1a242d;--ink:#eef2f5;--mute:#a5b2bd;--line:#2d3a46;--lemon:#f0c64a;--hl:#2a2616;--th:#212d38;--zebra:#1e2933;--pri:#52c08c;--on-pri:#0b1f15;--basil:#6fd6a0;--basil-bg:#16372a;--coral:#ff9484;--coral-bg:#3d211d;--sea:#8dbdf1;--focus:#8dbdf1;--sh:none;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:680px;margin:0 auto;padding:20px 16px 56px}
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
-h1{margin:0;font-size:2.3rem;line-height:1;font-weight:800;letter-spacing:-.02em}
-.sub{margin:4px 0 0;color:var(--mute);font-size:.95rem}
-.pts{text-align:right;font-weight:600;font-size:.95rem;white-space:nowrap}
-.pts b{display:block;font-size:1.5rem;line-height:1}
-nav{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:20px}
-nav button{flex:1;font:600 .98rem inherit;font-family:inherit;border:0;background:none;color:var(--mute);padding:10px 6px;border-radius:10px;cursor:pointer}
-nav button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
-button:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
-.card h2{margin:0 0 6px;font-size:1.35rem;font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:700px;margin:0 auto;padding:22px 16px 120px}
+header{margin-bottom:22px}
+header::after{content:"";display:block;width:72px;height:5px;margin-top:12px;border-radius:3px;background:linear-gradient(90deg,#2e9d63 0 33.3%,#e8e2d6 33.3% 66.6%,#d2452f 66.6%)}
+h1{margin:0;font-family:var(--serif);font-size:2.5rem;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:var(--mute);font-size:1rem}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(70,50,20,.07)}
+nav button{flex:1;max-width:210px;display:flex;flex-direction:column;align-items:center;gap:1px;font:600 .82rem/1.2 inherit;font-family:inherit;border:0;background:none;color:var(--mute);padding:7px 4px;border-radius:14px;cursor:pointer}
+nav button::before{content:attr(data-i);font-size:1.35rem;line-height:1.25;filter:grayscale(.7);opacity:.85}
+nav button[aria-selected="true"]{background:var(--basil-bg);color:var(--pri);font-weight:800}
+nav button[aria-selected="true"]::before{filter:none;opacity:1}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px;box-shadow:var(--sh)}
+.card h2{margin:0 0 6px;font-family:var(--serif);font-size:1.35rem;font-weight:700;line-height:1.25}
 .def{color:var(--mute);margin:0 0 12px}
-.rule{border-left:4px solid var(--lemon);padding:2px 0 2px 12px;margin:12px 0}
-.ex{display:grid;gap:2px;padding:9px 0;border-top:1px solid var(--line)}
+.lead{margin:2px 0 12px}
+.rule{border-left:4px solid var(--lemon);background:var(--hl);padding:10px 14px;margin:14px 0;border-radius:0 12px 12px 0}
+.rule b{display:block;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.rule ul{margin:4px 0 0;padding-left:20px}.rule li{margin:4px 0}
+.ex{display:grid;gap:2px;padding:10px 0 10px 12px;margin-left:2px;border-left:3px solid var(--line);margin-top:8px}
 .ex .it{font-weight:600;color:var(--sea)}
 .ex .fr{color:var(--mute);font-size:.93rem}
-.fiche{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.fiche strong{font-size:1.1rem}.fiche span{color:var(--mute);font-size:.92rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
 .chip{font:600 .95rem inherit;font-family:inherit;padding:9px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.go{font:800 1.05rem inherit;font-family:inherit;border:0;border-radius:12px;background:var(--lemon);color:#14283a;padding:13px 22px;cursor:pointer}
-.ghost{font:600 .95rem inherit;font-family:inherit;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:12px;padding:10px 16px;cursor:pointer}
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:var(--lemon);transition:width .3s}
-.q{font-size:1.45rem;line-height:1.35;font-weight:600;margin:0 0 18px}
+.chip[aria-pressed="true"]{border-color:var(--pri);background:var(--pri);color:var(--on-pri)}
+.go{font:700 1.05rem inherit;font-family:inherit;border:0;border-radius:14px;background:var(--pri);color:var(--on-pri);padding:13px 24px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.16)}
+.go:active{transform:translateY(1px);box-shadow:none}
+.ghost{font:600 .95rem inherit;font-family:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 16px;cursor:pointer}
+.bar{height:9px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:6px;transition:width .3s}
+.q{font-family:var(--serif);font-size:1.5rem;line-height:1.35;font-weight:600;margin:0 0 18px}
 .gap{display:inline-block;min-width:4.5ch;border-bottom:3px solid var(--lemon);text-align:center;padding:0 4px}
 .gap.ok{border-color:var(--basil);color:var(--basil)}.gap.ko{border-color:var(--coral);color:var(--coral)}
-.opts{display:grid;gap:9px}
-.opt{font:600 1.05rem inherit;font-family:inherit;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.opts{display:grid;gap:10px}
+.opt{font:600 1.05rem inherit;font-family:inherit;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+@media (hover:hover){.opt:not(:disabled):hover,.chip:hover,.ghost:hover{border-color:var(--pri)}}
 .opt.ok{background:var(--basil-bg);border-color:var(--basil)}
 .opt.ko{background:var(--coral-bg);border-color:var(--coral)}
 .opt:disabled{cursor:default}
-.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .fb p{margin:0 0 6px}.fb .x{color:var(--sea);font-weight:600}
-.big{font-size:3rem;font-weight:800;line-height:1;margin:6px 0}
-.flash{width:100%;min-height:190px;text-align:center;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px}
-.flash .w{font-size:2rem;font-weight:800}
+.big{font-family:var(--serif);font-size:3.2rem;font-weight:700;line-height:1;margin:6px 0}
+.flash{width:100%;min-height:190px;text-align:center;font:inherit;color:inherit;background:linear-gradient(160deg,var(--card),var(--th));border:1px solid var(--line);border-radius:20px;padding:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:var(--sh)}
+.flash .w{font-family:var(--serif);font-size:2.05rem;font-weight:700;line-height:1.2}
 .flash small{color:var(--mute)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.tw{overflow-x:auto;margin:0 0 6px}
+.tw{overflow-x:auto;margin:6px 0 8px;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:.94rem}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{background:var(--bg);color:var(--mute);font-weight:600;white-space:nowrap}
-td:first-child{font-weight:600}
-.card h3{font-size:1rem;margin:18px 0 8px;font-weight:800}
-details{border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden}
-summary{cursor:pointer;font-weight:800;padding:12px 14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--mute);font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700}
+.card h3{font-family:var(--serif);font-size:1.1rem;margin:22px 0 6px;font-weight:700;border-left:4px solid var(--lemon);padding-left:10px;line-height:1.3}
+details{border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+summary{cursor:pointer;font-weight:700;padding:13px 14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--mute);font-weight:600}
-details[open] summary::after{content:'−'}
-details[open] summary{border-bottom:1px solid var(--line)}
-summary:focus-visible{outline:3px solid var(--lemon);outline-offset:-3px}
-details .tw{margin:0}
+summary::after{content:'+';flex:none;width:28px;height:28px;border-radius:50%;background:var(--th);color:var(--mute);font-weight:700;display:grid;place-items:center;line-height:1}
+details[open]>summary::after{content:'−';background:var(--basil-bg);color:var(--pri)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+details .tw{margin:6px 0 8px}
 .sec{padding:0;overflow:hidden}
-.sec>summary{padding:16px 20px}
+.sec>summary{padding:17px 20px}
 .sec>summary h2{margin:0}
-.sb{padding:6px 20px 14px}
-.in{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
-.in:focus-visible{outline:3px solid var(--lemon);outline-offset:1px}
+.sb{padding:12px 20px 18px}
+.in{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.in:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
 .in:disabled,.go:disabled{opacity:.55}
 .in.ok{border-color:var(--basil);background:var(--basil-bg);opacity:1}
 .in.ko{border-color:var(--coral);background:var(--coral-bg);opacity:1}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin:10px 0 16px}
-.cats .chip{display:flex;align-items:center;gap:8px;border-radius:12px;text-align:left}
+.cats .chip{display:flex;align-items:center;gap:8px;border-radius:14px;text-align:left}
 #pw .chips{margin:0 0 8px;gap:6px}
 #pw .chip{padding:5px 11px;font-size:.82rem}
-#pw .flash{min-height:92px;padding:12px;gap:3px;border-radius:14px}
+#pw .flash{min-height:92px;padding:12px;gap:3px;border-radius:16px}
 #pw .flash .w{font-size:1.5rem;line-height:1.2}
 #pw .flash small{font-size:.8rem}
 #pw .def{margin:0 0 6px;font-size:.85rem}
 #pw .row{margin-top:8px;flex-wrap:nowrap}
 #pw .fb{margin-top:8px;padding:8px 12px}
 #pw .fb p{margin:0}
-@media (max-width:520px){nav button{font-size:.8rem;padding:10px 2px}}
+@media (max-width:520px){main{padding-left:12px;padding-right:12px}.card{padding:16px}.card.sec{padding:0}.sb{padding:8px 10px 14px}.sec>summary{padding:15px 14px}h1{font-size:2.2rem}th,td{padding:8px 6px}table{font-size:.9rem}th{font-size:.68rem;letter-spacing:.02em}.ex{padding-left:10px}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-#upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.28);max-width:656px;margin:0 auto;font-weight:600}
-#upd button{font:800 .95rem inherit;font-family:inherit;border:0;border-radius:10px;background:var(--lemon);color:#14283a;padding:9px 14px;cursor:pointer;white-space:nowrap}
+#upd{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.3);max-width:676px;margin:0 auto;font-weight:600}
+#upd button{font:800 .95rem inherit;font-family:inherit;border:0;border-radius:10px;background:#f0c64a;color:#1f2a37;padding:9px 14px;cursor:pointer;white-space:nowrap}
 #upd button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
@@ -109,26 +115,14 @@ details .tw{margin:0}
   
 </header>
 <nav role="tablist" id="tabs">
-  <button role="tab" data-t="learn" aria-selected="true">Apprendre</button>
-  <button role="tab" data-t="gram" aria-selected="false">Grammaire</button>
-  <button role="tab" data-t="vocab" aria-selected="false">Vocabulaire</button>
-  <button role="tab" data-t="quiz" aria-selected="false">S’entraîner</button>
-  
+  <button role="tab" data-t="gram" data-i="📖" aria-selected="true">Grammaire</button>
+  <button role="tab" data-t="vocab" data-i="🔤" aria-selected="false">Vocabulaire</button>
+  <button role="tab" data-t="quiz" data-i="✏️" aria-selected="false">S’entraîner</button>
 </nav>
 <section id="view"></section>
 </main>
 <script>
-const APP_BUILD="2026-12-10.2";
-const FICHES=[
-{t:"Passato prossimo",s:"Le passé composé",d:"Temps du passé pour une action terminée. Il se forme avec l’auxiliaire avere ou essere + le participe passé.",r:"Avec essere (verbes de mouvement, pronominaux), le participe s’accorde avec le sujet : lei è andata, loro sono andati. Avec avere, pas d’accord (sauf devant lo, la, li, le).",ex:[["Ieri ho mangiato una pizza.","Hier, j’ai mangé une pizza."],["Sono andato al cinema.","Je suis allé au cinéma."],["Maria si è alzata presto.","Maria s’est levée tôt."]]},
-{t:"Imperfetto",s:"L’imparfait",d:"Temps du passé pour une habitude, une description ou une action en cours dans le passé.",r:"Terminaisons en -vo, -vi, -va, -vamo, -vate, -vano : parlavo, parlavi, parlava… Il sert de décor, le passato prossimo de l’événement.",ex:[["Da bambino andavo sempre al mare.","Enfant, j’allais toujours à la mer."],["Mentre guardavo la TV, il telefono è squillato.","Pendant que je regardais la télé, le téléphone a sonné."],["Faceva freddo e pioveva.","Il faisait froid et il pleuvait."]]},
-{t:"Pronoms directs",s:"mi, ti, lo, la, ci, vi, li, le",d:"Ils remplacent le complément d’objet direct (qui ? quoi ?) pour éviter une répétition.",r:"Ils se placent avant le verbe. Au passé composé, le participe s’accorde avec lo/la/li/le : le mele ? Le ho comprate. Anna ? L’ho vista.",ex:[["Vedi Marco ? Sì, lo vedo.","Tu vois Marco ? Oui, je le vois."],["Hai comprato le mele ? Sì, le ho comprate.","Tu as acheté les pommes ? Oui, je les ai achetées."],["Mi senti ? Sì, ti sento.","Tu m’entends ? Oui, je t’entends."]]},
-{t:"Accords",s:"Genre et nombre",d:"L’adjectif s’accorde avec le nom : -o (masc. sing.), -a (fém. sing.), -i (masc. plur.), -e (fém. plur.).",r:"Les adjectifs en -e (interessante, grande) ont deux formes seulement : -e au singulier, -i au pluriel, pour les deux genres.",ex:[["Una casa bella.","Une belle maison."],["I ragazzi sono simpatici.","Les garçons sont sympathiques."],["Le ragazze sono stanche.","Les filles sont fatiguées."]]},
-{t:'Presente',s:'Le présent',c:'presente',d:'Action habituelle, action en cours, vérité générale, ou futur proche.',r:'Terminaisons : -o, -i, -a/-e, -iamo, -ate/-ete/-ite, -ano/-ono. Certains verbes en -ire prennent -isc- (finisco, finisci…). Très utile à connaître : andare, fare, venire, volere, dire.',ex:[['Parlo italiano.','Je parle italien.'],['Domani vado a Roma.','Demain je vais à Rome.'],['Sto mangiando.','Je suis en train de manger.']]},
-{t:'Futuro semplice',s:'Le futur',c:'futuro',d:'Action à venir, ou supposition sur le présent.',r:'On remplace -re par -r et on ajoute -ò, -ai, -à, -emo, -ete, -anno. Les verbes en -are changent a en e : parlare → parlerò.',ex:[['Domani andrò a Roma.','Demain j’irai à Rome.'],['Noi mangeremo la pizza.','Nous mangerons la pizza.'],['Sarà stanco.','Il doit être fatigué.']]},
-{t:'Imperativo informale',s:'Impératif : tu et Lei',c:'imperativo',d:'Pour donner un ordre, un conseil ou une invitation. Tu : on tutoie. Lei : on vouvoie poliment une personne.',r:'Tu : -are → -a (parla), -ere/-ire → -i (vendi, dormi). Lei : -are → -i (parli), -ere/-ire → -a (venda, dorma). Négatif tu : non + infinitif (non parlare) ; négatif Lei : non + forme Lei.',ex:[['Mangia piano !','Mange doucement ! (tu)'],['Aspetti un momento, per favore.','Attendez un instant, s’il vous plaît. (Lei)'],['Non parlare così !','Ne parle pas comme ça ! (tu)'],['Leggi il testo e completa le frasi.','Lis le texte et complète les phrases. (tu)'],['Firmi qui e spedisca il modulo.','Signez ici et envoyez le formulaire. (Lei)']]},
-{t:'Numeri',s:'Les nombres',w:'numeri',d:'Les nombres de 0 à 100 servent à compter, dire l’âge, les prix et l’heure.',r:'De 21 à 99, on colle dizaine et unité : trentadue. La voyelle finale de la dizaine tombe devant uno et otto : ventuno, ventotto. Après 20, tre prend un accent : ventitré.',ex:[['Ho ventitré anni.','J’ai 23 ans.'],['Costa quarantacinque euro.','Ça coûte 45 euros.'],['Siamo in sei.','Nous sommes six.']]},
-{t:'Gerundio',s:'Le gérondif',c:'gerundio',d:'Forme invariable du verbe : action en cours, simultanéité, manière ou cause.',r:'-are → -ando ; -ere et -ire → -endo. Avec stare : sto mangiando (je suis en train de manger). Irréguliers : facendo, dicendo, bevendo.',ex:[['Sto studiando italiano.','Je suis en train d’étudier l’italien.'],['Cammino ascoltando la musica.','Je marche en écoutant de la musique.'],['Studiando si impara.','En étudiant, on apprend.']]}];
+const APP_BUILD="2026-12-10.3";
 const Q={
 passato:[
 {q:"Ieri sera io ___ al cinema.",o:["sono andato","andavo","ho andato"],a:0,e:"Andare se conjugue avec essere, et c’est un événement précis : passato prossimo.",x:"Ieri sera sono andato al cinema."},
@@ -1022,14 +1016,9 @@ const save=()=>{try{localStorage.setItem("parliamo",JSON.stringify(S))}catch(e){
 const $=s=>document.querySelector(s),V=$("#view");
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let tab="learn",cat="mix",G=null,W={i:0,flip:false,deck:null};
+let tab="gram",cat="mix",G=null,W={i:0,flip:false,deck:null};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;G=null;W.cat=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));render()});
-function render(){({learn:learn,gram:grammar,vocab:vocab,quiz:quizHome})[tab]()}
-function learn(i){
- if(typeof i==="number"){const f=FICHES[i];V.innerHTML=`<button class="ghost" id="bk">Retour</button><div class="card" style="margin-top:12px"><h2>${f.t}</h2><p class="def">${f.d}</p><div class="rule">${f.r}</div>${f.ex.map(e=>`<div class="ex"><span class="it">${e[0]}</span><span class="fr">${e[1]}</span></div>`).join("")}</div><button class="go" id="tr">${f.w?"Réviser les mots":"M’entraîner là-dessus"}</button>`;
- $("#bk").onclick=()=>learn();$("#tr").onclick=()=>{const w=f.w;tab=w?"vocab":"quiz";if(w)W.cat=w;else cat=f.c||["passato","passato","pronomi","accordi"][i];document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===tab));w?vocab():startQuiz()};return}
- V.innerHTML=[4,0,1,5,6,8,2,3,7].map((k,n)=>{const f=FICHES[k];return `<button class="fiche" data-k="${k}"><div><strong>${n+1}. ${f.t}</strong><br><span>${f.s}</span></div><span>Voir</span></button>`}).join("");
- V.querySelectorAll(".fiche").forEach(b=>b.onclick=()=>learn(+b.dataset.k))}
+function render(){({gram:grammar,vocab:vocab,quiz:quizHome})[tab]()}
 function quizHome(){
  V.innerHTML=`<div class="card"><h2>Choisis un thème</h2><div class="chips" id="ch">${Object.keys(CATS).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${k===cat}">${CATS[k]}</button>`).join("")}</div><h2 style="margin-top:8px">Format</h2><div class="chips">${[["qcm","Choix multiple"],["write","Écrire la réponse"],["mix","Mixte"]].map(m=>`<button class="chip" data-m="${m[0]}" aria-pressed="${QM===m[0]}">${m[1]}</button>`).join("")}</div><button class="go" id="gs">Commencer</button></div><div class="card"><h2>Tableau de conjugaison</h2><p class="def">Un verbe, un temps : remplis les cases vides du tableau.</p><div class="chips">${[["all","Tous les temps"],["pres","Présent"],["imp","Imparfait"],["fut","Futur"],["pc","Passé composé"]].map(m=>`<button class="chip" data-cj="${m[0]}" aria-pressed="${CT===m[0]}">${m[1]}</button>`).join("")}</div><button class="go" id="gc">Commencer le tableau</button></div>`;
  V.querySelectorAll(".chip[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;quizHome()});V.querySelectorAll(".chip[data-m]").forEach(b=>b.onclick=()=>{QM=b.dataset.m;quizHome()});$("#gs").onclick=startQuiz;$("#gc").onclick=conj;V.querySelectorAll(".chip[data-cj]").forEach(b=>b.onclick=()=>{CT=b.dataset.cj;quizHome()})}
@@ -1109,8 +1098,8 @@ function answer(k){
 function end(){
  
  const p=G.tot?G.ok/G.tot:0,m=p>=.9?"Parfait, complimenti !":p>=.6?"Bien joué, continue.":"Relis la fiche puis réessaie.";
- V.innerHTML=`<div class="card"><h2>Résultat</h2><div class="big">${G.ok} / ${G.tot}</div><p class="def">${m}</p><div class="row"><button class="go" id="rp">Rejouer</button><button class="ghost" id="bt">Autres thèmes</button><button class="ghost" id="fi">Relire les fiches</button></div></div>`;
- $("#rp").onclick=startQuiz;$("#bt").onclick=quizHome;$("#fi").onclick=()=>{tab="learn";document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t==="learn"));render()}}
+ V.innerHTML=`<div class="card"><h2>Résultat</h2><div class="big">${G.ok} / ${G.tot}</div><p class="def">${m}</p><div class="row"><button class="go" id="rp">Rejouer</button><button class="ghost" id="bt">Autres thèmes</button><button class="ghost" id="fi">Relire la grammaire</button></div></div>`;
+ $("#rp").onclick=startQuiz;$("#bt").onclick=quizHome;$("#fi").onclick=()=>{tab="gram";document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t==="gram"));render()}}
 const T=(h,r)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const EXS={
 'Presente|Verbes réguliers':[['Io parlo italiano.','Je parle italien.'],['Loro dormono presto.','Ils dorment tôt.']],
@@ -1148,8 +1137,21 @@ Object.assign(EXS,{
 'Gerundio|Avec un pronom':[['Mi sto preparando per l’esame.','Je me prépare pour l’examen.'],['Vedendolo, ho sorriso.','En le voyant, j’ai souri.']],
 'Gerundio|Gérondif passé':[['Avendo capito, ho risposto.','Ayant compris, j’ai répondu.'],['Essendo uscita presto, sono arrivata in orario.','Étant sortie tôt, je suis arrivée à l’heure.']]});
 const exs=(t,b)=>b.replace(/(<h3>(.*?)<\/h3>)(<div class="tw">[\s\S]*?<\/table><\/div>)/g,(m,h,n,tb)=>h+tb+(EXS[t+'|'+n]?EXS[t+'|'+n].map(e=>`<div class="ex"><span class="it">${e[0]}</span><span class="fr">${e[1]}</span></div>`).join(''):''));
+const GX={
+"Presente":"<p class=\"lead\">Le présent est le temps de base : il sert à décrire ce qui se passe maintenant, les habitudes et les vérités générales. On l’emploie aussi pour un futur proche (« Domani parto »). Les verbes se rangent en trois familles selon leur infinitif : -are, -ere, -ire. On retire la terminaison et on ajoute celle de la personne.</p><div class=\"rule\"><b>À retenir</b><ul><li>Le pronom sujet (io, tu…) est facultatif : <i>parlo</i> suffit pour dire « je parle ». On le garde pour insister ou lever un doute.</li><li>Les verbes en -ire forment deux groupes : <i>dormire</i> (dormo) et <i>finire</i> (finisco, avec -isc- sauf à noi et voi).</li><li>Les verbes les plus fréquents sont irréguliers : essere, avere, andare, fare, venire, uscire… À apprendre par cœur.</li></ul></div>",
+"Passato prossimo":"<p class=\"lead\">Le passé composé raconte une action terminée. Il se forme avec un auxiliaire (avere ou essere) au présent, suivi du participe passé. C’est le temps du récit au quotidien : « Ieri ho mangiato una pizza ».</p><div class=\"rule\"><b>À retenir</b><ul><li>La majorité des verbes prennent <i>avere</i> ; le participe ne change pas.</li><li>Avec <i>essere</i> (verbes de mouvement, de changement d’état et verbes pronominaux), le participe s’accorde avec le sujet : <i>Maria è andata</i>, <i>noi siamo usciti</i>.</li><li>Participe régulier : -ato (-are), -uto (-ere), -ito (-ire). Beaucoup de participes fréquents sont irréguliers : fatto, detto, visto, preso, scritto…</li></ul></div>",
+"Imperfetto":"<p class=\"lead\">L’imparfait décrit le décor, les habitudes du passé et les actions qui durent, sans en indiquer le début ni la fin. Il répond à « comment c’était ? » alors que le passato prossimo répond à « qu’est-ce qui s’est passé ? ».</p><div class=\"rule\"><b>À retenir</b><ul><li>Mots-signaux : <i>sempre, di solito, ogni giorno, da bambino, mentre</i>.</li><li>Formation très régulière : infinitif sans -re + -vo, -vi, -va, -vamo, -vate, -vano.</li><li>Peu d’irréguliers : essere (ero), fare (facevo), dire (dicevo), bere (bevevo).</li><li>On peut combiner les deux : <i>Mentre mangiavo, è arrivato Luca</i> (action longue + événement).</li></ul></div>",
+"Futuro semplice":"<p class=\"lead\">Le futur simple exprime ce qui arrivera, mais aussi une supposition sur le présent (« Sarà stanco » = il doit être fatigué). À l’oral, l’italien utilise souvent le présent pour un futur proche ; le futur est plus fréquent pour les projets lointains et les hypothèses.</p><div class=\"rule\"><b>À retenir</b><ul><li>On garde l’infinitif sans -e final et on ajoute -ò, -ai, -à, -emo, -ete, -anno.</li><li>Les verbes en -are changent a en e : <i>parlare → parlerò</i>.</li><li>Certains verbes raccourcissent leur radical : andare → <i>andrò</i>, avere → <i>avrò</i>, essere → <i>sarò</i>.</li><li>Verbes en -care / -gare : on ajoute un h pour garder le son dur (<i>cercherò, pagherò</i>).</li></ul></div>",
+"Imperativo informale":"<p class=\"lead\">L’impératif sert à donner un ordre, un conseil ou une consigne. Ici, deux formes : <i>tu</i> (amis, famille, collègues proches) et <i>Lei</i> (forme de politesse, une seule personne).</p><div class=\"rule\"><b>À retenir</b><ul><li>Tu : -are → -a (<i>parla</i>), -ere/-ire → -i (<i>scrivi, dormi</i>). Lei : on inverse (<i>parli, scriva</i>).</li><li>À la forme négative avec tu, on utilise <i>non</i> + l’infinitif : <i>Non parlare !</i></li><li>Les pronoms se soudent à l’impératif affirmatif : <i>dimmi, fallo, alzati</i>.</li><li>Irréguliers à connaître : andare (vai), fare (fai), dire (di’), essere (sii), avere (abbi).</li></ul></div>",
+"Gerundio":"<p class=\"lead\">Le gérondif correspond au français « en + participe présent » (en parlant) et, avec <i>stare</i>, à « être en train de ». Il est invariable : il ne s’accorde jamais.</p><div class=\"rule\"><b>À retenir</b><ul><li>Formation : -are → -ando (<i>parlando</i>) ; -ere et -ire → -endo (<i>vendendo, dormendo</i>).</li><li><i>Stare + gérondif</i> = action en cours : <i>Sto cucinando</i>.</li><li>Il exprime la manière, la cause ou la simultanéité : <i>Studiando, impari</i>.</li><li>Irréguliers : fare → facendo, dire → dicendo, bere → bevendo.</li></ul></div>",
+"Pronoms directs":"<p class=\"lead\">Les pronoms compléments d’objet direct remplacent un nom pour éviter la répétition (« Vedo Marco → Lo vedo »). Ils répondent à la question « qui ? / quoi ? ».</p><div class=\"rule\"><b>À retenir</b><ul><li>Ils se placent <b>avant</b> le verbe conjugué : <i>Lo vedo</i>.</li><li>Ils se collent à l’infinitif (en perdant le -e) : <i>vederlo, mangiarla</i>.</li><li>Au passato prossimo, le participe s’accorde avec le pronom : <i>L’ho vista</i> (la = féminin).</li><li>Lo et la s’élident devant ho, hai, ha… : <i>l’ho, l’hai, l’ha</i>.</li></ul></div>",
+"Accords":"<p class=\"lead\">En italien, l’article, le nom et l’adjectif portent tous la marque du genre (masculin / féminin) et du nombre (singulier / pluriel). Ils doivent donc « s’accorder » entre eux.</p><div class=\"rule\"><b>À retenir</b><ul><li>Noms en -o : masculin (<i>il ragazzo</i> → i ragazzi). Noms en -a : féminin (<i>la ragazza</i> → le ragazze).</li><li>Noms en -e : masculin ou féminin, pluriel en -i (<i>il fiore → i fiori, la notte → le notti</i>).</li><li>Adjectifs en -o : quatre formes (buono, buona, buoni, buone) ; adjectifs en -e : deux formes (grande, grandi).</li><li>Attention aux pluriels en -ch- / -gh- : <i>amica → amiche</i>, <i>lago → laghi</i>.</li></ul></div>",
+"Numeri":"<p class=\"lead\">Les nombres servent à compter, dire son âge, demander un prix ou donner l’heure. Les dizaines et les centaines se collent aux unités pour former un seul mot.</p><div class=\"rule\"><b>À retenir</b><ul><li>De 0 à 10 : à connaître par cœur ; de 11 à 16, les formes ont leur propre terminaison en -dici.</li><li>La voyelle finale d’une dizaine tombe devant <i>uno</i> et <i>otto</i> : <i>ventuno, trentotto</i>.</li><li><i>Tre</i> prend un accent à la fin d’un nombre : <i>ventitré</i>.</li><li>Mille devient <i>mila</i> au pluriel : <i>duemila</i> ; cent reste invariable : <i>duecento</i>.</li></ul></div>"
+};
+GX["Preposizioni articolate"]="<p class=\"lead\">Les prépositions simples (di, a, da, in, su) se « soudent » à l’article défini qui suit pour former un seul mot : <i>a + il = al</i>, <i>di + la = della</i>. C’est obligatoire à l’écrit comme à l’oral. Pour choisir la bonne forme, il faut donc connaître l’article du nom.</p><div class=\"rule\"><b>À retenir</b><ul><li>Étape 1 : trouver l’article défini du nom (il, lo, l’, la, i, gli, le).</li><li>Étape 2 : lire le tableau à l’intersection préposition / article.</li><li>Con et per se contractent rarement (col, pel sont vieillis) : on écrit <i>con il, per la</i>.</li><li>Pas de contraction avec un article indéfini (<i>in un negozio</i>) ni devant un nom de ville ou de pays sans article.</li></ul></div>";
+Object.assign(EXS,{"Preposizioni articolate|Les articles définis (rappel)": [["Il ragazzo e l’amica studiano.", "Le garçon et l’amie étudient."], ["Gli studenti hanno lo zaino.", "Les étudiants ont le sac à dos."]], "Preposizioni articolate|Le tableau des contractions": [["Vado al mercato con la sorella del mio amico.", "Je vais au marché avec la sœur de mon ami."], ["Le chiavi sono nello zaino, il telefono è sul tavolo.", "Les clés sont dans le sac à dos, le téléphone est sur la table."], ["Torno dalla scuola alle cinque.", "Je reviens de l’école à cinq heures."]], "Preposizioni articolate|Le sens de chaque préposition": [["Parlo con il medico dei miei problemi.", "Je parle au médecin de mes problèmes."], ["Dopo il lavoro vado dal parrucchiere.", "Après le travail, je vais chez le coiffeur."]], "Preposizioni articolate|Quand on n’utilise pas l’article": [["Domani resto a casa.", "Demain, je reste à la maison."], ["Lavoro in ufficio e torno in treno.", "Je travaille au bureau et je rentre en train."]], "Preposizioni articolate|Le partitif : del, dei, delle…": [["Vorrei dell’acqua e dei biscotti.", "Je voudrais de l’eau et des biscuits."], ["Ho incontrato degli amici al bar.", "J’ai rencontré des amis au bar."]], "Preposizioni articolate|L’heure, le jour, l’année": [["Il film inizia alle nove.", "Le film commence à neuf heures."], ["Nel 2027 andrò negli Stati Uniti.", "En 2027, j’irai aux États-Unis."]]});
 function grammar(){
- const sec=(t,d,b)=>`<details class="card sec"><summary><h2>${t}</h2></summary><div class="sb"><p class="def">${d}</p>${exs(t,b)}</div></details>`;
+ const sec=(t,d,b)=>`<details class="card sec"><summary><h2>${t}</h2></summary><div class="sb"><p class="def">${d}</p>${GX[t]||""}${exs(t,b)}</div></details>`;
  V.innerHTML=
  sec("Presente","Action habituelle, action en cours, vérité générale, ou futur proche.",
   "<h3>Verbes réguliers</h3>"+T(["","-are : parlare","-ere : vendere","-ire : dormire","-ire (-isc) : finire"],[["io","parlo","vendo","dormo","finisco"],["tu","parli","vendi","dormi","finisci"],["lui / lei","parla","vende","dorme","finisce"],["noi","parliamo","vendiamo","dormiamo","finiamo"],["voi","parlate","vendete","dormite","finite"],["loro","parlano","vendono","dormono","finiscono"]])+
@@ -1188,6 +1190,14 @@ function grammar(){
   "<h3>Les pronoms</h3>"+T(["Personne","Pronom","Exemple","Français"],[["io","mi","Mi senti ?","me"],["tu","ti","Ti sento.","te"],["lui","lo","Lo vedo.","le"],["lei","la","La vedo.","la"],["noi","ci","Ci aspetta.","nous"],["voi","vi","Vi chiamo.","vous"],["loro (m.)","li","Li conosco.","les"],["loro (f.)","le","Le conosco.","les"]])+
   "<h3>Au passato prossimo : le participe s’accorde</h3>"+T(["Pronom","Participe","Exemple"],[["lo","-o","L’ho visto."],["la","-a","L’ho vista."],["li","-i","Li ho visti."],["le","-e","Le ho viste."]])+
   "<p class=\"def\">Lo et la s’élident devant ho, hai, ha… : l’ho, l’hai, l’ha.</p>")+
+ sec('Preposizioni articolate',"Préposition simple + article défini : elles se soudent en un seul mot.",
+  '<h3>Les articles définis (rappel)</h3>'+T(['Cas','Singulier','Pluriel'],[['Masc. – cas général','il libro','i libri'],['Masc. – voyelle','l’amico','gli amici'],['Masc. – s + consonne, z, gn, ps','lo studente, lo zaino','gli studenti, gli zaini'],['Fém. – cas général','la casa','le case'],['Fém. – voyelle','l’amica','le amiche']])+
+  '<h3>Le tableau des contractions</h3>'+T(['Prép.','il','lo','l’','la','i','gli','le'],[['di','del','dello','dell’','della','dei','degli','delle'],['a','al','allo','all’','alla','ai','agli','alle'],['da','dal','dallo','dall’','dalla','dai','dagli','dalle'],['in','nel','nello','nell’','nella','nei','negli','nelle'],['su','sul','sullo','sull’','sulla','sui','sugli','sulle']])+
+  '<h3>Le sens de chaque préposition</h3>'+T(['Prép.','Emploi principal','Exemple','Français'],[['di','appartenance, origine, matière, sujet','Il telefono della mia amica.','Le téléphone de mon amie.'],['a','destination, lieu précis, heure, personne (à qui ?)','Telefono alla nonna.','J’appelle ma grand-mère.'],['da','provenance, « chez », durée','Vengo dal lavoro.','Je viens du travail.'],['in','lieu (dans), pays, moyen de transport, année','Sono nello studio.','Je suis dans le bureau.'],['su','sur, au sujet de','Il libro è sullo scaffale.','Le livre est sur l’étagère.'],['con','avec (pas de contraction courante)','Esco con le amiche.','Je sors avec mes amies.'],['per','pour, par, à destination de','Questo regalo è per i bambini.','Ce cadeau est pour les enfants.']])+
+  '<h3>Quand on n’utilise pas l’article</h3>'+T(['Cas','Exemple','Français'],[['a casa, a scuola, a letto','Sono a casa.','Je suis à la maison.'],['in + lieu de vie ou de travail','Lavoro in banca.','Je travaille à la banque.'],['in + moyen de transport','Vado in macchina.','Je vais en voiture.'],['a + ville, in + pays','Abito in Belgio, a Liegi.','J’habite en Belgique, à Liège.'],['Pays avec article','Vivo negli Stati Uniti.','Je vis aux États-Unis.'],['di + matière ou origine','Una sciarpa di lana.','Une écharpe en laine.']])+
+  '<h3>Quand ne pas contracter</h3>'+T(['Cas','À éviter','Correct'],[['Article indéfini (un, una)','nel un negozio','in un negozio'],['Possessif + famille au singulier','alla mia madre','a mia madre'],['Possessif + autre nom','—','alla mia amica'],['Nom de ville','al Roma','a Roma'],['con, per, tra, fra','col, pel (vieilli)','con il, per il']])+
+  '<h3>Le partitif : del, dei, delle…</h3>'+T(['Forme','Sens','Exemple','Français'],[['del, dello, della, dell’','du, de la, de l’ (une partie)','Voglio del pane.','Je veux du pain.'],['dei, degli, delle','des (quelques)','Ho comprato dei libri.','J’ai acheté des livres.'],['Négation','pas de partitif','Non ho comprato libri.','Je n’ai pas acheté de livres.']])+
+  '<h3>L’heure, le jour, l’année</h3>'+T(['Emploi','Exemple','Français'],[['Heure précise : a + le','Arrivo alle otto.','J’arrive à huit heures.'],['Habitude : article défini seul','Il sabato vado al mercato.','Le samedi, je vais au marché.'],['Année : in + il','Nel 2020 ero a Milano.','En 2020, j’étais à Milan.']]))+
  sec("Accords","L’article, le nom et l’adjectif s’accordent en genre et en nombre.",
   "<h3>Article + nom</h3>"+T(["","Singulier","Pluriel"],[["Masculin","il ragazzo","i ragazzi"],["Féminin","la ragazza","le ragazze"]])+
   "<h3>Adjectifs</h3>"+T(["Type","Masc. sing.","Fém. sing.","Masc. plur.","Fém. plur."],[["en -o","buono","buona","buoni","buone"],["en -co","simpatico","simpatica","simpatici","simpatiche"],["en -e","grande","grande","grandi","grandi"]]))+
@@ -1627,6 +1637,8 @@ Object.assign(PLO,{'il condominio':'i condomini','lo smartphone':'gli smartphone
 NP.push('la fiducia','la rabbia','il traffico','la salute','il vicinato');
 })();
 function vocab(){
+ // Tri alphabétique automatique (sans tenir compte de l’article ni des accents) : les nouveaux mots sont rangés tout seuls.
+ const key=w=>noart(norm(w[0]));Object.values(WC).forEach(c=>c.w.sort((a,b)=>key(a).localeCompare(key(b),'it')||a[0].localeCompare(b[0],'it')));
  const ks=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
  V.innerHTML=`<details class='card sec' open><summary><h2>Cartes de vocabulaire</h2></summary><div class='sb' id='pw'></div></details><h2 style='margin:26px 0 10px;font-size:1.25rem;font-weight:800'>Tous les mots</h2><input class='in' id='sr' placeholder='Chercher un mot…' aria-label='Chercher un mot' style='width:100%;margin-bottom:14px'><div id='vl'></div>`;
  const draw=q=>{const n=norm(q);$('#vl').innerHTML=ks.map(k=>{const r=WC[k].w.filter(w=>!n||norm(w[0]).includes(n)||norm(w[1]).includes(n)||norm(pl(w,k)||'').includes(n));return r.length?`<details class='card sec'${n?' open':''}><summary><h2><span aria-hidden='true'>${IC[k]}</span> ${WC[k].n}</h2></summary><div class='sb'>${T(['Italien','Pluriel','Français'],r.map(w=>[w[0],pl(w,k)||'—',w[1]]))}</div></details>`:''}).join('')||`<p class='def'>Aucun mot trouvé.</p>`};
