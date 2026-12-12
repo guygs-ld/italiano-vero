@@ -8,6 +8,9 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 - Pas de système de progression façon Duolingo : ni points, ni séries de jours, ni records.
 - Pas de traduction libre.
 - Vocabulaire toujours trié par ordre alphabétique (fait automatiquement à l’affichage).
+- Colonne « Singulier » : chaque mot est écrit au singulier avec son article (il, lo, la, l’), traduction française au singulier.
+  Seuls les mots qui s’emploient au pluriel en italien (gli occhiali, le forbici, i soldi, i pantaloni…) gardent
+  l’article pluriel : ils s’affichent alors dans la colonne « Pluriel ».
 - Noms des sections de grammaire en italien.
 - Mot du jour : 5 lettres, 5 essais, seuls les mots du vocabulaire sont acceptés ; pour l’instant sans limite
   d’un mot par jour (`WOTD_ILLIMITE` dans `js/motdujour.js`).

@@ -31,5 +31,8 @@ function srsLearn(k){if(!S.srs[k]){S.srs[k]={s:1,d:addDays(today(),1)};save()}}
 const srsQuand=j=>j<=0?"À revoir aujourd’hui.":j===1?"Prochaine révision demain.":`Prochaine révision dans ${j} jours.`;
 
 // Ancienne liste « mots à revoir » : ses mots passent dans la révision, à revoir aujourd’hui.
-function srsMigrate(){const w=S.wrong||{},t=today();Object.keys(w).forEach(k=>{if(!S.srs[k])S.srs[k]={s:0,d:t}});delete S.wrong;save()}
+// Mots renommés (mis au singulier le 12/12) : les favoris et révisions déjà enregistrés suivent.
+const RENOMMES={"i bambini": "il bambino", "i genitori": "il genitore", "i capelli": "il capello", "i calzini": "il calzino", "le ciabatte": "la ciabatta", "i guanti": "il guanto", "gli orecchini": "l’orecchino", "le scarpe": "la scarpa", "le scarpe da ginnastica": "la scarpa da ginnastica", "le lasagne": "la lasagna", "le carte": "la carta da gioco", "gli auricolari": "l’auricolare", "le indicazioni": "l’indicazione", "i broccoli": "il broccolo", "i fuochi d’artificio": "il fuoco d’artificio", "gli occhi": "l’occhio"};
+function srsMigrate(){
+ Object.entries(RENOMMES).forEach(([a,b])=>{const i=S.fav.w.indexOf(a);if(i>=0){if(S.fav.w.includes(b))S.fav.w.splice(i,1);else S.fav.w[i]=b}if(S.srs[a]){if(!S.srs[b])S.srs[b]=S.srs[a];delete S.srs[a]}});const w=S.wrong||{},t=today();Object.keys(w).forEach(k=>{if(!S.srs[k])S.srs[k]={s:0,d:t}});delete S.wrong;save()}
 srsMigrate();

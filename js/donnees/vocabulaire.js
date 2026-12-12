@@ -7,8 +7,8 @@
 // Un mot ne doit apparaître qu’une fois dans tout le fichier (le test outils/verifier.py le contrôle).
 // Pluriel irrégulier → PLO ; mot sans pluriel → NP ; sinon le pluriel est calculé automatiquement (pl(), vocabulaire.js).
 
-const PLO={"la mano": "le mani", "la foto": "le foto", "la moto": "le moto", "il braccio": "le braccia", "il dito": "le dita", "il ginocchio": "le ginocchia", "l’orecchio": "le orecchie", "l’uovo": "le uova", "l’ape": "le api", "il collega": "i colleghi", "lo zio": "gli zii", "l’estate": "le estati", "l’escursione": "le escursioni", "l’applicazione": "le applicazioni", "stanco/a": "stanchi / stanche", "il problema": "i problemi", "il turista": "i turisti", "il pigiama": "i pigiami", "il clima": "i climi", "il cinema": "i cinema", "il fine settimana": "i fine settimana", "sabato": "i sabati", "domenica": "le domeniche", "l’uomo": "gli uomini", "l’osso": "le ossa", "il labbro": "le labbra", "il ciglio": "le ciglia", "il sopracciglio": "le sopracciglia", "il lenzuolo": "le lenzuola", "il paio": "le paia", "il centinaio": "le centinaia", "il migliaio": "le migliaia", "lo stomaco": "gli stomaci", "l’università": "le università", "il file": "i file", "il video": "i video", "vecchio": "vecchi / vecchie", "il giornalista": "i giornalisti", "il dentista": "i dentisti", "l’autista": "gli autisti", "il cacciavite": "i cacciavite", "il conto corrente": "i conti correnti", "la camera singola": "le camere singole", "la camera doppia": "le camere doppie", "il garage": "i garage", "il mouse": "i mouse", "la serie": "le serie", "l’assunzione": "le assunzioni", "il fuso orario": "i fusi orari", "il condominio": "i condomini", "lo smartphone": "gli smartphone", "il responsabile": "i responsabili", "l’interrogazione": "le interrogazioni", "l’emozione": "le emozioni", "l’assicurazione": "le assicurazioni", "l’alluvione": "le alluvioni", "il puzzle": "i puzzle", "il software": "i software", "il capolinea": "i capolinea", "l’allergia": "le allergie", "la lavastoviglie": "le lavastoviglie", "la guida turistica": "le guide turistiche", "la visita guidata": "le visite guidate", "l’ufficio turistico": "gli uffici turistici", "la macchina fotografica": "le macchine fotografiche", "lo stabilimento balneare": "gli stabilimenti balneari", "la crema solare": "le creme solari", "il centro commerciale": "i centri commerciali", "la zona pedonale": "le zone pedonali", "il figlio unico": "i figli unici", "lo stagista": "gli stagisti", "il dito del piede": "le dita dei piedi", "il cruciverba": "i cruciverba", "il diploma": "i diplomi", "entusiasta": "entusiasti / entusiaste", "il dio": "gli dei", "il bue": "i buoi", "l’eco": "gli echi", "il tempio": "i templi", "il miglio": "le miglia", "il grido": "le grida", "l’urlo": "le urla", "il corno": "le corna", "l’ala": "le ali", "l’arma": "le armi", "il belga": "i belgi", "lo psicologo": "gli psicologi", "il tema": "i temi", "il programma": "i programmi", "il pianeta": "i pianeti", "il poeta": "i poeti", "la crisi": "le crisi", "l’analisi": "le analisi", "la radio": "le radio", "il re": "i re", "il secondo piatto": "i secondi piatti", "lo studio medico": "gli studi medici", "antico": "antichi / antiche", "il farmacista": "i farmacisti", "l’elettricista": "gli elettricisti", "il commercialista": "i commercialisti", "il barista": "i baristi", "il pilota": "i piloti", "il musicista": "i musicisti", "il fico": "i fichi", "l’asparago": "gli asparagi", "l’atleta": "gli atleti / le atlete", "l’ufficio postale": "gli uffici postali", "il codice fiscale": "i codici fiscali", "la camera matrimoniale": "le camere matrimoniali", "la cassaforte": "le casseforti", "l’uovo di Pasqua": "le uova di Pasqua", "il giorno festivo": "i giorni festivi", "la chiave inglese": "le chiavi inglesi", "il nastro adesivo": "i nastri adesivi", "beige": "beige (invariable)", "bordeaux": "bordeaux (invariable)", "lilla": "lilla (invariable)", "fucsia": "fucsia (invariable)", "avorio": "avorio (invariable)", "ocra": "ocra (invariable)", "nocciola": "nocciola (invariable)", "a righe": "a righe (invariable)", "a quadri": "a quadri (invariable)", "a pois": "a pois (invariable)"};
-const NP=["il freddo", "il caldo", "la frutta", "la carne", "il riso", "il latte", "la benzina", "il calcio", "la pensione completa", "il Natale", "la Pasqua", "il Capodanno", "il miele", "la farina", "il sangue", "la lana", "il cotone", "la seta", "la matematica", "l’altro ieri", "la fiducia", "la rabbia", "il traffico", "la salute", "il vicinato", "lì", "così", "la vergogna", "sì", "il burro", "il pepe", "guarire", "il tennis", "il nuoto", "il ciclismo", "il wifi", "la gente", "l’andata e ritorno", "l’estero", "il pieno", "lo zucchero", "l’aglio", "la panna", "il parmigiano", "il basilico", "la carne macinata", "la polizia", "la disoccupazione", "la merce", "il sudore", "la moda", "l’umidità", "l’afa", "il fango", "il fresco", "il calore", "il giardinaggio", "il tempo libero", "la mezzanotte", "il mezzogiorno", "l’inglese", "la biologia", "la chimica", "la fisica", "la felicità", "la nostalgia", "l’ansia", "la calma", "piangere", "la natura", "l’acqua frizzante", "l’acqua naturale", "il nord", "il sud", "l’est", "l’ovest", "il pronto soccorso", "il riposo", "ammalarsi", "la pallavolo", "la pallacanestro", "l’atletica", "la vela", "l’equitazione", "lo yoga", "la mezza pensione", "l’aria condizionata", "il servizio in camera", "la Vigilia di Natale", "l’Epifania", "il Carnevale", "la carta vetrata"];
+const PLO={"l’indicazione": "le indicazioni", "la mano": "le mani", "la foto": "le foto", "la moto": "le moto", "il braccio": "le braccia", "il dito": "le dita", "il ginocchio": "le ginocchia", "l’orecchio": "le orecchie", "l’uovo": "le uova", "l’ape": "le api", "il collega": "i colleghi", "lo zio": "gli zii", "l’estate": "le estati", "l’escursione": "le escursioni", "l’applicazione": "le applicazioni", "stanco/a": "stanchi / stanche", "il problema": "i problemi", "il turista": "i turisti", "il pigiama": "i pigiami", "il clima": "i climi", "il cinema": "i cinema", "il fine settimana": "i fine settimana", "sabato": "i sabati", "domenica": "le domeniche", "l’uomo": "gli uomini", "l’osso": "le ossa", "il labbro": "le labbra", "il ciglio": "le ciglia", "il sopracciglio": "le sopracciglia", "il lenzuolo": "le lenzuola", "il paio": "le paia", "il centinaio": "le centinaia", "il migliaio": "le migliaia", "lo stomaco": "gli stomaci", "l’università": "le università", "il file": "i file", "il video": "i video", "vecchio": "vecchi / vecchie", "il giornalista": "i giornalisti", "il dentista": "i dentisti", "l’autista": "gli autisti", "il cacciavite": "i cacciavite", "il conto corrente": "i conti correnti", "la camera singola": "le camere singole", "la camera doppia": "le camere doppie", "il garage": "i garage", "il mouse": "i mouse", "la serie": "le serie", "l’assunzione": "le assunzioni", "il fuso orario": "i fusi orari", "il condominio": "i condomini", "lo smartphone": "gli smartphone", "il responsabile": "i responsabili", "l’interrogazione": "le interrogazioni", "l’emozione": "le emozioni", "l’assicurazione": "le assicurazioni", "l’alluvione": "le alluvioni", "il puzzle": "i puzzle", "il software": "i software", "il capolinea": "i capolinea", "l’allergia": "le allergie", "la lavastoviglie": "le lavastoviglie", "la guida turistica": "le guide turistiche", "la visita guidata": "le visite guidate", "l’ufficio turistico": "gli uffici turistici", "la macchina fotografica": "le macchine fotografiche", "lo stabilimento balneare": "gli stabilimenti balneari", "la crema solare": "le creme solari", "il centro commerciale": "i centri commerciali", "la zona pedonale": "le zone pedonali", "il figlio unico": "i figli unici", "lo stagista": "gli stagisti", "il dito del piede": "le dita dei piedi", "il cruciverba": "i cruciverba", "il diploma": "i diplomi", "entusiasta": "entusiasti / entusiaste", "il dio": "gli dei", "il bue": "i buoi", "l’eco": "gli echi", "il tempio": "i templi", "il miglio": "le miglia", "il grido": "le grida", "l’urlo": "le urla", "il corno": "le corna", "l’ala": "le ali", "l’arma": "le armi", "il belga": "i belgi", "lo psicologo": "gli psicologi", "il tema": "i temi", "il programma": "i programmi", "il pianeta": "i pianeti", "il poeta": "i poeti", "la crisi": "le crisi", "l’analisi": "le analisi", "la radio": "le radio", "il re": "i re", "il secondo piatto": "i secondi piatti", "lo studio medico": "gli studi medici", "antico": "antichi / antiche", "il farmacista": "i farmacisti", "l’elettricista": "gli elettricisti", "il commercialista": "i commercialisti", "il barista": "i baristi", "il pilota": "i piloti", "il musicista": "i musicisti", "il fico": "i fichi", "l’asparago": "gli asparagi", "l’atleta": "gli atleti / le atlete", "l’ufficio postale": "gli uffici postali", "il codice fiscale": "i codici fiscali", "la camera matrimoniale": "le camere matrimoniali", "la cassaforte": "le casseforti", "l’uovo di Pasqua": "le uova di Pasqua", "il giorno festivo": "i giorni festivi", "la chiave inglese": "le chiavi inglesi", "il nastro adesivo": "i nastri adesivi", "beige": "beige (invariable)", "bordeaux": "bordeaux (invariable)", "lilla": "lilla (invariable)", "fucsia": "fucsia (invariable)", "avorio": "avorio (invariable)", "ocra": "ocra (invariable)", "nocciola": "nocciola (invariable)", "a righe": "a righe (invariable)", "a quadri": "a quadri (invariable)", "a pois": "a pois (invariable)"};
+const NP=["il sale","il riscaldamento","il freddo", "il caldo", "la frutta", "la carne", "il riso", "il latte", "la benzina", "il calcio", "la pensione completa", "il Natale", "la Pasqua", "il Capodanno", "il miele", "la farina", "il sangue", "la lana", "il cotone", "la seta", "la matematica", "l’altro ieri", "la fiducia", "la rabbia", "il traffico", "la salute", "il vicinato", "lì", "così", "la vergogna", "sì", "il burro", "il pepe", "guarire", "il tennis", "il nuoto", "il ciclismo", "il wifi", "la gente", "l’andata e ritorno", "l’estero", "il pieno", "lo zucchero", "l’aglio", "la panna", "il parmigiano", "il basilico", "la carne macinata", "la polizia", "la disoccupazione", "la merce", "il sudore", "la moda", "l’umidità", "l’afa", "il fango", "il fresco", "il calore", "il giardinaggio", "il tempo libero", "la mezzanotte", "il mezzogiorno", "l’inglese", "la biologia", "la chimica", "la fisica", "la felicità", "la nostalgia", "l’ansia", "la calma", "piangere", "la natura", "l’acqua frizzante", "l’acqua naturale", "il nord", "il sud", "l’est", "l’ovest", "il pronto soccorso", "il riposo", "ammalarsi", "la pallavolo", "la pallacanestro", "l’atletica", "la vela", "l’equitazione", "lo yoga", "la mezza pensione", "l’aria condizionata", "il servizio in camera", "la Vigilia di Natale", "l’Epifania", "il Carnevale", "la carta vetrata"];
 
 const WC={},IC={},TR={};
 `#general|Général|book|0
@@ -92,7 +92,7 @@ solo|seulement|Ho solo un euro.|Je n’ai qu’un euro.
 soprattutto|surtout|Mi piace soprattutto la pizza.|J’aime surtout la pizza.
 spesso|souvent|Vado spesso al cinema.|Je vais souvent au cinéma.
 stanco/a|fatigué(e)|Sono stanca dopo il lavoro.|Je suis fatiguée après le travail.
-tardi|tard|Siamo arrivati tardi.|Nous sommes arrivés en retard.
+tardi|tard|Siamo arrivati tardi.|Nous sommes arrivés tard.
 troppo|trop|È troppo tardi.|Il est trop tard.
 tutto|tout|Ho capito tutto.|J’ai tout compris.
 volentieri|volontiers|Vengo volentieri !|Je viens volontiers !
@@ -112,7 +112,7 @@ il cassetto|le tiroir|Le forbici sono nel cassetto.|Les ciseaux sont dans le tir
 il cestino|la poubelle, la corbeille|Butta la carta nel cestino.|Jette le papier dans la poubelle.
 il coltello|le couteau|Il coltello è affilato.|Le couteau est tranchant.
 il condominio|l’immeuble (copropriété)|Abito in un condominio.|J’habite dans un immeuble.
-la coperta|la couverture|Ho freddo : una coperta.|J’ai froid : une couverture.
+la coperta|la couverture|Ho freddo, mi serve una coperta.|J’ai froid, il me faut une couverture.
 il corridoio|le couloir|Il bagno è in fondo al corridoio.|La salle de bain est au bout du couloir.
 il cortile|la cour|I bambini giocano in cortile.|Les enfants jouent dans la cour.
 il cucchiaio|la cuillère|Prendo un cucchiaio.|Je prends une cuillère.
@@ -149,7 +149,7 @@ la sala da pranzo|la salle à manger|Mangiamo nella sala da pranzo.|Nous mangeon
 il salotto|le salon|Guardiamo la TV in salotto.|Nous regardons la télé au salon.
 le scale|l’escalier|Salgo le scale.|Je monte l’escalier.
 la scopa|le balai|Prendo la scopa.|Je prends le balai.
-la scrivania|le bureau (meuble)|Lavoro alla scrivania.|Je travaille au bureau.
+la scrivania|le bureau (meuble)|Lavoro alla scrivania.|Je travaille à mon bureau.
 la sedia|la chaise|Siediti sulla sedia.|Assieds-toi sur la chaise.
 la soffitta|le grenier|Salgo in soffitta.|Je monte au grenier.
 il soffitto|le plafond|Il soffitto è alto.|Le plafond est haut.
@@ -180,7 +180,7 @@ la dogana|la douane|Passiamo la dogana.|Nous passons la douane.
 l’estero|l’étranger|Lavoro all’estero.|Je travaille à l’étranger.
 fare le valigie|faire ses valises|Stasera faccio le valigie.|Ce soir, je fais mes valises.
 il finestrino|la vitre, le hublot|Mi siedo al finestrino.|Je m’assois côté fenêtre.
-il fuso orario|le fuseau horaire|Cambio fuso orario.|Je change de fuseau horaire.
+il fuso orario|le fuseau horaire|Qui c’è un fuso orario diverso.|Ici, le fuseau horaire est différent.
 la guida|le guide|La guida parla italiano.|Le guide parle italien.
 la guida turistica|le guide touristique (livre)|Ho comprato una guida turistica.|J’ai acheté un guide touristique.
 l’itinerario|l’itinéraire|L’itinerario è lungo.|L’itinéraire est long.
@@ -294,7 +294,7 @@ la frutta|les fruits|Mangio molta frutta.|Je mange beaucoup de fruits.
 i frutti di mare|les fruits de mer|Spaghetti ai frutti di mare.|Des spaghettis aux fruits de mer.
 il gelato|la glace|Un gelato al limone.|Une glace au citron.
 l’insalata|la salade|Mangio un’insalata.|Je mange une salade.
-le lasagne|les lasagnes|Le lasagne della nonna.|Les lasagnes de grand-mère.
+la lasagna|la lasagne|Le lasagne della nonna.|Les lasagnes de grand-mère.
 il latte|le lait|Bevo il latte.|Je bois du lait.
 la marmellata|la confiture|Pane e marmellata.|Du pain et de la confiture.
 la mela|la pomme|Mangio una mela.|Je mange une pomme.
@@ -397,7 +397,7 @@ l’adolescente|l’adolescent|Mio figlio è un adolescente.|Mon fils est un ado
 l’amico|l’ami|Un amico mi aspetta.|Un ami m’attend.
 l’anziano|la personne âgée|Aiuto un anziano ad attraversare la strada.|J’aide une personne âgée à traverser la rue.
 assomigliare|ressembler|Assomigli a tua madre.|Tu ressembles à ta mère.
-i bambini|les enfants|I bambini giocano.|Les enfants jouent.
+il bambino|l’enfant, le petit garçon|I bambini giocano.|Les enfants jouent.
 il bisnonno|l’arrière-grand-père|Il mio bisnonno era contadino.|Mon arrière-grand-père était paysan.
 la cognata|la belle-sœur|Mia cognata è simpatica.|Ma belle-sœur est sympathique.
 il cognato|le beau-frère|Mio cognato è medico.|Mon beau-frère est médecin.
@@ -416,7 +416,7 @@ il figlio unico|le fils unique|Sono figlio unico.|Je suis fils unique.
 il fratello|le frère|Ho un fratello.|J’ai un frère.
 il gemello|le jumeau|Ha un fratello gemello.|Il a un frère jumeau.
 il genero|le gendre|Il genero è gentile.|Le gendre est gentil.
-i genitori|les parents|I miei genitori sono a casa.|Mes parents sont à la maison.
+il genitore|le parent (le père ou la mère)|I miei genitori sono a casa.|Mes parents sont à la maison.
 la madre|la mère|Mia madre cucina bene.|Ma mère cuisine bien.
 la mamma|la maman|La mamma prepara la cena.|Maman prépare le dîner.
 il marito|le mari|Mio marito è italiano.|Mon mari est italien.
@@ -496,7 +496,7 @@ lo stagista|le stagiaire|Lo stagista impara in fretta.|Le stagiaire apprend vite
 lo stipendio|le salaire|Lo stipendio arriva domani.|Le salaire arrive demain.
 lo straordinario|les heures supplémentaires|Faccio gli straordinari.|Je fais des heures supplémentaires.
 il successo|le succès|Il progetto è un successo.|Le projet est un succès.
-la telefonata|l’appel téléphonique|Ho una telefonata.|J’ai un appel.
+la telefonata|l’appel téléphonique|Devo fare una telefonata.|Je dois passer un coup de fil.
 il tirocinio|le stage|Faccio un tirocinio.|Je fais un stage.
 la trasferta|le déplacement professionnel|Sono in trasferta a Roma.|Je suis en déplacement à Rome.
 il turno|le tour de service|Ho il turno di notte.|Je suis de service de nuit.
@@ -509,8 +509,8 @@ la barba|la barbe|Ha la barba lunga.|Il a la barbe longue.
 il battito|le battement|Il battito del cuore è regolare.|Le battement du cœur est régulier.
 la bocca|la bouche|Apri la bocca.|Ouvre la bouche.
 il braccio|le bras|Mi fa male il braccio.|Mon bras me fait mal.
-i capelli|les cheveux|Ha i capelli lunghi.|Il a les cheveux longs.
-la caviglia|la cheville|Mi sono storto la caviglia.|Je me suis foulé la cheville.
+il capello|le cheveu|Ha i capelli lunghi.|Il a les cheveux longs.
+la caviglia|la cheville|Mi sono slogato la caviglia.|Je me suis foulé la cheville.
 il cervello|le cerveau|Il cervello lavora sempre.|Le cerveau travaille toujours.
 la cicatrice|la cicatrice|Ha una cicatrice sul mento.|Il a une cicatrice au menton.
 il ciglio|le cil|Ha le ciglia lunghe.|Elle a les cils longs.
@@ -540,21 +540,20 @@ la lingua|la langue|Mi sono morso la lingua.|Je me suis mordu la langue.
 il livido|le bleu, l’hématome|Ho un livido sul braccio.|J’ai un bleu sur le bras.
 la mano|la main|Lavati le mani !|Lave-toi les mains !
 il medico|le médecin|Chiamo il medico.|J’appelle le médecin.
-il mento|le menton|Ha il mento forte.|Il a le menton fort.
+il mento|le menton|Ha il mento appuntito.|Il a le menton pointu.
 il muscolo|le muscle|Ho un muscolo contratto.|J’ai un muscle contracté.
 il naso|le nez|Ho il naso chiuso.|J’ai le nez bouché.
 la nuca|la nuque|Ho un dolore alla nuca.|J’ai une douleur à la nuque.
-gli occhi|les yeux|Ha gli occhi azzurri.|Il a les yeux bleus.
 l’occhio|l’œil|Mi fa male l’occhio.|J’ai mal à l’œil.
 l’orecchio|l’oreille|Mi fa male l’orecchio.|J’ai mal à l’oreille.
 l’osso|l’os|Mi sono rotto un osso.|Je me suis cassé un os.
 il palmo|la paume|Il palmo della mano.|La paume de la main.
 la pancia|le ventre|Ho mal di pancia.|J’ai mal au ventre.
 la pelle|la peau|Ho la pelle secca.|J’ai la peau sèche.
-il petto|la poitrine|Ho dolore al petto.|J’ai mal à la poitrine.
+il petto|la poitrine|Ho un dolore al petto.|J’ai une douleur à la poitrine.
 il piede|le pied|Ho male al piede.|J’ai mal au pied.
 il pollice|le pouce|Alzo il pollice.|Je lève le pouce.
-il polmone|le poumon|I polmoni respirano.|Les poumons respirent.
+il polmone|le poumon|Respiro con i polmoni.|Je respire avec les poumons.
 il polso|le poignet|Ho il polso gonfio.|J’ai le poignet gonflé.
 il pugno|le poing|Chiudo il pugno.|Je serre le poing.
 il rene|le rein|Ho male ai reni.|J’ai mal aux reins.
@@ -580,7 +579,7 @@ il berretto|le bonnet|Metti il berretto, fa freddo.|Mets ton bonnet, il fait fro
 la borsetta|le sac à main|La borsetta è di pelle.|Le sac à main est en cuir.
 il bottone|le bouton|Manca un bottone.|Il manque un bouton.
 il braccialetto|le bracelet|Un braccialetto d’argento.|Un bracelet en argent.
-i calzini|les chaussettes|Cerco i calzini.|Je cherche mes chaussettes.
+il calzino|la chaussette|Cerco i calzini.|Je cherche mes chaussettes.
 il camerino|la cabine d’essayage|Posso provarlo nel camerino ?|Je peux l’essayer en cabine ?
 la camicia|la chemise|Porto una camicia bianca.|Je porte une chemise blanche.
 la canottiera|le débardeur|Porto una canottiera bianca.|Je porte un débardeur blanc.
@@ -588,7 +587,7 @@ il cappello|le chapeau|Un cappello di paglia.|Un chapeau de paille.
 il cappotto|le manteau|Fa freddo : metti il cappotto.|Il fait froid : mets ton manteau.
 il cappuccio|la capuche|Una felpa con il cappuccio.|Un sweat à capuche.
 la cerniera|la fermeture éclair|La cerniera è rotta.|La fermeture éclair est cassée.
-le ciabatte|les pantoufles, les tongs|In casa porto le ciabatte.|À la maison, je porte des pantoufles.
+la ciabatta|la pantoufle, la tong|In casa porto le ciabatte.|À la maison, je porte des pantoufles.
 la cintura|la ceinture|La cintura è nera.|La ceinture est noire.
 la collana|le collier|Una collana di perle.|Un collier de perles.
 il colletto|le col|Il colletto della camicia.|Le col de la chemise.
@@ -601,7 +600,7 @@ la giacca|la veste|Prendo la giacca.|Je prends la veste.
 il gilet|le gilet|Un gilet di lana.|Un gilet en laine.
 il giubbotto|le blouson|Il giubbotto è pesante.|Le blouson est lourd.
 la gonna|la jupe|Questa gonna è bella.|Cette jupe est belle.
-i guanti|les gants|Non trovo i guanti.|Je ne trouve pas mes gants.
+il guanto|le gant|Non trovo i guanti.|Je ne trouve pas mes gants.
 l’impermeabile|l’imperméable|Prendi l’impermeabile.|Prends l’imperméable.
 i jeans|le jean|Metto i jeans.|Je mets mon jean.
 la lana|la laine|Un maglione di lana.|Un pull en laine.
@@ -612,14 +611,14 @@ la moda|la mode|Mi piace la moda italiana.|J’aime la mode italienne.
 le mutande|le slip, la culotte|Metto le mutande nel cassetto.|Je range les sous-vêtements dans le tiroir.
 gli occhiali|les lunettes|Cerco gli occhiali.|Je cherche mes lunettes.
 l’ombrello|le parapluie|Prendi l’ombrello !|Prends le parapluie !
-gli orecchini|les boucles d’oreilles|Porta gli orecchini d’oro.|Elle porte des boucles d’oreilles en or.
+l’orecchino|la boucle d’oreille|Porta gli orecchini d’oro.|Elle porte des boucles d’oreilles en or.
 l’orologio|la montre|Guardo l’orologio.|Je regarde la montre.
 i pantaloni|le pantalon|I pantaloni sono nuovi.|Le pantalon est neuf.
 il pigiama|le pyjama|Metto il pigiama.|Je mets mon pyjama.
 il reggiseno|le soutien-gorge|Compro un reggiseno.|J’achète un soutien-gorge.
 il sandalo|la sandale|Porto i sandali.|Je porte des sandales.
-le scarpe|les chaussures|Le scarpe sono comode.|Les chaussures sont confortables.
-le scarpe da ginnastica|les baskets|Corro con le scarpe da ginnastica.|Je cours avec mes baskets.
+la scarpa|la chaussure|Le scarpe sono comode.|Les chaussures sont confortables.
+la scarpa da ginnastica|la basket (chaussure de sport)|Corro con le scarpe da ginnastica.|Je cours avec mes baskets.
 la sciarpa|l’écharpe|Metti la sciarpa.|Mets ton écharpe.
 la seta|la soie|Una sciarpa di seta.|Une écharpe en soie.
 spogliarsi|se déshabiller|Mi spoglio e vado a letto.|Je me déshabille et je vais au lit.
@@ -685,7 +684,7 @@ la barzelletta|la blague|Racconto una barzelletta.|Je raconte une blague.
 il calcio|le football|Giochiamo a calcio.|Nous jouons au football.
 cantare|chanter|Canto sotto la doccia.|Je chante sous la douche.
 la canzone|la chanson|Una canzone italiana.|Une chanson italienne.
-le carte|les cartes (à jouer)|Giochiamo a carte.|Nous jouons aux cartes.
+la carta da gioco|la carte à jouer|Giochiamo a carte.|Nous jouons aux cartes.
 la chitarra|la guitare|Suono la chitarra.|Je joue de la guitare.
 il cinema|le cinéma|Andiamo al cinema.|Nous allons au cinéma.
 il circo|le cirque|I bambini amano il circo.|Les enfants adorent le cirque.
@@ -696,7 +695,7 @@ cucinare|cuisiner|Amo cucinare.|J’adore cuisiner.
 dipingere|peindre|Mi piace dipingere.|J’aime peindre.
 la discoteca|la discothèque|Sabato andiamo in discoteca.|Samedi, nous allons en boîte.
 disegnare|dessiner|Disegno ogni sera.|Je dessine chaque soir.
-il disegnatore|le dessinateur|Il disegnatore è bravo.|Le dessinateur est bon.
+il disegnatore|le dessinateur|Il disegnatore è bravo.|Le dessinateur est doué.
 il disegno|le dessin|Un disegno bellissimo.|Un très beau dessin.
 divertirsi|s’amuser|Ci divertiamo molto.|Nous nous amusons beaucoup.
 la festa|la fête|Ci vediamo alla festa.|On se voit à la fête.
@@ -925,7 +924,7 @@ la volpe|le renard|La volpe è astuta.|Le renard est rusé.
 la zanzara|le moustique|Una zanzara mi punge.|Un moustique me pique.
 la zebra|le zèbre|La zebra ha le strisce.|Le zèbre a des rayures.
 #numeri|Nombres|hash|0
-cento|cent|Cento grazie !|Cent mercis !
+cento|cent|Ci sono cento persone.|Il y a cent personnes.
 centomila|cent mille|Centomila persone.|Cent mille personnes.
 cinquanta|cinquante|Costa cinquanta euro.|Ça coûte cinquante euros.
 cinque|cinq|Sono le cinque.|Il est cinq heures.
@@ -937,7 +936,7 @@ diciassette|dix-sept|Diciassette euro.|Dix-sept euros.
 diciotto|dix-huit|Diciotto anni.|Dix-huit ans.
 dieci|dix|Dieci minuti.|Dix minutes.
 diecimila|dix mille|Diecimila euro.|Dix mille euros.
-dodici|douze|Sono le dodici.|Il est douze heures.
+dodici|douze|Sono le dodici.|Il est midi.
 il doppio|le double|Costa il doppio.|Ça coûte le double.
 la dozzina|la douzaine|Una dozzina di uova.|Une douzaine d’œufs.
 due|deux|Ho due fratelli.|J’ai deux frères.
@@ -1228,7 +1227,7 @@ la grotta|la grotte|Visitiamo una grotta.|Nous visitons une grotte.
 l’isola|l’île|Un’isola piccola.|Une petite île.
 il lago|le lac|Il lago è tranquillo.|Le lac est calme.
 la luna|la lune|La luna è piena.|La lune est pleine.
-il mondo|le monde|Viaggio nel mondo.|Je voyage dans le monde.
+il mondo|le monde|Viaggio per il mondo.|Je voyage à travers le monde.
 la montagna|la montagne|Andiamo in montagna.|Allons à la montagne.
 la natura|la nature|Amo la natura.|J’aime la nature.
 l’oceano|l’océan|L’oceano è immenso.|L’océan est immense.
@@ -1260,7 +1259,7 @@ accendere|allumer|Accendo la TV.|J’allume la télé.
 l’aggiornamento|la mise à jour|C’è un nuovo aggiornamento.|Il y a une nouvelle mise à jour.
 l’allegato|la pièce jointe|Ti mando l’allegato.|Je t’envoie la pièce jointe.
 l’applicazione|l’application|Scarico un’applicazione.|Je télécharge une application.
-gli auricolari|les écouteurs|Metto gli auricolari.|Je mets mes écouteurs.
+l’auricolare|l’écouteur|Metto gli auricolari.|Je mets mes écouteurs.
 la batteria|la batterie|La batteria è scarica.|La batterie est vide.
 cancellare|effacer, supprimer|Ho cancellato la foto per sbaglio.|J’ai supprimé la photo par erreur.
 caricare|charger|Carico il telefono.|Je charge le téléphone.
@@ -1282,7 +1281,7 @@ il microfono|le micro|Accendi il microfono.|Allume ton micro.
 il motore di ricerca|le moteur de recherche|Uso un motore di ricerca.|J’utilise un moteur de recherche.
 il mouse|la souris (ordinateur)|Il mouse non funziona.|La souris ne marche pas.
 installare|installer|Installo l’applicazione.|J’installe l’application.
-internet|internet|Non c’è internet.|Il n’y a pas internet.
+internet|internet|Non c’è internet.|Il n’y a pas de connexion internet.
 la password|le mot de passe|Ho dimenticato la password.|J’ai oublié le mot de passe.
 il portatile|l’ordinateur portable|Il portatile è nuovo.|L’ordinateur portable est neuf.
 il profilo|le profil|Aggiorno il mio profilo.|Je mets à jour mon profil.
@@ -1344,7 +1343,7 @@ Dipende|Ça dépend|Dipende dal tempo.|Ça dépend du temps.
 Dov’è il bagno ?|Où sont les toilettes ?|Scusi, dov’è il bagno ?|Excusez-moi, où sont les toilettes ?
 Fa freddo|Il fait froid|Oggi fa molto freddo.|Aujourd’hui, il fait très froid.
 Fa niente|Ce n’est rien|Sei in ritardo ? Fa niente.|Tu es en retard ? Ce n’est rien.
-Fammi sapere|Fais-moi savoir|Fammi sapere domani.|Fais-moi savoir demain.
+Fammi sapere|Tiens-moi au courant|Fammi sapere domani.|Tiens-moi au courant demain.
 Figurati !|De rien !, Je t’en prie !|Grazie mille ! – Figurati !|Merci beaucoup ! – De rien !
 Hai ragione|Tu as raison|Hai ragione tu.|Tu as raison.
 Ho capito|J’ai compris|Ah, ho capito !|Ah, j’ai compris !
@@ -1358,10 +1357,10 @@ Mi chiamo Marco|Je m’appelle Marco|Piacere, mi chiamo Marco.|Enchanté, je m�
 Mi dispiace|Je suis désolé(e)|Mi dispiace, sono in ritardo.|Je suis désolé, je suis en retard.
 Mi manchi|Tu me manques|Mi manchi molto.|Tu me manques beaucoup.
 Mi piace|J’aime, ça me plaît|Mi piace molto questa città.|J’aime beaucoup cette ville.
-Mi raccomando|Surtout, je te recommande|Mi raccomando, non tardare.|Surtout, ne sois pas en retard.
+Mi raccomando|Surtout !, Je compte sur toi|Mi raccomando, non tardare.|Surtout, ne sois pas en retard.
 In bocca al lupo !|Bonne chance !|Domani l’esame ? In bocca al lupo !|L’examen est demain ? Bonne chance !
 In ogni caso|De toute façon|In ogni caso, ti chiamo.|De toute façon, je t’appelle.
-Ne vale la pena|Ça vaut le coup|Ne vale la pena.|Ça vaut le coup.
+Ne vale la pena|Ça vaut le coup|Il viaggio è lungo, ma ne vale la pena.|Le voyage est long, mais ça vaut le coup.
 Non capisco|Je ne comprends pas|Non capisco, puoi ripetere ?|Je ne comprends pas, tu peux répéter ?
 Non c’è di che|Il n’y a pas de quoi|Grazie ! – Non c’è di che.|Merci ! – Il n’y a pas de quoi.
 Non c’è problema|Pas de problème|Vieni alle otto ? Non c’è problema.|Tu viens à huit heures ? Pas de problème.
@@ -1399,7 +1398,7 @@ la crisi|la crise|La crisi è finita.|La crise est terminée.
 il dio|le dieu|Gli dei dell’Olimpo.|Les dieux de l’Olympe.
 l’eco|l’écho|Sento l’eco della mia voce.|J’entends l’écho de ma voix.
 il grido|le cri|Ho sentito un grido.|J’ai entendu un cri.
-il lenzuolo|le drap|Cambio il lenzuolo.|Je change le drap.
+il lenzuolo|le drap|Cambio le lenzuola.|Je change les draps.
 il migliaio|le millier|Un migliaio di euro.|Un millier d’euros.
 il miglio|le mille (distance)|Abbiamo camminato per tre miglia.|Nous avons marché trois milles.
 il paio|la paire|Un paio di scarpe.|Une paire de chaussures.
@@ -1447,15 +1446,15 @@ a sinistra|à gauche|Gira a sinistra.|Tourne à gauche.
 accanto a|à côté de|La banca è accanto alla posta.|La banque est à côté de la poste.
 il chilometro|le kilomètre|Il paese è a due chilometri.|Le village est à deux kilomètres.
 davanti|devant|Il bar è davanti alla stazione.|Le bar est devant la gare.
-dentro|dedans, à l’intérieur|Entra dentro.|Entre à l’intérieur.
+dentro|dedans, à l’intérieur|Aspetto dentro.|J’attends à l’intérieur.
 di fronte a|en face de|La farmacia è di fronte alla scuola.|La pharmacie est en face de l’école.
-dietro|derrière|La chiesa è dietro l’angolo.|L’église est au coin de la rue.
+dietro|derrière|Il giardino è dietro la casa.|Le jardin est derrière la maison.
 la direzione|la direction|Vado nella direzione giusta ?|Je vais dans la bonne direction ?
 l’est|l’est|Il sole sorge a est.|Le soleil se lève à l’est.
 fino a|jusqu’à|Vai fino al semaforo.|Va jusqu’au feu.
 fuori|dehors|Aspetto fuori.|J’attends dehors.
 girare|tourner|Giri a destra dopo il ponte.|Tournez à droite après le pont.
-le indicazioni|les indications|Mi può dare indicazioni ?|Pouvez-vous m’indiquer le chemin ?
+l’indicazione|l’indication (pour trouver le chemin)|Mi può dare indicazioni ?|Pouvez-vous m’indiquer le chemin ?
 il metro|le mètre|La fermata è a cento metri.|L’arrêt est à cent mètres.
 in alto|en haut|Il quadro è in alto.|Le tableau est en haut.
 in basso|en bas|Guarda in basso.|Regarde en bas.
@@ -1569,7 +1568,7 @@ il commercialista|l’expert-comptable|Il commercialista controlla i conti.|L’
 il commerciante|le commerçant|Il commerciante apre il negozio.|Le commerçant ouvre le magasin.
 il contadino|le paysan|Il contadino lavora nei campi.|Le paysan travaille aux champs.
 il cuoco|le cuisinier|Il cuoco prepara la pasta.|Le cuisinier prépare les pâtes.
-il dentista|le dentiste|Il dentista è bravo.|Le dentiste est bon.
+il dentista|le dentiste|Il dentista è bravo.|Le dentiste est compétent.
 l’elettricista|l’électricien|Chiamo l’elettricista.|J’appelle l’électricien.
 il falegname|le menuisier|Il falegname lavora il legno.|Le menuisier travaille le bois.
 il farmacista|le pharmacien|Il farmacista mi consiglia uno sciroppo.|Le pharmacien me conseille un sirop.
@@ -1605,7 +1604,7 @@ l’anguria|la pastèque|L’anguria è fresca.|La pastèque est fraîche.
 l’arancia|l’orange|Un’arancia succosa.|Une orange juteuse.
 l’asparago|l’asperge|Asparagi con il burro.|Des asperges au beurre.
 la banana|la banane|Mangio una banana.|Je mange une banane.
-i broccoli|les brocolis|Pasta con i broccoli.|Des pâtes aux brocolis.
+il broccolo|le brocoli|Pasta con i broccoli.|Des pâtes aux brocolis.
 il carciofo|l’artichaut|Carciofi alla romana.|Des artichauts à la romaine.
 la carota|la carotte|Una carota cruda.|Une carotte crue.
 il cavolfiore|le chou-fleur|Il cavolfiore al forno.|Du chou-fleur au four.
@@ -1661,7 +1660,7 @@ la palla|le ballon, la balle|Passa la palla !|Passe le ballon !
 la pallacanestro|le basket|La pallacanestro è veloce.|Le basket est rapide.
 la pallavolo|le volley-ball|Gioco a pallavolo.|Je joue au volley.
 il pallone|le ballon (de foot)|Calcio il pallone.|Je tape dans le ballon.
-il pareggio|le match nul|La partita finisce con un pareggio.|Le match se termine sur un match nul.
+il pareggio|le match nul|La partita finisce con un pareggio.|Le match se termine sur un nul.
 la piscina|la piscine|Vado in piscina.|Je vais à la piscine.
 il portiere|le gardien de but|Il portiere para il rigore.|Le gardien arrête le penalty.
 il punteggio|le score|Il punteggio è due a uno.|Le score est de deux à un.
@@ -1680,7 +1679,7 @@ lo yoga|le yoga|Faccio yoga ogni mattina.|Je fais du yoga tous les matins.
 #banca|Banque et administration|bank|0
 l’appuntamento|le rendez-vous|Ho un appuntamento alle tre.|J’ai un rendez-vous à trois heures.
 aprire un conto|ouvrir un compte|Vorrei aprire un conto.|Je voudrais ouvrir un compte.
-il bancomat|le distributeur de billets|Prelevo al bancomat.|Je retire au distributeur.
+il bancomat|le distributeur de billets|Prelevo al bancomat.|Je retire de l’argent au distributeur.
 la bolletta|la facture (gaz, électricité)|Pago la bolletta della luce.|Je paie la facture d’électricité.
 il bonifico|le virement|Faccio un bonifico.|Je fais un virement.
 il cambio|le change, le taux de change|Il cambio è favorevole.|Le taux de change est favorable.
@@ -1713,7 +1712,7 @@ la tassa|la taxe, l’impôt|La tassa è alta.|La taxe est élevée.
 il timbro|le tampon|Serve il timbro dell’ufficio.|Il faut le tampon du bureau.
 l’ufficio postale|le bureau de poste|L’ufficio postale chiude alle due.|Le bureau de poste ferme à deux heures.
 la valuta|la devise|Cambio la valuta all’aeroporto.|Je change des devises à l’aéroport.
-versare|verser, déposer|Verso i soldi.|Je dépose l’argent.
+versare|verser, déposer|Verso i soldi sul conto.|Je dépose l’argent sur le compte.
 #hotel|Hôtel|bed|0
 l’accappatoio|le peignoir|Un accappatoio bianco.|Un peignoir blanc.
 l’agriturismo|le gîte à la ferme|Passiamo una settimana in agriturismo.|Nous passons une semaine dans un gîte à la ferme.
@@ -1747,7 +1746,7 @@ la tariffa|le tarif|La tariffa è bassa.|Le tarif est bas.
 la tassa di soggiorno|la taxe de séjour|La tassa di soggiorno è di due euro.|La taxe de séjour est de deux euros.
 la terrazza|la terrasse|La colazione è servita in terrazza.|Le petit-déjeuner est servi sur la terrasse.
 la vista|la vue|Una camera con vista mare.|Une chambre avec vue sur la mer.
-il wifi|le wifi|C’è il wifi gratuito ?|Y a-t-il le wifi gratuit ?
+il wifi|le wifi|C’è il wifi gratuito ?|Y a-t-il du wifi gratuit ?
 #feste|Fêtes et traditions|gift|0
 l’albero di Natale|le sapin de Noël|Decoriamo l’albero di Natale.|Nous décorons le sapin de Noël.
 l’anniversario|l’anniversaire (de mariage)|Oggi è il nostro anniversario di matrimonio.|Aujourd’hui, c’est notre anniversaire de mariage.
@@ -1761,11 +1760,11 @@ decorare|décorer|Decoriamo la casa.|Nous décorons la maison.
 l’Epifania|l’Épiphanie|La Befana arriva all’Epifania.|La Befana arrive à l’Épiphanie.
 Ferragosto|le 15 août|A Ferragosto tutti vanno al mare.|Le 15 août, tout le monde va à la mer.
 festeggiare|fêter|Festeggiamo insieme.|Nous fêtons ensemble.
-i fuochi d’artificio|le feu d’artifice|I fuochi d’artificio sono belli.|Le feu d’artifice est beau.
+il fuoco d’artificio|le feu d’artifice|I fuochi d’artificio sono belli.|Le feu d’artifice est beau.
 il giorno festivo|le jour férié|Il primo maggio è un giorno festivo.|Le premier mai est un jour férié.
 l’invito|l’invitation|Ho ricevuto un invito.|J’ai reçu une invitation.
 la maschera|le masque|Una maschera veneziana.|Un masque vénitien.
-il matrimonio|le mariage|Il matrimonio è in giugno.|Le mariage est en juin.
+il matrimonio|le mariage|Il matrimonio è a giugno.|Le mariage est en juin.
 il Natale|Noël|Il Natale è il venticinque dicembre.|Noël est le vingt-cinq décembre.
 invitare|inviter|Ti invito alla mia festa.|Je t’invite à ma fête.
 l’onomastico|la fête (du prénom)|Oggi è il mio onomastico.|Aujourd’hui, c’est ma fête.

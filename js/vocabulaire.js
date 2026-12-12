@@ -16,6 +16,8 @@ function pl(w,k){const it=w[0];if(PLO[it])return PLO[it];if(NP.includes(it))retu
  else if(/e$/.test(n))p=n.slice(0,-1)+'i';
  else p=n;
  return (f?'le':a==='il'?'i':'gli')+' '+p+(tail?' '+tail:'')}
+// Mot qui s’emploie au pluriel : écrit avec i, gli ou le dans les données.
+const plOnly=w=>/^(i|gli|le) /.test(w[0]);
 let VF=false;
 // Onglet Vocabulaire. Pour rester rapide avec ~1 800 mots :
 // - le tri alphabétique est fait une seule fois ;
@@ -39,7 +41,9 @@ function vocab(){
  vocabSort();
  const ks=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
  V.innerHTML=`<div class='toolbar'><label class='field'>${ic('search')}<input class='in' id='sr' type='search' placeholder='Chercher un mot…' aria-label='Chercher un mot'></label><button class='ghost tog' id='vf' aria-pressed='${VF}'>${ic('star')}Favoris</button></div><div id='vl'></div>`;
- const table=(k,r)=>T(['Italien','Pluriel','Français'],r.map(w=>[star(w[0])+' '+w[0],pl(w,k)||'—',w[1]]));
+ // Colonne Singulier : le mot au singulier. Un mot qui s’emploie au pluriel (gli occhiali, le forbici…)
+ // est écrit avec son article pluriel dans les données : il s’affiche dans la colonne Pluriel.
+ const table=(k,r)=>T(['Singulier','Pluriel','Français'],r.map(w=>plOnly(w)?[star(w[0])+' —',w[0],w[1]]:[star(w[0])+' '+w[0],pl(w,k)||'—',w[1]]));
  const draw=q=>{
   const n=norm(q.trim()),filt=!!n||VF;
   const html=ks.map(k=>{

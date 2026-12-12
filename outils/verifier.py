@@ -17,6 +17,9 @@ problemes = []
 # ---------- 1. Données de vocabulaire ----------
 src = (racine / 'js/donnees/vocabulaire.js').read_text(encoding='utf-8')
 bloc = src[src.index('`') + 1: src.rindex('`')]
+# Mots qui s'emploient au pluriel en italien : seuls autorisés avec i / gli / le dans la colonne Singulier.
+PLURIEL_OK = {'le scale', 'le strisce pedonali', 'i frutti di mare', 'le ferie', 'i baffi', 'i jeans', 'le mutande',
+              'gli occhiali', 'i pantaloni', 'gli scacchi', 'i contanti', 'i saldi', 'i soldi', 'le forbici', 'le cuffie', 'i social'}
 vus, cat, n = {}, None, 0
 for i, l in enumerate(bloc.split('\n'), 1):
     if not l:
@@ -33,6 +36,8 @@ for i, l in enumerate(bloc.split('\n'), 1):
         problemes.append(f'vocabulaire : « {p[0]} » en double ({vus[p[0]]} et {cat})')
     vus[p[0]] = cat
     n += 1
+    if p[0].startswith(('i ', 'gli ', 'le ')) and p[0] not in PLURIEL_OK:
+        problemes.append(f'vocabulaire, ligne {i} : « {p[0]} » doit être écrit au singulier (ou ajouté à PLURIEL_OK s’il ne s’emploie qu’au pluriel)')
     if "'" in l:
         problemes.append(f'vocabulaire, ligne {i} : apostrophe droite, utiliser ’ « {l} »')
 print(f'Vocabulaire : {n} mots, {bloc.count(chr(10) + "#") + 1} catégories')
