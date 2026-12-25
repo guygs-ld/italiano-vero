@@ -8,12 +8,16 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | Fichier | Rôle |
 |---|---|
 | `index.html` | La page : en-tête, 4 onglets (Aujourd'hui, Grammaire, Vocabulaire, S'entraîner), numéro de version |
-| `css/style.css` | Toute la mise en forme (thème clair et sombre) |
+| `css/style.css` | Mise en forme générale (thème clair et sombre) |
+| `css/exercices.css` | Affiches et décors des exercices |
+| `fonts/caprasimo.woff2` | Police des titres d'exercices (Caprasimo, licence OFL jointe) |
 | `js/utils.js` | Outils communs : texte, dates, icônes |
 | `js/app.js` | Cœur : progression enregistrée, thème, audio, favoris, onglets, mises à jour |
 | `js/grammaire.js` | Onglet Grammaire |
 | `js/vocabulaire.js` | Onglet Vocabulaire, pluriels automatiques, cartes |
-| `js/entrainement.js` | Onglet S'entraîner : questions, conjugaison, rédaction |
+| `js/entrainement.js` | Onglet S'entraîner : affiches, questions, conjugaison, rédaction |
+| `js/exercice.js` | Cadre commun des exercices (décor, question, carte, résultat) |
+| `js/illustrations.js` | Illustrations dessinées en SVG |
 | `js/revision.js` | Révision espacée des mots |
 | `js/dictee.js` | Dictée |
 | `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |

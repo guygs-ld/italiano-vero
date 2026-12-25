@@ -4,7 +4,8 @@
 Contrôle :
 - les données de vocabulaire (format, doublons, traductions manquantes, pluriels douteux) ;
 - l'appli dans un navigateur (Playwright, écran de téléphone) : aucune erreur JavaScript,
-  chaque onglet et chaque section s'ouvre, session du jour, dictée, mot du jour, cartes.
+  chaque onglet et chaque section s'ouvre, chaque exercice est joué (bonne et mauvaise réponse),
+  session du jour entière, mot du jour.
 
 Usage : python3 outils/verifier.py            (sort avec le code 1 en cas de problème)
         python3 outils/verifier.py --captures (enregistre aussi des captures dans /tmp/promemoria-*.png)
@@ -78,12 +79,97 @@ if sync_playwright:
             if mauvais in texte:
                 problemes.append(f'onglet Vocabulaire : « {mauvais} » affiché')
         page.fill('#sr', 'cas'); page.wait_for_timeout(300)
+        # ---- Exercices : chacun est joué une fois avec une bonne réponse et une fois avec une mauvaise ----
+        def attendu(quoi, cond):
+            if not cond:
+                problemes.append(f'exercice : {quoi}')
+
+        def capture(nom):
+            page.wait_for_timeout(700 if captures else 60)
+            if captures:
+                page.screenshot(path=f'/tmp/promemoria-{nom}.png')
+            texte = page.inner_text('#view')
+            for mauvais in ['undefined', 'null', 'NaN', '[object']:
+                attendu(f'« {mauvais} » affiché ({nom})', mauvais not in texte)
+            attendu(f'débordement horizontal ({nom})', page.evaluate('document.documentElement.scrollWidth<=innerWidth'))
+
+        def ouvrir(x):
+            page.evaluate("selectTab('quiz')")
+            page.click(f'.aff[data-x={x}]')
+            attendu(f'décor « {x} » absent', page.evaluate('document.body.dataset.x') == x)
+
+        def verdict(ok, quoi):
+            attendu(f'{quoi} : résultat {"juste" if ok else "faux"} attendu', page.locator('.vd.ok' if ok else '.vd.ko').count() == 1)
+
         onglet('quiz')
-        for s in page.eval_on_selector_all('.seg button', 'b=>b.map(x=>x.dataset.s)'):
-            page.click(f'.seg button[data-s={s}]'); page.wait_for_timeout(120)
+        attendu('il manque une affiche', page.locator('.aff').count() == 5)
+        ouvrir('q'); capture('questions-themes')
+        for theme in page.eval_on_selector_all('[data-c]', 'b=>b.map(x=>x.dataset.c)'):
+            for fmt in ['qcm', 'write']:
+                page.evaluate("(a)=>{QM=a[1];cat=a[0];startQuiz()}", [theme, fmt])
+                for bon in [True, False]:
+                    q = page.evaluate('(()=>{const q=G.qs[G.n];return {w:q.w,a:q.a,r:q.ans||q.o[q.a]}})()')
+                    if q['w']:
+                        page.fill('#wa', q['r'] if bon else 'zzz'); page.keyboard.press('Enter')
+                    else:
+                        page.click(f'.opt[data-k="{q["a"] if bon else (q["a"] + 1) % 3}"]')
+                    verdict(bon, f'question {theme} {fmt}')
+                    attendu(f'la bonne réponse ne s’affiche pas dans la phrase ({theme})', page.inner_text('#gp') == q['r'])
+                    if theme == 'mix' and not bon:
+                        capture(f'question-{fmt}')
+                    page.click('#nx')
+        ouvrir('c'); capture('conjugaison-temps')
+        page.click('[data-cj=all]')
+        for bon in [True, False]:
+            formes = page.evaluate("""(()=>{const inf=document.querySelector('.targa strong').firstChild.textContent.trim(),fr=document.querySelector('.targa span').textContent.split(' · ')[1];
+              const t=Object.keys(CJT).find(k=>CJT[k][1]===fr),f=cjForms(CJ.find(v=>v.inf===inf),t);return [...document.querySelectorAll('.pane input')].map(i=>f[+i.dataset.i].ok[0])})()""")
+            for i, forme in enumerate(formes):
+                page.locator('.pane input').nth(i).fill(forme if bon else 'zzz')
+            page.click('#cv'); verdict(bon, 'conjugaison')
+            attendu('fenêtres mal corrigées', page.locator('.win.ok' if bon else '.win.ko').count() == len(formes))
+            capture('conjugaison'); page.click('#cv')
+        ouvrir('v'); capture('cartes')
+        for bon in [True, False]:
+            page.fill('#an', page.evaluate("W.deck[W.i][1].split(/[,/]/)[0]") if bon else 'zzz')
+            page.keyboard.press('Enter'); verdict(bon, 'carte'); capture('carte-verso')
+            attendu('la carte ne se retourne pas', page.locator('.flip.on').count() == 1)
+            page.click('#ck')
+        page.click('#rt2'); attendu('« Retourner la carte » sans effet', page.locator('.flip.on').count() == 1)
+        page.click('#wd2'); attendu('le sens ne change pas', page.evaluate('W.dir') == 'fr')
+        ouvrir('d')
+        if page.evaluate('canSay'):
+            for bon in [True, False]:
+                page.fill('#dt', page.evaluate('DI.it') if bon else 'zzz'); page.click('#dv'); verdict(bon, 'dictée')
+                capture('dictee'); page.click('#dn')
+        ouvrir('r'); capture('redaction-textes')
+        for i in range(page.locator('.tile').count()):
+            page.locator('.tile').nth(i).click()
+            page.fill('#rt', page.evaluate(f"RED[{i}].s.map(x=>x[1]).join(' ')")); page.click('#rv')
+            attendu(f'rédaction {i} : le corrigé lui-même n’est pas reconnu', page.locator('.corr .kw.ko').count() == 0)
+            if i == 0:
+                capture('redaction')
+            page.click('#bq')
+        page.evaluate("selectTab('quiz')")
+        # ---- Session du jour, jouée en entier ----
         onglet('today')
-        page.click('#ss'); page.wait_for_timeout(150)
-        page.click('#sq'); page.wait_for_timeout(100)
+        page.click('#ss')
+        for _ in range(60):
+            if page.locator('#bh').count():
+                break
+            if page.locator('#an').count():
+                w = page.evaluate('SES.steps[SES.i].w')
+                page.fill('#an', w[1].split(',')[0].split('/')[0] if 'Que veut dire' in page.inner_text('#fl') else w[0]); page.click('#ck'); page.click('#ck')
+            elif page.locator('.opt').count():
+                page.locator('.opt').first.click(); page.click('#nx')
+            elif page.locator('#wa').count():
+                page.fill('#wa', 'zzz'); page.click('#wk'); page.click('#nx')
+            elif page.locator('#dt').count():
+                page.fill('#dt', 'zzz'); page.click('#dv'); page.click('#dn')
+            else:
+                page.click('#nx')
+        attendu('la session du jour ne se termine pas', page.locator('#bh').count() == 1 and page.evaluate('S.ses===today()'))
+        attendu('la barre d’onglets ne revient pas', page.is_visible('nav'))
+        page.click('#bh'); page.wait_for_timeout(100)
         page.click('#wo'); page.wait_for_timeout(150)
         mot = page.evaluate('S.wotd.w')
         for c in mot:

@@ -22,7 +22,9 @@ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().
 const $=s=>document.querySelector(s),V=$("#view");
 
 // ---------- Thème clair / sombre ----------
-const thB=$("#th"),setTheme=d=>{document.documentElement.setAttribute("data-theme",d);thB.innerHTML=ic(d==="dark"?"sun":"moon");thB.setAttribute("aria-label",d==="dark"?"Passer en mode clair":"Passer en mode sombre");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d==="dark"?"#1d1e21":"#f5f3ee"};
+// Couleur de la barre du navigateur : celle du décor pendant un exercice.
+function themeBar(){const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=document.body.dataset.x?getComputedStyle(document.body).getPropertyValue("--top").trim():document.documentElement.getAttribute("data-theme")==="dark"?"#1d1e21":"#f5f3ee"}
+const thB=$("#th"),setTheme=d=>{document.documentElement.setAttribute("data-theme",d);thB.innerHTML=ic(d==="dark"?"sun":"moon");thB.setAttribute("aria-label",d==="dark"?"Passer en mode clair":"Passer en mode sombre");themeBar()};
 setTheme(document.documentElement.getAttribute("data-theme")||"light");
 thB.onclick=()=>{const d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";try{localStorage.setItem("theme",d)}catch(e){}setTheme(d)};
 if(window.matchMedia){const mq=matchMedia("(prefers-color-scheme: dark)");const f=e=>{let p=null;try{p=localStorage.getItem("theme")}catch(x){}if(!p)setTheme(e.matches?"dark":"light")};if(mq.addEventListener)mq.addEventListener("change",f)}
@@ -32,7 +34,8 @@ const bkB=$("#bk");bkB.innerHTML=ic("save");bkB.onclick=()=>{showBackup();scroll
 
 // ---------- Audio (synthèse vocale italienne) ----------
 const canSay=typeof speechSynthesis!=="undefined"&&typeof SpeechSynthesisUtterance!=="undefined";
-function say(t,rate){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=rate||.9;const v=(speechSynthesis.getVoices()||[]).find(v=>/^it/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+// fin : appelé quand la lecture se termine (facultatif).
+function say(t,rate,fin){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="it-IT";u.rate=rate||.9;const v=(speechSynthesis.getVoices()||[]).find(v=>/^it/i.test(v.lang));if(v)u.voice=v;if(fin)u.onend=u.onerror=fin;speechSynthesis.speak(u)}catch(e){}}
 const spk=(t,i)=>canSay?`<button class="spk" data-t="${encodeURIComponent(t)}" aria-label="${i?"Écouter la phrase":"Écouter en italien"}">${ic(i||"volume")}</button>`:"";
 
 // ---------- Favoris ----------
@@ -43,10 +46,10 @@ const st=el.closest(".star");if(st){e.preventDefault();e.stopPropagation();const
 // ---------- Onglets ----------
 let tab="today",cat="mix",G=null,W={i:0,flip:false,deck:null};
 const enter=()=>{V.classList.remove("enter");void V.offsetWidth;V.classList.add("enter");clearTimeout(enter.t);enter.t=setTimeout(()=>V.classList.remove("enter"),400)};
-const selectTab=t=>{tab=t;G=null;W.cat=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render();enter();scrollTo(0,0)};
+const selectTab=t=>{tab=t;G=null;W.cat=null;QS=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render();enter();scrollTo(0,0)};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
 // Mode jeu (mot du jour) : la barre d’onglets est masquée pour laisser la place au clavier.
-const jeu=on=>document.body.classList.toggle('jeu',!!on);
+const jeu=on=>{exo(null);document.body.classList.toggle('jeu',!!on)};
 
 // ---------- Retour haptique ----------
 // Android : vibration. iPhone (iOS 18 ou plus) : le clic sur un interrupteur natif caché fait vibrer.

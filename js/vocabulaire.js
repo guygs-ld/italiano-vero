@@ -58,6 +58,7 @@ function vocab(){
  $('#vf').onclick=()=>{VF=!VF;vocab()};
 }
 // Cartes de vocabulaire (S’entraîner > Cartes). Chaque réponse tapée alimente la révision espacée (revision.js).
+// La carte elle-même (recto, verso, réponse) est dans exercice.js : carteView.
 function words(){
  W.dir=W.dir||'it';
  const src=()=>{
@@ -66,18 +67,15 @@ function words(){
   if(W.cat&&WC[W.cat])return WC[W.cat].w.map(x=>[...x,W.cat]);
   return allWords()};
  const mkd=()=>{let d=src();if(!d.length){W.note=W.cat==='__due'?'Rien à réviser pour le moment : voici tous les mots.':'Aucun mot ici pour l’instant : tous les mots sont affichés.';d=allWords()}return sh(d)};
- if(!W.deck||W.dc!==(W.cat||'')){W.deck=mkd();W.dc=W.cat||'';W.i=0;W.flip=false;W.res=null;W.v=''}
- const w=W.deck[W.i%W.deck.length],itf=W.dir==='it',front=itf?w[0]:w[1],back=itf?w[1]:w[0],r=W.res;
- $('#pw').innerHTML=`<h2>Cartes de vocabulaire</h2><div class='toolbar'><select class='in' id='wc' aria-label='Catégorie'><option value=''>Toutes les catégories</option><option value='__fav'${W.cat==='__fav'?' selected':''}>Mes favoris (${S.fav.w.length})</option><option value='__due'${W.cat==='__due'?' selected':''}>À réviser aujourd’hui (${srsDue().length})</option>${Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr')).map(k=>`<option value='${k}'${W.cat===k?' selected':''}>${WC[k].n}</option>`).join('')}</select><div class='sc' role='group' aria-label='Sens'><button class='chip' data-d='it' aria-pressed='${itf}'>IT → FR</button><button class='chip' data-d='fr' aria-pressed='${!itf}'>FR → IT</button></div></div>${W.note?`<p class='def'><strong>${W.note}</strong></p>`:''}<div class='fc'><button class='flash' id='fl'>${W.flip?`<span class='w'>${back}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class='ph'>${w[2]}</span>${TR[w[0]]?`<small>${TR[w[0]]}</small>`:''}`:`<span class='w'>${front}</span><small>${itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small>`}</button><span class='tools'>${star(w[0])}${spk(w[0])}${W.flip&&w[2]?spk(w[2],'msg'):''}</span></div><div class='ig'><input class='in' id='an' placeholder='Ta réponse (ou touche la carte)' autocomplete='off' autocapitalize='none' autocorrect='off' spellcheck='false' aria-label='Ta réponse'><button class='go' id='ck'>Mot suivant</button></div>${r?`<div class='fb'><p><strong>${r.ok?'Bravo !':'Pas tout à fait.'}</strong> ${r.ok?'':'Réponse : '+back+'. Ce mot reviendra dans quelques cartes.'}</p></div>`:''}`;
- const an=$('#an');an.value=W.v||'';an.disabled=!!r;W.note='';
- const next=note=>{W.i++;if(W.i>=W.deck.length){W.deck=mkd();W.i=0}W.flip=false;W.res=null;W.v='';W.note=note||'';words()};
- const chk=()=>{
-  if(W.res){next();return}
-  const v=an.value;if(!v.trim()){next();return}
-  if(same(v,back)){next('Bravo ! '+srsQuand(srsOk(w[0])));return}
+ if(!W.deck||W.dc!==(W.cat||'')){W.deck=mkd();W.dc=W.cat||'';W.i=0}
+ const w=W.deck[W.i%W.deck.length],itf=W.dir==='it',note=W.note;W.note='';
+ const next=tape=>{W.i++;if(W.i>=W.deck.length){W.deck=mkd();W.i=0}W.tape=!!tape;words()};
+ const cats=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
+ carteView(w,{title:'Cartes',back:quizHub,itf,note,focus:W.tape,empty:'Passer',onEmpty:()=>next(),next,
+  ctrl:`<div class="toolbar"><select class="in" id="wc" aria-label="Catégorie"><option value="">Toutes les catégories</option><option value="__fav"${W.cat==='__fav'?' selected':''}>Mes favoris (${S.fav.w.length})</option><option value="__due"${W.cat==='__due'?' selected':''}>À réviser aujourd’hui (${srsDue().length})</option>${cats.map(k=>`<option value="${k}"${W.cat===k?' selected':''}>${WC[k].n}</option>`).join('')}</select><button class="ghost" id="wd2" aria-label="Changer de sens : ${itf?'italien vers français':'français vers italien'}">${itf?'IT → FR':'FR → IT'}</button></div>`,
+  ok:x=>srsQuand(srsOk(x[0])),
   // Raté : à revoir aujourd’hui, et la carte revient 4 cartes plus loin.
-  srsKo(w[0]);W.deck.splice(W.i+4,0,w);W.v=v;W.res={ok:false};W.flip=true;words()};
- $('#ck').onclick=chk;an.onkeydown=e=>{if(e.key==='Enter')chk()};
- $('#fl').onclick=()=>{W.v=an.value;W.flip=!W.flip;words()};
- $('#wc').onchange=e=>{W.cat=e.target.value||null;words()};
- V.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{W.dir=b.dataset.d;W.flip=false;W.res=null;W.v='';words()})}
+  ko:x=>{srsKo(x[0]);W.deck.splice(W.i+4,0,x);return 'Ce mot reviendra dans quelques cartes.'}});
+ $('#wc').onchange=e=>{W.cat=e.target.value||null;W.tape=false;words()};
+ $('#wd2').onclick=()=>{W.dir=itf?'fr':'it';W.tape=false;words()};
+}

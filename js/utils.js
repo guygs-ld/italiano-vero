@@ -28,5 +28,7 @@ const today=()=>ymd(new Date());
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
 const dayNumber=s=>{const [y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 const frDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})};
+// Espaces insécables devant ! ? : ; » et après « (évite un signe seul en début de ligne).
+const nb=s=>s.replace(/ ([!?:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
 // Échappe le texte tapé par l’utilisateur avant de l’afficher.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

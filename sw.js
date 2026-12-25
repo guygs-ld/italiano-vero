@@ -8,6 +8,8 @@
 // Ce fichier n’a pas besoin d’être modifié quand on ajoute un fichier à l’appli.
 const CACHE = 'promemoria-v2';
 const PAGE_TIMEOUT = 2500;
+// Fichiers appelés par le CSS (index.html ne les nomme pas) : à garder aussi pour le premier usage hors ligne.
+const EN_PLUS = ['fonts/caprasimo.woff2'];
 
 self.addEventListener('install', e => {
   // Enregistre la page et tous les fichiers qu’elle appelle, pour un premier usage hors ligne.
@@ -18,7 +20,7 @@ self.addEventListener('install', e => {
       const html = await res.clone().text();
       await cache.put('index.html', res);
       const urls = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css|png|webmanifest)(?:\?v=[^"]*)?)"/g)].map(m => m[1]);
-      await Promise.all(urls.map(u => cache.add(u).catch(() => {})));
+      await Promise.all(urls.concat(EN_PLUS).map(u => cache.add(u).catch(() => {})));
     }
     self.skipWaiting();
   })());

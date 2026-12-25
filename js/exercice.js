@@ -1,0 +1,99 @@
+// Cadre commun des exercices : chaque exercice a son décor (attribut data-x sur <body>, couleurs dans css/exercices.css).
+//   q : le marché (questions)      c : le palazzo (conjugaison)   v : les cartes (vocabulaire)
+//   d : la radio (dictée)          r : la carte postale (rédaction)
+// Les vues ci-dessous servent à la fois à l’onglet S’entraîner et à la session du jour.
+
+// Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
+function exo(x){if(x)document.body.dataset.x=x;else delete document.body.dataset.x;themeBar()}
+
+// Page d’exercice. o : {title, right, prog, back, stage (zone colorée), body (suite)}
+function exoPage(x,o){
+ exo(x);
+ V.innerHTML=`<div class="stage"><div class="xbar"><button class="xb" id="${o.prog?'sq':'bq'}" aria-label="${o.prog?'Quitter la session':'Retour'}">${ic(o.prog?'x':'left')}</button><h2 class="xt">${o.title}</h2>${o.right||''}</div>${o.prog||''}${o.stage||''}</div><div class="xbody">${o.body||''}</div>`;
+ V.querySelector('.xb').onclick=o.back;scrollTo(0,0);
+}
+
+// Résultat d’une réponse : exclamation italienne + explication.
+const BRAVI=['Esatto','Bravo','Perfetto','Ottimo','Giusto'],QUASI=['Quasi','Peccato','Ci sei quasi'];
+function verdict(ok,html){
+ const l=ok?BRAVI:QUASI;haptic(ok?14:[30,50,30]);
+ return `<div class="vd ${ok?'ok':'ko'}" role="status"><span class="vi">${ic(ok?'check':'x')}</span><div class="vt"><strong lang="it">${l[Math.floor(Math.random()*l.length)]}&nbsp;!</strong>${html}</div></div>`;
+}
+// Phrase italienne suivie de son bouton d’écoute, qui ne se retrouve jamais seul à la ligne.
+const phrase=t=>{const s=nb(t),i=s.lastIndexOf(' ');return `${s.slice(0,i+1)}<span class="nw">${s.slice(i+1)} ${spk(t)}</span>`};
+// Fait défiler juste ce qu’il faut pour que le résultat soit visible au-dessus du bouton du bas.
+const montre=()=>{const v=V.querySelector('.vd');if(v)v.scrollIntoView({block:'nearest',behavior:'smooth'})};
+const act=(id,label,attr='')=>`<div class="act"><button class="go big" id="${id}"${attr}>${label}</button></div>`;
+
+// Petite pluie de coriandoli (confettis) autour d’un élément après une bonne réponse.
+function coriandoli(el){
+ if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const r=el.getBoundingClientRect(),d=document.createElement('div'),c=['#cf472b','#f6c629','#5fa777','#7fb9d6','#e58aa0','#fff3d9'];
+ d.className='cor';d.setAttribute('aria-hidden','true');d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
+ d.innerHTML=Array.from({length:22},(_,i)=>{const a=Math.PI*2*i/22+Math.random()*.3,l=60+Math.random()*80;return `<i style="--x:${Math.round(Math.cos(a)*l*1.25)}px;--y:${Math.round(Math.sin(a)*l-30)}px;--r:${Math.round(Math.random()*540)}deg;background:${c[i%6]};${i%3?'':'border-radius:50%'}"></i>`}).join('');
+ document.body.append(d);setTimeout(()=>d.remove(),1100);
+}
+
+// ---------- Question de grammaire ----------
+// « Passato prossimo — io / mangiare » → étiquette + jetons ; « Noi ___ a casa. (restare) » → phrase + indice.
+function qPrompt(s,titre){
+ s=nb(s);
+ const gap='<span class="gap" id="gp"></span>';
+ if(!s.includes('___')){
+  const i=s.indexOf(' — '),lab=i<0?'':s.slice(0,i),toks=(i<0?s:s.slice(i+3)).split(' / ');
+  return `${lab&&lab!==titre?`<p class="qlab">${lab}</p>`:''}<p class="q toks">${toks.map(t=>`<span class="tok">${t}</span>`).join('<span class="plus">+</span>')}</p><p class="q">${gap}</p>`;
+ }
+ const m=s.match(/^(.*\S)\s*\(([^()]+)\)\s*$/),t=m?m[1]:s;
+ return `<p class="q">${t.replace('___',gap)}</p>${m?`<p class="qhint">${m[2].split(', ').map(x=>`<span>${x}</span>`).join('')}</p>`:''}`;
+}
+// q : {q, o, a | t, ans ; e, x} · o : {title, prog, back, write, idx, next, nextLabel}
+function questionView(q,o){
+ const w=o.write,ans=q.ans||q.o[q.a],idx=o.idx||sh([0,1,2]);
+ exoPage('q',{...o,stage:`<div class="qz">${qPrompt(q.q,o.title)}</div>`,
+  body:(w?`<div class="ig"><input class="in" id="wa" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="wk">Valider</button></div>`
+   :`<div class="opts">${idx.map(k=>`<button class="opt" data-k="${k}"><span class="rond">${ic('check')}${ic('x')}</span><span lang="it">${q.o[k]}</span></button>`).join('')}</div>`)+'<div id="fb"></div>'});
+ const gp=$('#gp');
+ const fin=(good,note='')=>{
+  gp.textContent=ans;gp.className='gap '+(good?'ok':'ko');
+  $('#fb').innerHTML=verdict(good,`<p>${good?note:`La réponse était <b lang="it">${ans}</b>. `}${nb(q.e)}</p><p class="x" lang="it">${phrase(q.x)}</p>`);
+  V.querySelector('.xbody').insertAdjacentHTML('beforeend',act('nx',o.nextLabel||'Question suivante'));
+  $('#nx').onclick=o.next;$('#nx').focus({preventScroll:true});montre();
+  if(good)coriandoli(gp);
+ };
+ if(w){
+  const wa=$('#wa'),go=()=>{const v=wa.value.trim();if(!v||wa.disabled)return;wa.disabled=true;$('#wk').disabled=true;const good=norm(v)===norm(ans);wa.classList.add(good?'ok':'ko');fin(good,v.toLowerCase()!==ans.toLowerCase()?`Écriture exacte : <b lang="it">${ans}</b>. `:'')};
+  // Ce qu’on tape s’écrit en direct dans la phrase.
+  wa.oninput=()=>{gp.textContent=wa.value.trim();gp.classList.toggle('live',!!wa.value.trim())};
+  wa.focus();$('#wk').onclick=go;wa.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+ }else V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  const k=+b.dataset.k;
+  V.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const i=+x.dataset.k;x.classList.add(i===q.a?'ok':i===k?'ko':'off')});fin(k===q.a)});
+}
+
+// ---------- Carte de vocabulaire ----------
+const carteCoin=w=>`<span class="cc">${ic(IC[w[3]]||'layers')}${WC[w[3]].n}</span>`;
+const carteDos=w=>`<span class="w" lang="it">${w[0]}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class="tr">${w[1]}</span>${w[2]?`<span class="ph"><span lang="it">${nb(w[2])}</span>${TR[w[0]]?`<small>${nb(TR[w[0]])}</small>`:''}</span>`:''}`;
+// o : {title, right, prog, back, ctrl, itf (italien → français), note, focus, empty (libellé sans réponse), onEmpty, ok(w), ko(w) → message, next, nextLabel}
+function carteView(w,o){
+ const front=o.itf?w[0]:w[1],back=o.itf?w[1]:w[0];
+ exoPage('v',{...o,stage:`${o.ctrl||''}<div class="fc"><i></i><i></i><div class="flip" id="fl">
+   <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span><span class="w"${o.itf?' lang="it"':''}>${front}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
+   <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w)}</div></div></div>
+  <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
+  <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.citrons}`});
+ const an=$('#an'),ck=$('#ck'),fl=$('#fl');let done=false;
+ const flip=on=>{fl.classList.toggle('on',on);fl.querySelector('.av').setAttribute('aria-hidden',on);fl.querySelector('.ar').setAttribute('aria-hidden',!on)};
+ fl.onclick=e=>{if(!e.target.closest('.spk,.star'))flip(!fl.classList.contains('on'))};
+ if($('#rt2'))$('#rt2').onclick=()=>flip(!fl.classList.contains('on'));
+ an.oninput=()=>{ck.textContent=an.value.trim()?'Vérifier':o.empty};
+ const go=()=>{
+  if(done){o.next(true);return}
+  if(!an.value.trim()&&o.onEmpty){o.onEmpty();return}
+  done=true;an.disabled=true;const ok=!!an.value.trim()&&same(an.value,back),msg=ok?o.ok(w):o.ko(w);
+  an.classList.add(ok?'ok':'ko');flip(true);
+  $('#fb').innerHTML=verdict(ok,`<p>${ok?'':`La réponse était <b>${back}</b>. `}${msg}</p>`);
+  ck.textContent=o.nextLabel||'Carte suivante';ck.focus({preventScroll:true});montre();if(ok)setTimeout(()=>coriandoli(fl),260);
+ };
+ ck.onclick=go;an.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+ if(o.focus)an.focus({preventScroll:true});
+}

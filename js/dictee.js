@@ -38,41 +38,35 @@ function dCompare(expected,typed){
  return {res,extra,ok:res.every(r=>r.k==='ok')&&!extra.length};
 }
 
-// Affiche une dictée dans « el ». onNext : appelé par le bouton du bas après la correction.
-function dicteeCard(el,item,o){
- o=o||{};
- if(!canSay){el.innerHTML=`<h2>Dictée</h2><p class="def">La lecture audio n’est pas disponible sur cet appareil : la dictée ne peut pas fonctionner ici.</p>`;return}
- el.innerHTML=`${o.title===false?'':'<h2>Dictée</h2>'}<p class="def">Écoute la phrase, écris-la, puis vérifie. Les accents comptent.</p>
- ${o.head||''}
- <div class="row dplay"><button class="go" id="dp">${ic('volume')}Écouter</button><button class="ghost" id="ds">Plus lentement</button></div>
- <textarea class="in dt" id="dt" rows="3" placeholder="Écris ce que tu entends…" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta dictée"></textarea>
- <div class="acc" aria-label="Lettres accentuées">${['à','è','é','ì','ò','ù'].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
- <div class="row end"><button class="go" id="dv">Vérifier</button></div><div id="dr"></div>`;
- const ta=el.querySelector('#dt');
- el.querySelector('#dp').onclick=()=>say(item.it,.85);
- el.querySelector('#ds').onclick=()=>say(item.it,.55);
- el.querySelectorAll('.acc .chip').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.c,s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+c+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+1}});
- setTimeout(()=>say(item.it,.85),250);
- el.querySelector('#dv').onclick=()=>{
-  if(!ta.value.trim()){el.querySelector('#dr').innerHTML=`<p class="def note">Écris d’abord ce que tu as entendu.</p>`;return}
-  const c=dCompare(item.it,ta.value);ta.disabled=true;
-  el.querySelector('#dv').parentNode.remove();el.querySelector('.acc').remove();
-  el.querySelector('#dr').innerHTML=`<div class="fb"><p><strong>${c.ok?'Parfait !':'Correction'}</strong></p>
-   <p class="dw">${c.res.map(r=>`<span class="${r.k}">${esc(r.w)}</span>`).join(' ')}</p>
-   ${c.extra.length?`<p class="def note">En trop : ${c.extra.map(x=>`<span class="dx">${esc(x)}</span>`).join(' ')}</p>`:''}
-   <p class="x">${esc(item.fr)}</p>
-   ${c.ok?'':`<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>`}</div>
-   <div class="row end"><button class="go" id="dn">${o.nextLabel||'Phrase suivante'}</button></div>`;
-  el.querySelector('#dn').onclick=()=>(o.onNext||(()=>{}))(c.ok);
-  el.querySelector('#dn').focus();
+// Affiche une dictée. La radio sert de bouton d’écoute ; le petit bouton à droite lit plus lentement.
+// o : {title, prog, back, ctrl (cadran de réglage), nextLabel, onNext}
+function dicteeView(item,o){
+ if(!canSay){exoPage('d',{...o,stage:'<p class="big">Pas de voix ici</p><p class="xdef">La lecture audio n’est pas disponible sur cet appareil : la dictée ne peut pas fonctionner.</p>'});return}
+ exoPage('d',{...o,stage:`<div class="radio"><span class="antenne"></span><button class="hp" id="dp" aria-label="Écouter la phrase"><span class="hpi">${ic('play')}</span></button>
+   <div class="reglages"><div class="cadran">${o.ctrl||'<span class="fm">Écoute bien</span>'}</div><button class="lent" id="ds"><span class="bouton"></span>Plus lentement</button></div></div>
+  <div class="papier"><textarea class="ta dt" id="dt" rows="3" placeholder="Écris ce que tu entends…" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta dictée"></textarea></div>
+  <div class="acc" role="group" aria-label="Lettres accentuées">${['à','è','é','ì','ò','ù'].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
+  <div id="dr"></div>${ART.mer}`,body:act('dv','Vérifier')});
+ const ta=$('#dt'),hp=$('#dp'),lire=r=>{hp.classList.add('on');say(item.it,r,()=>hp.classList.remove('on'));clearTimeout(lire.t);lire.t=setTimeout(()=>hp.classList.remove('on'),1500+item.it.length*(r<.7?170:110))};
+ hp.onclick=()=>lire(.85);$('#ds').onclick=()=>lire(.55);
+ V.querySelectorAll('.acc .chip').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.c,s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+c+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+1}});
+ setTimeout(()=>{if(hp.isConnected)lire(.85)},350);
+ $('#dv').onclick=()=>{
+  if(!ta.value.trim()){$('#dr').innerHTML='<p class="xnote">Écris d’abord ce que tu as entendu.</p>';return}
+  const c=dCompare(item.it,ta.value);ta.disabled=true;V.querySelector('.acc').remove();
+  $('#dr').innerHTML=verdict(c.ok,`<p class="dw" lang="it">${c.res.map(r=>`<span class="${r.k}">${esc(r.w)}</span>`).join(' ')}</p>
+   ${c.extra.length?`<p>En trop : ${c.extra.map(x=>`<span class="dx">${esc(x)}</span>`).join(' ')}</p>`:''}<p>${nb(esc(item.fr))}</p>
+   ${c.ok?'':'<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>'}`);
+  $('#dv').parentNode.outerHTML=act('dn',o.nextLabel||'Phrase suivante');
+  $('#dn').onclick=()=>o.onNext(c.ok);$('#dn').focus({preventScroll:true});montre();if(c.ok)coriandoli(hp);
  };
 }
 
 // Écran S’entraîner > Dictée.
 function dictee(){
- const el=$('#dw');if(!el)return;
  if(!DI)DI=dicteePick(DL);
- const head=`<fieldset class="grp"><legend>Longueur</legend><div class="chips">${[['court','Courtes'],['long','Longues'],['tout','Toutes']].map(m=>`<button class="chip" data-l="${m[0]}" aria-pressed="${DL===m[0]}">${m[1]}</button>`).join('')}</div></fieldset>`;
- dicteeCard(el,DI,{head,onNext:()=>{DI=dicteePick(DL);dictee()}});
- el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{DL=b.dataset.l;DI=dicteePick(DL);dictee()});
+ const l=[['court','Courtes'],['long','Longues'],['tout','Toutes']];
+ dicteeView(DI,{title:'Dictée',back:quizHub,onNext:()=>{DI=dicteePick(DL);dictee()},
+  ctrl:`<div class="stations" role="group" aria-label="Longueur des phrases" style="--p:${l.findIndex(m=>m[0]===DL)}">${l.map(m=>`<button data-l="${m[0]}" aria-pressed="${DL===m[0]}">${m[1]}</button>`).join('')}<i></i></div>`});
+ V.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{DL=b.dataset.l;DI=dicteePick(DL);dictee()});
 }
