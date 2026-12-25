@@ -12,6 +12,8 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
   Seuls les mots qui s’emploient au pluriel en italien (gli occhiali, le forbici, i soldi, i pantaloni…) gardent
   l’article pluriel : ils s’affichent alors dans la colonne « Pluriel ».
 - Noms des sections de grammaire en italien.
+- Ponctuation : pas d’espace avant `! ? : ;` en italien (« Dove abiti? »), une espace en français (« Où habites-tu ? »).
+- Un QCM n’a qu’une seule bonne réponse : pas de proposition fausse qui serait juste dans une autre lecture (« siamo a casa / in casa »).
 - Mot du jour : 5 lettres, 5 essais, seuls les mots du vocabulaire sont acceptés ; pour l’instant sans limite
   d’un mot par jour (`WOTD_ILLIMITE` dans `js/motdujour.js`).
 

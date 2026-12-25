@@ -19,7 +19,7 @@ function quizHome(){
 }
 
 // ---------- Questions ----------
-const CATX={presente:'io parlo',passato:'ho mangiato',futuro:'partirò',imperativo:'ascolta !',gerundio:'sto leggendo',pronomi:'lo vedo',accordi:'due case belle',prep:'al mercato'};
+const CATX={presente:'io parlo',passato:'ho mangiato',futuro:'partirò',imperativo:'ascolta!',gerundio:'sto leggendo',pronomi:'lo vedo',accordi:'due case belle',prep:'al mercato'};
 function qMenu(){
  exoPage('q',{title:'Questions',back:quizHub,stage:`<div class="intro"><p class="big">Quel thème&nbsp;?</p>${ART.portique}</div>`,
   body:`<div class="sc" role="group" aria-label="Format">${[['qcm','Choix'],['write','Écrit'],['mix','Mixte']].map(m=>`<button class="chip" data-m="${m[0]}" aria-pressed="${QM===m[0]}">${m[1]}</button>`).join('')}</div>

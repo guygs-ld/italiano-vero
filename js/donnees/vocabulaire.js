@@ -8,30 +8,30 @@
 // Pluriel irrégulier → PLO ; mot sans pluriel → NP ; sinon le pluriel est calculé automatiquement (pl(), vocabulaire.js).
 
 const PLO={"l’indicazione": "le indicazioni", "la mano": "le mani", "la foto": "le foto", "la moto": "le moto", "il braccio": "le braccia", "il dito": "le dita", "il ginocchio": "le ginocchia", "l’orecchio": "le orecchie", "l’uovo": "le uova", "l’ape": "le api", "il collega": "i colleghi", "lo zio": "gli zii", "l’estate": "le estati", "l’escursione": "le escursioni", "l’applicazione": "le applicazioni", "stanco/a": "stanchi / stanche", "il problema": "i problemi", "il turista": "i turisti", "il pigiama": "i pigiami", "il clima": "i climi", "il cinema": "i cinema", "il fine settimana": "i fine settimana", "sabato": "i sabati", "domenica": "le domeniche", "l’uomo": "gli uomini", "l’osso": "le ossa", "il labbro": "le labbra", "il ciglio": "le ciglia", "il sopracciglio": "le sopracciglia", "il lenzuolo": "le lenzuola", "il paio": "le paia", "il centinaio": "le centinaia", "il migliaio": "le migliaia", "lo stomaco": "gli stomaci", "l’università": "le università", "il file": "i file", "il video": "i video", "vecchio": "vecchi / vecchie", "il giornalista": "i giornalisti", "il dentista": "i dentisti", "l’autista": "gli autisti", "il cacciavite": "i cacciavite", "il conto corrente": "i conti correnti", "la camera singola": "le camere singole", "la camera doppia": "le camere doppie", "il garage": "i garage", "il mouse": "i mouse", "la serie": "le serie", "l’assunzione": "le assunzioni", "il fuso orario": "i fusi orari", "il condominio": "i condomini", "lo smartphone": "gli smartphone", "il responsabile": "i responsabili", "l’interrogazione": "le interrogazioni", "l’emozione": "le emozioni", "l’assicurazione": "le assicurazioni", "l’alluvione": "le alluvioni", "il puzzle": "i puzzle", "il software": "i software", "il capolinea": "i capolinea", "l’allergia": "le allergie", "la lavastoviglie": "le lavastoviglie", "la guida turistica": "le guide turistiche", "la visita guidata": "le visite guidate", "l’ufficio turistico": "gli uffici turistici", "la macchina fotografica": "le macchine fotografiche", "lo stabilimento balneare": "gli stabilimenti balneari", "la crema solare": "le creme solari", "il centro commerciale": "i centri commerciali", "la zona pedonale": "le zone pedonali", "il figlio unico": "i figli unici", "lo stagista": "gli stagisti", "il dito del piede": "le dita dei piedi", "il cruciverba": "i cruciverba", "il diploma": "i diplomi", "entusiasta": "entusiasti / entusiaste", "il dio": "gli dei", "il bue": "i buoi", "l’eco": "gli echi", "il tempio": "i templi", "il miglio": "le miglia", "il grido": "le grida", "l’urlo": "le urla", "il corno": "le corna", "l’ala": "le ali", "l’arma": "le armi", "il belga": "i belgi", "lo psicologo": "gli psicologi", "il tema": "i temi", "il programma": "i programmi", "il pianeta": "i pianeti", "il poeta": "i poeti", "la crisi": "le crisi", "l’analisi": "le analisi", "la radio": "le radio", "il re": "i re", "il secondo piatto": "i secondi piatti", "lo studio medico": "gli studi medici", "antico": "antichi / antiche", "il farmacista": "i farmacisti", "l’elettricista": "gli elettricisti", "il commercialista": "i commercialisti", "il barista": "i baristi", "il pilota": "i piloti", "il musicista": "i musicisti", "il fico": "i fichi", "l’asparago": "gli asparagi", "l’atleta": "gli atleti / le atlete", "l’ufficio postale": "gli uffici postali", "il codice fiscale": "i codici fiscali", "la camera matrimoniale": "le camere matrimoniali", "la cassaforte": "le casseforti", "l’uovo di Pasqua": "le uova di Pasqua", "il giorno festivo": "i giorni festivi", "la chiave inglese": "le chiavi inglesi", "il nastro adesivo": "i nastri adesivi", "beige": "beige (invariable)", "bordeaux": "bordeaux (invariable)", "lilla": "lilla (invariable)", "fucsia": "fucsia (invariable)", "avorio": "avorio (invariable)", "ocra": "ocra (invariable)", "nocciola": "nocciola (invariable)", "a righe": "a righe (invariable)", "a quadri": "a quadri (invariable)", "a pois": "a pois (invariable)"};
-const NP=["il sale","il riscaldamento","il freddo", "il caldo", "la frutta", "la carne", "il riso", "il latte", "la benzina", "il calcio", "la pensione completa", "il Natale", "la Pasqua", "il Capodanno", "il miele", "la farina", "il sangue", "la lana", "il cotone", "la seta", "la matematica", "l’altro ieri", "la fiducia", "la rabbia", "il traffico", "la salute", "il vicinato", "lì", "così", "la vergogna", "sì", "il burro", "il pepe", "guarire", "il tennis", "il nuoto", "il ciclismo", "il wifi", "la gente", "l’andata e ritorno", "l’estero", "il pieno", "lo zucchero", "l’aglio", "la panna", "il parmigiano", "il basilico", "la carne macinata", "la polizia", "la disoccupazione", "la merce", "il sudore", "la moda", "l’umidità", "l’afa", "il fango", "il fresco", "il calore", "il giardinaggio", "il tempo libero", "la mezzanotte", "il mezzogiorno", "l’inglese", "la biologia", "la chimica", "la fisica", "la felicità", "la nostalgia", "l’ansia", "la calma", "piangere", "la natura", "l’acqua frizzante", "l’acqua naturale", "il nord", "il sud", "l’est", "l’ovest", "il pronto soccorso", "il riposo", "ammalarsi", "la pallavolo", "la pallacanestro", "l’atletica", "la vela", "l’equitazione", "lo yoga", "la mezza pensione", "l’aria condizionata", "il servizio in camera", "la Vigilia di Natale", "l’Epifania", "il Carnevale", "la carta vetrata"];
+const NP=["la geografia","il sale","il riscaldamento","il freddo", "il caldo", "la frutta", "la carne", "il riso", "il latte", "la benzina", "il calcio", "la pensione completa", "il Natale", "la Pasqua", "il Capodanno", "il miele", "la farina", "il sangue", "la lana", "il cotone", "la seta", "la matematica", "l’altro ieri", "la fiducia", "la rabbia", "il traffico", "la salute", "il vicinato", "lì", "così", "la vergogna", "sì", "il burro", "il pepe", "guarire", "il tennis", "il nuoto", "il ciclismo", "il wifi", "la gente", "l’andata e ritorno", "l’estero", "il pieno", "lo zucchero", "l’aglio", "la panna", "il parmigiano", "il basilico", "la carne macinata", "la polizia", "la disoccupazione", "la merce", "il sudore", "la moda", "l’umidità", "l’afa", "il fango", "il fresco", "il calore", "il giardinaggio", "il tempo libero", "la mezzanotte", "il mezzogiorno", "l’inglese", "la biologia", "la chimica", "la fisica", "la felicità", "la nostalgia", "l’ansia", "la calma", "piangere", "la natura", "l’acqua frizzante", "l’acqua naturale", "il nord", "il sud", "l’est", "l’ovest", "il pronto soccorso", "il riposo", "ammalarsi", "la pallavolo", "la pallacanestro", "l’atletica", "la vela", "l’equitazione", "lo yoga", "la mezza pensione", "l’aria condizionata", "il servizio in camera", "la Vigilia di Natale", "l’Epifania", "il Carnevale", "la carta vetrata"];
 
 const WC={},IC={},TR={};
 `#general|Général|book|0
 abbastanza|assez|Sono abbastanza stanco.|Je suis assez fatigué.
-almeno|au moins|Almeno chiama !|Appelle au moins !
+almeno|au moins|Almeno chiama!|Appelle au moins !
 altrimenti|sinon|Sbrigati, altrimenti perdi il treno.|Dépêche-toi, sinon tu rates le train.
 anche|aussi|Vengo anche io.|Je viens aussi.
-ancora|encore|Vuoi ancora un po’ di pane ?|Tu veux encore un peu de pain ?
-anzi|au contraire, et même|Non è caro, anzi !|Ce n’est pas cher, au contraire !
-arrivederci|au revoir|Arrivederci !|Au revoir !
-Ascolta ! (tu)|Écoute !|Ascolta bene.|Écoute bien.
-Aspetti ! (Lei)|Attendez !|Aspetti un momento, per favore.|Attendez un instant, s’il vous plaît.
+ancora|encore|Vuoi ancora un po’ di pane?|Tu veux encore un peu de pain ?
+anzi|au contraire, et même|Non è caro, anzi!|Ce n’est pas cher, au contraire !
+arrivederci|au revoir|Arrivederci!|Au revoir !
+Ascolta! (tu)|Écoute !|Ascolta bene.|Écoute bien.
+Aspetti! (Lei)|Attendez !|Aspetti un momento, per favore.|Attendez un instant, s’il vous plaît.
 bene|bien|Sto bene.|Je vais bien.
 il biglietto|le billet|Ho comprato due biglietti.|J’ai acheté deux billets.
 buonasera|bonsoir|Buonasera, signora.|Bonsoir, madame.
 buongiorno|bonjour|Buongiorno, signora.|Bonjour, madame.
-che cosa|qu’est-ce que, quoi|Che cosa fai ?|Qu’est-ce que tu fais ?
-chi|qui|Chi è ?|Qui est-ce ?
-la chiave|la clé|Dove hai messo la chiave ?|Où as-tu mis la clé ?
-ciao|salut|Ciao, come stai ?|Salut, comment vas-tu ?
+che cosa|qu’est-ce que, quoi|Che cosa fai?|Qu’est-ce que tu fais ?
+chi|qui|Chi è?|Qui est-ce ?
+la chiave|la clé|Dove hai messo la chiave?|Où as-tu mis la clé ?
+ciao|salut|Ciao, come stai?|Salut, comment vas-tu ?
 circa|environ|Costa circa dieci euro.|Ça coûte environ dix euros.
 la colazione|le petit-déjeuner|A colazione bevo un caffè.|Au petit-déjeuner, je bois un café.
-come|comment, comme|Come stai ?|Comment vas-tu ?
+come|comment, comme|Come stai?|Comment vas-tu ?
 il compleanno|l’anniversaire|Domani è il mio compleanno.|Demain, c’est mon anniversaire.
 comunque|de toute façon, quand même|Comunque, grazie.|Quoi qu’il en soit, merci.
 con|avec|Vengo con te.|Je viens avec toi.
@@ -39,13 +39,13 @@ la cosa|la chose|Ho tante cose da fare.|J’ai beaucoup de choses à faire.
 così|ainsi, comme ça|Si fa così.|On fait comme ça.
 davvero|vraiment|È davvero buono.|C’est vraiment bon.
 dimenticare|oublier|Ho dimenticato le chiavi.|J’ai oublié les clés.
-Dimmi !|Dis-moi !|Dimmi la verità.|Dis-moi la vérité.
-dove|où|Dove abiti ?|Où habites-tu ?
+Dimmi!|Dis-moi !|Dimmi la verità.|Dis-moi la vérité.
+dove|où|Dove abiti?|Où habites-tu ?
 forse|peut-être|Forse domani.|Peut-être demain.
 la gente|les gens|C’è tanta gente.|Il y a beaucoup de monde.
 già|déjà|Ho già mangiato.|J’ai déjà mangé.
-grazie|merci|Grazie mille !|Merci beaucoup !
-l’idea|l’idée|Che bella idea !|Quelle bonne idée !
+grazie|merci|Grazie mille!|Merci beaucoup !
+l’idea|l’idée|Che bella idea!|Quelle bonne idée !
 lì|là|Il libro è lì.|Le livre est là.
 ma|mais|Vorrei venire, ma non posso.|Je voudrais venir, mais je ne peux pas.
 mai|jamais|Non vado mai al mare.|Je ne vais jamais à la mer.
@@ -60,12 +60,12 @@ niente|rien|Non ho niente.|Je n’ai rien.
 no|non|No, grazie.|Non, merci.
 insieme|ensemble|Andiamo insieme.|Allons ensemble.
 invece|au contraire, en revanche|Io invece preferisco il tè.|Moi, en revanche, je préfère le thé.
-o|ou|Tè o caffè ?|Thé ou café ?
+o|ou|Tè o caffè?|Thé ou café ?
 ognuno|chacun|Ognuno paga per sé.|Chacun paie pour soi.
 ormai|désormais, à présent|Ormai è troppo tardi.|À présent, il est trop tard.
 la parola|le mot|Non conosco questa parola.|Je ne connais pas ce mot.
 per favore|s’il vous plaît|Un caffè, per favore.|Un café, s’il vous plaît.
-perché|pourquoi, parce que|Perché sei qui ?|Pourquoi es-tu ici ?
+perché|pourquoi, parce que|Perché sei qui?|Pourquoi es-tu ici ?
 però|pourtant, mais|È caro, però è bello.|C’est cher, mais c’est beau.
 la persona|la personne|È una persona gentile.|C’est une personne gentille.
 piacere|enchanté|Piacere di conoscerla.|Enchanté de vous connaître.
@@ -74,15 +74,15 @@ prego|je vous en prie|Prego, si accomodi.|Je vous en prie, installez-vous.
 presto|tôt, vite|Mi alzo presto.|Je me lève tôt.
 probabilmente|probablement|Probabilmente domani piove.|Demain, il pleuvra probablement.
 il problema|le problème|Nessun problema.|Aucun problème.
-qualcosa|quelque chose|Vuoi qualcosa ?|Tu veux quelque chose ?
-qualcuno|quelqu’un|C’è qualcuno ?|Il y a quelqu’un ?
-quale|quel, lequel|Quale preferisci ?|Lequel préfères-tu ?
-quando|quand|Quando parti ?|Quand pars-tu ?
-quanto|combien|Quanto tempo hai ?|Combien de temps as-tu ?
+qualcosa|quelque chose|Vuoi qualcosa?|Tu veux quelque chose ?
+qualcuno|quelqu’un|C’è qualcuno?|Il y a quelqu’un ?
+quale|quel, lequel|Quale preferisci?|Lequel préfères-tu ?
+quando|quand|Quando parti?|Quand pars-tu ?
+quanto|combien|Quanto tempo hai?|Combien de temps as-tu ?
 quasi|presque|Ho quasi finito.|J’ai presque fini.
 qui|ici|Abito qui.|J’habite ici.
 quindi|donc|Piove, quindi resto.|Il pleut, donc je reste.
-scusi|excusez-moi|Scusi, dov’è la stazione ?|Excusez-moi, où est la gare ?
+scusi|excusez-moi|Scusi, dov’è la stazione?|Excusez-moi, où est la gare ?
 se|si|Se piove, resto a casa.|S’il pleut, je reste à la maison.
 sempre|toujours|Mangio sempre qui.|Je mange toujours ici.
 senza|sans|Caffè senza zucchero.|Café sans sucre.
@@ -95,7 +95,7 @@ stanco/a|fatigué(e)|Sono stanca dopo il lavoro.|Je suis fatiguée après le tra
 tardi|tard|Siamo arrivati tardi.|Nous sommes arrivés tard.
 troppo|trop|È troppo tardi.|Il est trop tard.
 tutto|tout|Ho capito tutto.|J’ai tout compris.
-volentieri|volontiers|Vengo volentieri !|Je viens volontiers !
+volentieri|volontiers|Vengo volentieri!|Je viens volontiers !
 #casa|Maison|home|0
 l’affitto|le loyer, la location|L’affitto è alto.|Le loyer est élevé.
 l’armadio|l’armoire|I vestiti sono nell’armadio.|Les vêtements sont dans l’armoire.
@@ -120,8 +120,8 @@ la cucina|la cuisine|Cucino in cucina.|Je cuisine dans la cuisine.
 il cuscino|le coussin|Un cuscino sul divano.|Un coussin sur le canapé.
 il divano|le canapé|Mi siedo sul divano.|Je m’assois sur le canapé.
 la doccia|la douche|Faccio la doccia.|Je prends une douche.
-la finestra|la fenêtre|Apri la finestra !|Ouvre la fenêtre !
-la forchetta|la fourchette|Dov’è la forchetta ?|Où est la fourchette ?
+la finestra|la fenêtre|Apri la finestra!|Ouvre la fenêtre !
+la forchetta|la fourchette|Dov’è la forchetta?|Où est la fourchette ?
 il forno|le four|Il forno è caldo.|Le four est chaud.
 il frigorifero|le réfrigérateur|Il latte è nel frigorifero.|Le lait est dans le réfrigérateur.
 il garage|le garage|La macchina è nel garage.|La voiture est dans le garage.
@@ -174,7 +174,7 @@ la cartolina|la carte postale|Scrivo una cartolina.|J’écris une carte postale
 il check-in|l’enregistrement|Il check-in apre alle otto.|L’enregistrement ouvre à huit heures.
 la coincidenza|la correspondance|Perdo la coincidenza.|Je rate la correspondance.
 il confine|la frontière|Passiamo il confine.|Nous passons la frontière.
-la crema solare|la crème solaire|Metti la crema solare !|Mets de la crème solaire !
+la crema solare|la crème solaire|Metti la crema solare!|Mets de la crème solaire !
 la crociera|la croisière|Facciamo una crociera.|Nous faisons une croisière.
 la dogana|la douane|Passiamo la dogana.|Nous passons la douane.
 l’estero|l’étranger|Lavoro all’estero.|Je travaille à l’étranger.
@@ -184,8 +184,8 @@ il fuso orario|le fuseau horaire|Qui c’è un fuso orario diverso.|Ici, le fuse
 la guida|le guide|La guida parla italiano.|Le guide parle italien.
 la guida turistica|le guide touristique (livre)|Ho comprato una guida turistica.|J’ai acheté un guide touristique.
 l’itinerario|l’itinéraire|L’itinerario è lungo.|L’itinéraire est long.
-la macchina fotografica|l’appareil photo|Non dimenticare la macchina fotografica !|N’oublie pas l’appareil photo !
-la mappa|la carte, le plan|Hai una mappa ?|Tu as une carte ?
+la macchina fotografica|l’appareil photo|Non dimenticare la macchina fotografica!|N’oublie pas l’appareil photo !
+la mappa|la carte, le plan|Hai una mappa?|Tu as une carte ?
 la meta|la destination|La meta è Venezia.|La destination est Venise.
 il museo|le musée|Visitiamo il museo.|Nous visitons le musée.
 noleggiare|louer (un véhicule)|Noleggiamo una bici.|Nous louons un vélo.
@@ -197,12 +197,12 @@ partire|partir|Partiamo domani.|Nous partons demain.
 il passaporto|le passeport|Ho dimenticato il passaporto.|J’ai oublié le passeport.
 il passeggero|le passager|I passeggeri salgono a bordo.|Les passagers montent à bord.
 il porto|le port|Il porto è grande.|Le port est grand.
-il posto|la place, l’endroit|Questo posto è libero ?|Cette place est libre ?
+il posto|la place, l’endroit|Questo posto è libero?|Cette place est libre ?
 prenotare|réserver|Vorrei prenotare un tavolo.|Je voudrais réserver une table.
 la prenotazione|la réservation|Ho una prenotazione.|J’ai une réservation.
 il ricordo|le souvenir|Compro un ricordo.|J’achète un souvenir.
 il sacco a pelo|le sac de couchage|Porto il sacco a pelo.|J’apporte le sac de couchage.
-il soggiorno|le séjour|Buon soggiorno !|Bon séjour !
+il soggiorno|le séjour|Buon soggiorno!|Bon séjour !
 la spiaggia|la plage|Andiamo in spiaggia.|Allons à la plage.
 lo stabilimento balneare|la plage privée|Andiamo allo stabilimento balneare.|Nous allons à la plage privée.
 la stanza|la pièce, la chambre|La stanza è pulita.|La chambre est propre.
@@ -212,10 +212,10 @@ l’ufficio turistico|l’office de tourisme|L’ufficio turistico è in piazza.
 la vacanza|les vacances|Sono in vacanza.|Je suis en vacances.
 la valigia|la valise|Ho preparato la valigia.|J’ai préparé la valise.
 viaggiare|voyager|Mi piace viaggiare.|J’aime voyager.
-il viaggio|le voyage|Buon viaggio !|Bon voyage !
+il viaggio|le voyage|Buon viaggio!|Bon voyage !
 la visita guidata|la visite guidée|Facciamo una visita guidata.|Nous faisons une visite guidée.
 visitare|visiter|Voglio visitare Firenze.|Je veux visiter Florence.
-il visto|le visa|Serve il visto ?|Faut-il un visa ?
+il visto|le visa|Serve il visto?|Faut-il un visa ?
 il volo|le vol|Il volo è in ritardo.|Le vol est en retard.
 #trasporti|Transport|train|0
 l’abbonamento|l’abonnement|Ho l’abbonamento mensile.|J’ai l’abonnement mensuel.
@@ -229,13 +229,13 @@ la biglietteria|le guichet (billets)|Compro il biglietto in biglietteria.|J’ac
 il binario|le quai|Il treno parte dal binario tre.|Le train part du quai trois.
 il camion|le camion|Il camion è fermo.|Le camion est à l’arrêt.
 il capolinea|le terminus|Il capolinea è qui.|Le terminus est ici.
-il casco|le casque|Metti il casco !|Mets le casque !
+il casco|le casque|Metti il casco!|Mets le casque !
 la cintura di sicurezza|la ceinture de sécurité|Allaccia la cintura di sicurezza.|Attache ta ceinture de sécurité.
 il controllore|le contrôleur|Il controllore controlla i biglietti.|Le contrôleur vérifie les billets.
 la corsa|le trajet, la course|La corsa dura un’ora.|Le trajet dure une heure.
 la fermata|l’arrêt|La fermata è qui.|L’arrêt est ici.
-frenare|freiner|Frena, c’è il rosso !|Freine, le feu est rouge !
-il freno|le frein|Premi il freno !|Appuie sur le frein !
+frenare|freiner|Frena, c’è il rosso!|Freine, le feu est rouge !
+il freno|le frein|Premi il freno!|Appuie sur le frein !
 la galleria|le tunnel|Il treno entra in galleria.|Le train entre dans le tunnel.
 guidare|conduire|Guido ogni giorno.|Je conduis tous les jours.
 l’incidente|l’accident|C’è stato un incidente.|Il y a eu un accident.
@@ -245,7 +245,7 @@ la moto|la moto|Vado in moto.|J’y vais à moto.
 il motore|le moteur|Il motore fa rumore.|Le moteur fait du bruit.
 la multa|l’amende, la contravention|Ho preso una multa.|J’ai eu une amende.
 la nave|le bateau, le navire|La nave parte stasera.|Le bateau part ce soir.
-l’orario|l’horaire|Qual è l’orario ?|Quel est l’horaire ?
+l’orario|l’horaire|Qual è l’orario?|Quel est l’horaire ?
 parcheggiare|se garer|Non riesco a parcheggiare.|Je n’arrive pas à me garer.
 la patente|le permis de conduire|Ho la patente.|J’ai le permis de conduire.
 il pedaggio|le péage|Pago il pedaggio.|Je paie le péage.
@@ -257,7 +257,7 @@ la ruota|la roue|Cambio la ruota della macchina.|Je change la roue de la voiture
 scendere|descendre|Scendo alla prossima fermata.|Je descends au prochain arrêt.
 lo scooter|le scooter|Uso lo scooter.|J’utilise le scooter.
 il semaforo|le feu|Gira al semaforo.|Tourne au feu.
-la stazione|la gare|Dov’è la stazione ?|Où est la gare ?
+la stazione|la gare|Dov’è la stazione?|Où est la gare ?
 le strisce pedonali|le passage piéton|Attraversa sulle strisce pedonali.|Traverse sur le passage piéton.
 il taxi|le taxi|Chiamo un taxi.|J’appelle un taxi.
 il traghetto|le ferry|Prendiamo il traghetto.|Nous prenons le ferry.
@@ -377,7 +377,7 @@ il parco|le parc|Corro nel parco.|Je cours dans le parc.
 la pasticceria|la pâtisserie|Compro una torta in pasticceria.|J’achète un gâteau à la pâtisserie.
 la periferia|la banlieue|Abito in periferia.|J’habite en banlieue.
 la piazza|la place|Ci vediamo in piazza.|On se retrouve sur la place.
-la polizia|la police|Chiama la polizia !|Appelle la police !
+la polizia|la police|Chiama la polizia!|Appelle la police !
 il ponte|le pont|Attraversa il ponte.|Traverse le pont.
 la posta|la poste|Vado alla posta.|Je vais à la poste.
 il quartiere|le quartier|Il quartiere è tranquillo.|Le quartier est tranquille.
@@ -482,7 +482,7 @@ l’orario di lavoro|les horaires de travail|L’orario di lavoro è flessibile.
 la pausa|la pause|Facciamo una pausa.|Faisons une pause.
 la pensione|la retraite, la pension|Vado in pensione.|Je pars à la retraite.
 la presentazione|la présentation|Preparo una presentazione.|Je prépare une présentation.
-il preventivo|le devis|Mi manda un preventivo ?|Vous m’envoyez un devis ?
+il preventivo|le devis|Mi manda un preventivo?|Vous m’envoyez un devis ?
 il progetto|le projet|Il progetto è pronto.|Le projet est prêt.
 la promozione|la promotion|Ho avuto una promozione.|J’ai eu une promotion.
 il responsabile|le responsable|Parlo con il responsabile.|Je parle avec le responsable.
@@ -538,7 +538,7 @@ il labbro|la lèvre|Ho le labbra secche.|J’ai les lèvres sèches.
 la lacrima|la larme|Una lacrima di gioia.|Une larme de joie.
 la lingua|la langue|Mi sono morso la lingua.|Je me suis mordu la langue.
 il livido|le bleu, l’hématome|Ho un livido sul braccio.|J’ai un bleu sur le bras.
-la mano|la main|Lavati le mani !|Lave-toi les mains !
+la mano|la main|Lavati le mani!|Lave-toi les mains !
 il medico|le médecin|Chiamo il medico.|J’appelle le médecin.
 il mento|le menton|Ha il mento appuntito.|Il a le menton pointu.
 il muscolo|le muscle|Ho un muscolo contratto.|J’ai un muscle contracté.
@@ -571,7 +571,7 @@ il tallone|le talon|Mi fa male il tallone.|J’ai mal au talon.
 la testa|la tête|Ho mal di testa.|J’ai mal à la tête.
 l’unghia|l’ongle|Mi taglio le unghie.|Je me coupe les ongles.
 la vena|la veine|Una vena blu.|Une veine bleue.
-il viso|le visage|Lavo il viso.|Je me lave le visage.
+il viso|le visage|Mi lavo il viso.|Je me lave le visage.
 la voce|la voix|Ha una bella voce.|Il a une belle voix.
 #vestiti|Vêtements|shirt|0
 l’anello|la bague|Un anello d’oro.|Une bague en or.
@@ -580,11 +580,11 @@ la borsetta|le sac à main|La borsetta è di pelle.|Le sac à main est en cuir.
 il bottone|le bouton|Manca un bottone.|Il manque un bouton.
 il braccialetto|le bracelet|Un braccialetto d’argento.|Un bracelet en argent.
 il calzino|la chaussette|Cerco i calzini.|Je cherche mes chaussettes.
-il camerino|la cabine d’essayage|Posso provarlo nel camerino ?|Je peux l’essayer en cabine ?
+il camerino|la cabine d’essayage|Posso provarlo nel camerino?|Je peux l’essayer en cabine ?
 la camicia|la chemise|Porto una camicia bianca.|Je porte une chemise blanche.
 la canottiera|le débardeur|Porto una canottiera bianca.|Je porte un débardeur blanc.
 il cappello|le chapeau|Un cappello di paglia.|Un chapeau de paille.
-il cappotto|le manteau|Fa freddo : metti il cappotto.|Il fait froid : mets ton manteau.
+il cappotto|le manteau|Fa freddo: metti il cappotto.|Il fait froid : mets ton manteau.
 il cappuccio|la capuche|Una felpa con il cappuccio.|Un sweat à capuche.
 la cerniera|la fermeture éclair|La cerniera è rotta.|La fermeture éclair est cassée.
 la ciabatta|la pantoufle, la tong|In casa porto le ciabatte.|À la maison, je porte des pantoufles.
@@ -610,7 +610,7 @@ la manica|la manche|Una manica lunga.|Une manche longue.
 la moda|la mode|Mi piace la moda italiana.|J’aime la mode italienne.
 le mutande|le slip, la culotte|Metto le mutande nel cassetto.|Je range les sous-vêtements dans le tiroir.
 gli occhiali|les lunettes|Cerco gli occhiali.|Je cherche mes lunettes.
-l’ombrello|le parapluie|Prendi l’ombrello !|Prends le parapluie !
+l’ombrello|le parapluie|Prendi l’ombrello!|Prends le parapluie !
 l’orecchino|la boucle d’oreille|Porta gli orecchini d’oro.|Elle porte des boucles d’oreilles en or.
 l’orologio|la montre|Guardo l’orologio.|Je regarde la montre.
 i pantaloni|le pantalon|I pantaloni sono nuovi.|Le pantalon est neuf.
@@ -624,7 +624,7 @@ la seta|la soie|Una sciarpa di seta.|Une écharpe en soie.
 spogliarsi|se déshabiller|Mi spoglio e vado a letto.|Je me déshabille et je vais au lit.
 stirare|repasser|Stiro la camicia.|Je repasse la chemise.
 lo stivale|la botte|Stivali di pelle.|Des bottes en cuir.
-il tacco|le talon (chaussure)|Scarpe con il tacco alto.|Des chaussures à talon haut.
+il tacco|le talon (chaussure)|Scarpe con il tacco alto.|Des chaussures à talons hauts.
 la tasca|la poche|Ho le chiavi in tasca.|J’ai les clés dans la poche.
 il tessuto|le tissu|Un tessuto morbido.|Un tissu doux.
 la tuta|le survêtement|Corro in tuta.|Je cours en survêtement.
@@ -634,7 +634,7 @@ il vestito|la robe|Un vestito rosso.|Une robe rouge.
 l’afa|la chaleur étouffante|Oggi c’è un’afa terribile.|Aujourd’hui, il fait une chaleur étouffante.
 l’alba|l’aube|L’alba è bellissima.|L’aube est magnifique.
 l’alluvione|l’inondation|L’alluvione ha distrutto il ponte.|L’inondation a détruit le pont.
-l’arcobaleno|l’arc-en-ciel|Guarda l’arcobaleno !|Regarde l’arc-en-ciel !
+l’arcobaleno|l’arc-en-ciel|Guarda l’arcobaleno!|Regarde l’arc-en-ciel !
 il bollettino meteo|le bulletin météo|Ascolto il bollettino meteo.|J’écoute le bulletin météo.
 la brezza|la brise|Una brezza leggera.|Une brise légère.
 il caldo|la chaleur|Fa caldo in estate.|Il fait chaud en été.
@@ -753,7 +753,7 @@ aprile|avril|Il mio compleanno è ad aprile.|Mon anniversaire est en avril.
 l’autunno|l’automne|In autunno piove.|En automne, il pleut.
 il calendario|le calendrier|Guardo il calendario.|Je regarde le calendrier.
 da tempo|depuis longtemps|Ti aspetto da tempo.|Je t’attends depuis longtemps.
-la data|la date|Qual è la data di oggi ?|Quelle est la date d’aujourd’hui ?
+la data|la date|Qual è la data di oggi?|Quelle est la date d’aujourd’hui ?
 il decennio|la décennie|Nell’ultimo decennio tutto è cambiato.|Au cours de la dernière décennie, tout a changé.
 di recente|récemment|Ho cambiato lavoro di recente.|J’ai changé de travail récemment.
 di solito|d’habitude|Di solito mi alzo alle sette.|D’habitude, je me lève à sept heures.
@@ -765,11 +765,11 @@ dopodomani|après-demain|Parto dopodomani.|Je pars après-demain.
 ieri|hier|Ieri ero stanco.|Hier, j’étais fatigué.
 l’estate|l’été|L’estate è calda.|L’été est chaud.
 febbraio|février|Febbraio è corto.|Février est court.
-finalmente|enfin|Finalmente è arrivato !|Enfin, il est arrivé !
-il fine settimana|le week-end|Buon fine settimana !|Bon week-end !
+finalmente|enfin|Finalmente è arrivato!|Enfin, il est arrivé !
+il fine settimana|le week-end|Buon fine settimana!|Bon week-end !
 il futuro|le futur, l’avenir|Penso al futuro.|Je pense à l’avenir.
 gennaio|janvier|A gennaio fa freddo.|En janvier, il fait froid.
-il giorno|le jour|Che giorno è oggi ?|Quel jour sommes-nous ?
+il giorno|le jour|Che giorno è oggi?|Quel jour sommes-nous ?
 giovedì|jeudi|Giovedì cucino.|Jeudi, je cuisine.
 giugno|juin|La scuola finisce a giugno.|L’école se termine en juin.
 l’inverno|l’hiver|L’inverno è freddo.|L’hiver est froid.
@@ -793,7 +793,7 @@ novembre|novembre|A novembre cadono le foglie.|En novembre, les feuilles tombent
 oggi|aujourd’hui|Oggi studio italiano.|Aujourd’hui, j’étudie l’italien.
 ogni giorno|chaque jour|Studio ogni giorno.|J’étudie chaque jour.
 ogni tanto|de temps en temps|Ogni tanto vado al cinema.|De temps en temps, je vais au cinéma.
-l’ora|l’heure|Che ora è ?|Quelle heure est-il ?
+l’ora|l’heure|Che ora è?|Quelle heure est-il ?
 ottobre|octobre|Ottobre è piovoso.|Octobre est pluvieux.
 il passato|le passé|Il passato è passato.|Le passé est le passé.
 per sempre|pour toujours|Resterò qui per sempre.|Je resterai ici pour toujours.
@@ -828,20 +828,20 @@ il commesso|le vendeur|Chiedo al commesso.|Je demande au vendeur.
 comprare|acheter|Voglio comprare un libro.|Je veux acheter un livre.
 la confezione|l’emballage|La confezione è rovinata.|L’emballage est abîmé.
 i contanti|l’argent liquide|Pago in contanti.|Je paie en espèces.
-costare|coûter|Quanto costa ?|Combien ça coûte ?
+costare|coûter|Quanto costa?|Combien ça coûte ?
 l’etto|cent grammes|Due etti di prosciutto.|Deux cents grammes de jambon.
 il fruttivendolo|le marchand de fruits et légumes|Compro le arance dal fruttivendolo.|J’achète les oranges chez le marchand de fruits et légumes.
 la garanzia|la garantie|Il prodotto ha due anni di garanzia.|Le produit a deux ans de garantie.
 gratis|gratuit, gratuitement|L’ingresso è gratis.|L’entrée est gratuite.
 la lista|la liste|Ho la lista della spesa.|J’ai la liste de courses.
 il litro|le litre|Un litro di latte.|Un litre de lait.
-la marca|la marque|Che marca preferisci ?|Quelle marque préfères-tu ?
+la marca|la marque|Che marca preferisci?|Quelle marque préfères-tu ?
 la moneta|la pièce de monnaie|Ho una moneta da due euro.|J’ai une pièce de deux euros.
 l’offerta|l’offre, la promotion|C’è un’offerta speciale.|Il y a une offre spéciale.
 il pacco|le paquet, le colis|Un pacco di pasta.|Un paquet de pâtes.
-pagare|payer|Posso pagare qui ?|Je peux payer ici ?
+pagare|payer|Posso pagare qui?|Je peux payer ici ?
 il portafoglio|le portefeuille|Ho perso il portafoglio.|J’ai perdu mon portefeuille.
-il prezzo|le prix|Qual è il prezzo ?|Quel est le prix ?
+il prezzo|le prix|Qual è il prezzo?|Quel est le prix ?
 il prodotto|le produit|Un prodotto italiano.|Un produit italien.
 la qualità|la qualité|La qualità è ottima.|La qualité est excellente.
 il reparto|le rayon (secteur)|Il reparto frutta è a destra.|Le rayon fruits est à droite.
@@ -849,7 +849,7 @@ il resto|la monnaie|Tenga il resto.|Gardez la monnaie.
 la ricevuta|le reçu|Vorrei la ricevuta.|Je voudrais le reçu.
 il rimborso|le remboursement|Vorrei un rimborso.|Je voudrais un remboursement.
 risparmiare|économiser|Voglio risparmiare.|Je veux économiser.
-il sacchetto|le sachet, le sac|Serve un sacchetto ?|Il vous faut un sac ?
+il sacchetto|le sachet, le sac|Serve un sacchetto?|Il vous faut un sac ?
 i saldi|les soldes|Sono iniziati i saldi.|Les soldes ont commencé.
 lo scaffale|le rayon, l’étagère|Il latte è sullo scaffale in fondo.|Le lait est sur le rayon du fond.
 la scatola|la boîte|Una scatola di biscotti.|Une boîte de biscuits.
@@ -860,7 +860,7 @@ i soldi|l’argent|Non ho soldi.|Je n’ai pas d’argent.
 spendere|dépenser|Spendo troppo.|Je dépense trop.
 la spesa|les courses|Faccio la spesa il sabato.|Je fais les courses le samedi.
 il supermercato|le supermarché|Vado al supermercato.|Je vais au supermarché.
-la taglia|la taille|Che taglia porta ?|Quelle taille faites-vous ?
+la taglia|la taille|Che taglia porta?|Quelle taille faites-vous ?
 troppo caro|trop cher|È troppo caro.|C’est trop cher.
 la vetrina|la vitrine|Guardo la vetrina.|Je regarde la vitrine.
 #animali|Animaux|paw|0
@@ -896,7 +896,7 @@ la lucertola|le lézard|Una lucertola sul muro.|Un lézard sur le mur.
 la lumaca|l’escargot|La lumaca è lenta.|L’escargot est lent.
 il lupo|le loup|Il lupo vive nel bosco.|Le loup vit dans la forêt.
 il maiale|le cochon|Il maiale è nella fattoria.|Le cochon est dans la ferme.
-la medusa|la méduse|Attenzione alle meduse !|Attention aux méduses !
+la medusa|la méduse|Attenzione alle meduse!|Attention aux méduses !
 la mosca|la mouche|Una mosca nella stanza.|Une mouche dans la pièce.
 la mucca|la vache|La mucca mangia l’erba.|La vache mange l’herbe.
 l’orso|l’ours|L’orso dorme in inverno.|L’ours dort en hiver.
@@ -956,7 +956,7 @@ ottavo|huitième|L’ottavo posto.|La huitième place.
 otto|huit|Siamo in otto.|Nous sommes huit.
 ottocento|huit cents|Ottocento metri.|Huit cents mètres.
 primo|premier|Il primo giorno.|Le premier jour.
-quaranta|quarante|Ho quaranta anni.|J’ai quarante ans.
+quaranta|quarante|Ho quarant’anni.|J’ai quarante ans.
 quarto|quatrième, quart|Un quarto d’ora.|Un quart d’heure.
 quattordici|quatorze|Quattordici giorni.|Quatorze jours.
 quattro|quatre|Ho quattro gatti.|J’ai quatre chats.
@@ -969,7 +969,7 @@ sei|six|Sono le sei.|Il est six heures.
 seicento|six cents|Seicento grammi di pasta.|Six cents grammes de pâtes.
 sessanta|soixante|Sessanta secondi.|Soixante secondes.
 sesto|sixième|Il sesto piano.|Le sixième étage.
-settanta|soixante-dix|Mia nonna ha settanta anni.|Ma grand-mère a soixante-dix ans.
+settanta|soixante-dix|Mia nonna ha settant’anni.|Ma grand-mère a soixante-dix ans.
 sette|sept|Sette giorni.|Sept jours.
 settecento|sept cents|Settecento euro al mese.|Sept cents euros par mois.
 settimo|septième|Il settimo giorno.|Le septième jour.
@@ -981,7 +981,7 @@ trenta|trente|Costa trenta euro.|Ça coûte trente euros.
 trentatré|trente-trois|Ho trentatré anni.|J’ai trente-trois ans.
 trentuno|trente et un|Gennaio ha trentuno giorni.|Janvier a trente et un jours.
 ultimo|dernier|L’ultimo giorno.|Le dernier jour.
-venti|vingt|Ho venti anni.|J’ai vingt ans.
+venti|vingt|Ho vent’anni.|J’ai vingt ans.
 ventidue|vingt-deux|Ventidue gradi.|Vingt-deux degrés.
 ventotto|vingt-huit|Febbraio ha ventotto giorni.|Février a vingt-huit jours.
 ventuno|vingt et un|Ventuno candeline.|Vingt et une bougies.
@@ -1003,7 +1003,7 @@ castano|châtain|Ha i capelli castani.|Il a les cheveux châtains.
 celeste|bleu ciel|Il cielo celeste.|Le ciel bleu clair.
 chiaro|clair|Una camicia chiara.|Une chemise claire.
 colorato|coloré|Una sciarpa colorata.|Une écharpe colorée.
-il colore|la couleur|Qual è il tuo colore preferito ?|Quelle est ta couleur préférée ?
+il colore|la couleur|Qual è il tuo colore preferito?|Quelle est ta couleur préférée ?
 dorato|doré|Un anello dorato.|Une bague dorée.
 fucsia|fuchsia|Un vestito fucsia.|Une robe fuchsia.
 giallo|jaune|Un fiore giallo.|Une fleur jaune.
@@ -1031,7 +1031,7 @@ l’aula|la salle de classe|L’aula è al primo piano.|La salle de classe est a
 la biologia|la biologie|La biologia è affascinante.|La biologie est fascinante.
 bocciare|recaler|Il professore non boccia nessuno.|Le professeur ne recale personne.
 la borsa di studio|la bourse d’études|Ho vinto una borsa di studio.|J’ai obtenu une bourse d’études.
-la calcolatrice|la calculatrice|Posso usare la calcolatrice ?|Je peux utiliser la calculatrice ?
+la calcolatrice|la calculatrice|Posso usare la calcolatrice?|Je peux utiliser la calculatrice ?
 la chimica|la chimie|Il laboratorio di chimica.|Le laboratoire de chimie.
 la classe|la classe|La classe è grande.|La classe est grande.
 il compito|le devoir|Faccio i compiti.|Je fais mes devoirs.
@@ -1058,8 +1058,8 @@ la matematica|les mathématiques|Mi piace la matematica.|J’aime les maths.
 la materia|la matière|La mia materia preferita è la storia.|Ma matière préférée est l’histoire.
 la matita|le crayon|Disegno con la matita.|Je dessine au crayon.
 la pagella|le bulletin scolaire|Ho una bella pagella.|J’ai un bon bulletin.
-la pagina|la page|Apri la pagina dieci.|Ouvre la page dix.
-la penna|le stylo|Hai una penna ?|Tu as un stylo ?
+la pagina|la page|Apri il libro a pagina dieci.|Ouvre le livre à la page dix.
+la penna|le stylo|Hai una penna?|Tu as un stylo ?
 il professore|le professeur|Il professore spiega.|Le professeur explique.
 la pronuncia|la prononciation|La pronuncia è difficile.|La prononciation est difficile.
 il quaderno|le cahier|Scrivo sul quaderno.|J’écris sur le cahier.
@@ -1071,7 +1071,7 @@ la scienza|la science|La scienza avanza.|La science avance.
 la storia|l’histoire|Studio la storia.|J’étudie l’histoire.
 lo studente|l’étudiant|Lo studente ascolta.|L’étudiant écoute.
 studiare|étudier|Studio italiano.|J’étudie l’italien.
-superare|réussir (un examen)|Ho superato l’esame !|J’ai réussi l’examen !
+superare|réussir (un examen)|Ho superato l’esame!|J’ai réussi l’examen !
 il testo|le texte|Leggo il testo.|Je lis le texte.
 l’università|l’université|Studio all’università.|J’étudie à l’université.
 il verbo|le verbe|Il verbo è irregolare.|Le verbe est irrégulier.
@@ -1100,7 +1100,7 @@ felice|heureux, heureuse|Sono felice.|Je suis heureux.
 la felicità|le bonheur|La felicità è nelle piccole cose.|Le bonheur est dans les petites choses.
 la fiducia|la confiance|Ho fiducia in te.|J’ai confiance en toi.
 geloso/a|jaloux, jalouse|Non essere geloso.|Ne sois pas jaloux.
-la gioia|la joie|Che gioia !|Quelle joie !
+la gioia|la joie|Che gioia!|Quelle joie !
 grato/a|reconnaissant(e)|Ti sono grato.|Je te suis reconnaissant.
 l’imbarazzo|la gêne|Provo imbarazzo.|Je ressens de la gêne.
 imbarazzato/a|gêné(e)|Mi sento imbarazzato.|Je me sens gêné.
@@ -1121,8 +1121,8 @@ sicuro/a|sûr(e)|Sono sicuro.|J’en suis sûr.
 soddisfatto/a|satisfait(e)|Sono soddisfatto.|Je suis satisfait.
 sollevato/a|soulagé(e)|Sono sollevata.|Je suis soulagée.
 solo/a|seul(e)|Sono solo a casa.|Je suis seul à la maison.
-la sorpresa|la surprise|Che bella sorpresa !|Quelle belle surprise !
-sorpreso/a|surpris(e)|Sono sorpreso !|Je suis surpris !
+la sorpresa|la surprise|Che bella sorpresa!|Quelle belle surprise !
+sorpreso/a|surpris(e)|Sono sorpreso!|Je suis surpris !
 spaventato/a|effrayé(e)|Sono spaventata.|Je suis effrayée.
 la speranza|l’espoir|Ho molta speranza.|J’ai beaucoup d’espoir.
 stressato/a|stressé(e)|Sono stressato.|Je suis stressé.
@@ -1130,10 +1130,10 @@ timido/a|timide|È molto timida.|Elle est très timide.
 tranquillo/a|tranquille|Sono tranquillo.|Je suis tranquille.
 triste|triste|Oggi sono triste.|Aujourd’hui, je suis triste.
 la tristezza|la tristesse|Provo tristezza.|Je ressens de la tristesse.
-la vergogna|la honte|Che vergogna !|Quelle honte !
+la vergogna|la honte|Che vergogna!|Quelle honte !
 #verbi|Verbes courants|activity|0
 abitare|habiter|Abito a Parigi.|J’habite à Paris.
-aiutare|aider|Posso aiutarti ?|Je peux t’aider ?
+aiutare|aider|Posso aiutarti?|Je peux t’aider ?
 amare|aimer|Amo la musica.|J’aime la musique.
 andare|aller|Vado a casa.|Je vais à la maison.
 aprire|ouvrir|Apro la porta.|J’ouvre la porte.
@@ -1150,7 +1150,7 @@ compilare|remplir (un formulaire)|Compilo il modulo.|Je remplis le formulaire.
 completare|compléter|Completa la frase.|Complète la phrase.
 conoscere|connaître|Conosco Marco.|Je connais Marco.
 controllare|vérifier, contrôler|Controllo la mail.|Je vérifie mes courriels.
-credere|croire|Non ci credo !|Je n’y crois pas !
+credere|croire|Non ci credo!|Je n’y crois pas !
 dare|donner|Dammi la mano.|Donne-moi la main.
 decidere|décider|Devo decidere presto.|Je dois décider vite.
 dormire|dormir|Dormo otto ore.|Je dors huit heures.
@@ -1164,7 +1164,7 @@ guardare|regarder|Guardo la TV.|Je regarde la télé.
 mangiare|manger|Mangio una pizza.|Je mange une pizza.
 mettere|mettre|Metto il libro sul tavolo.|Je mets le livre sur la table.
 immaginare|imaginer|Immagino che sia stanco.|J’imagine qu’il est fatigué.
-mostrare|montrer|Mi mostri la foto ?|Tu me montres la photo ?
+mostrare|montrer|Mi mostri la foto?|Tu me montres la photo ?
 incontrare|rencontrer, croiser|Incontro un amico in centro.|Je croise un ami en ville.
 iniziare|commencer|La lezione inizia ora.|Le cours commence maintenant.
 inserire|insérer|Inserisco la password.|J’insère le mot de passe.
@@ -1172,7 +1172,7 @@ parlare|parler|Parlo un po’ d’italiano.|Je parle un peu italien.
 pensare|penser|Penso a te.|Je pense à toi.
 perdere|perdre, rater|Ho perso il treno.|J’ai raté le train.
 portare|porter, apporter|Porto il vino.|J’apporte le vin.
-potere|pouvoir|Posso entrare ?|Je peux entrer ?
+potere|pouvoir|Posso entrare?|Je peux entrer ?
 preferire|préférer|Preferisco il tè al caffè.|Je préfère le thé au café.
 prendere|prendre|Prendo un caffè.|Je prends un café.
 provare|essayer|Provo questa giacca.|J’essaie cette veste.
@@ -1202,7 +1202,7 @@ uscire|sortir|Esco con gli amici.|Je sors avec des amis.
 lavarsi|se laver|Mi lavo le mani.|Je me lave les mains.
 vedere|voir|Vedo il mare.|Je vois la mer.
 vendere|vendre|Vendo la mia bici.|Je vends mon vélo.
-venire|venir|Vieni con me ?|Tu viens avec moi ?
+venire|venir|Vieni con me?|Tu viens avec moi ?
 volere|vouloir|Voglio un caffè.|Je veux un café.
 #natura|Nature|tree|0
 l’albero|l’arbre|Un albero alto.|Un arbre haut.
@@ -1232,7 +1232,7 @@ la montagna|la montagne|Andiamo in montagna.|Allons à la montagne.
 la natura|la nature|Amo la natura.|J’aime la nature.
 l’oceano|l’océan|L’oceano è immenso.|L’océan est immense.
 l’onda|la vague|Le onde sono alte.|Les vagues sont hautes.
-il paesaggio|le paysage|Che paesaggio stupendo !|Quel paysage magnifique !
+il paesaggio|le paysage|Che paesaggio stupendo!|Quel paysage magnifique !
 la palude|le marais|Una palude piena di zanzare.|Un marais plein de moustiques.
 la pianta|la plante|La pianta ha bisogno d’acqua.|La plante a besoin d’eau.
 la pietra|la pierre|Una casa di pietra.|Une maison en pierre.
@@ -1263,7 +1263,7 @@ l’auricolare|l’écouteur|Metto gli auricolari.|Je mets mes écouteurs.
 la batteria|la batterie|La batteria è scarica.|La batterie est vide.
 cancellare|effacer, supprimer|Ho cancellato la foto per sbaglio.|J’ai supprimé la photo par erreur.
 caricare|charger|Carico il telefono.|Je charge le téléphone.
-il caricatore|le chargeur|Dov’è il caricatore ?|Où est le chargeur ?
+il caricatore|le chargeur|Dov’è il caricatore?|Où est le chargeur ?
 la cartella|le dossier|Apri la cartella dei documenti.|Ouvre le dossier des documents.
 il cavo|le câble|Un cavo lungo.|Un câble long.
 la chiamata|l’appel|Ricevo una chiamata.|Je reçois un appel.
@@ -1304,86 +1304,86 @@ l’utente|l’utilisateur|L’utente inserisce la password.|L’utilisateur sai
 il video|la vidéo|Guardo un video.|Je regarde une vidéo.
 la videochiamata|l’appel vidéo|Facciamo una videochiamata.|Faisons un appel vidéo.
 #espressioni|Expressions|msg|0
-A dopo !|À tout à l’heure !|Devo uscire, a dopo !|Je dois sortir, à tout à l’heure !
-Accidenti !|Zut !, Mince !|Accidenti, ho perso il treno !|Mince, j’ai raté le train !
-Allora|Alors|Allora, andiamo ?|Alors, on y va ?
-Auguri !|Félicitations !, meilleurs vœux !|Buon compleanno, auguri !|Joyeux anniversaire, meilleurs vœux !
-Basta !|Ça suffit !|Basta, è tardi !|Ça suffit, il est tard !
-Ben fatto !|Bien joué !|Hai finito ? Ben fatto !|Tu as fini ? Bien joué !
-Benissimo !|Très bien !|Come stai ? Benissimo !|Comment vas-tu ? Très bien !
-Benvenuto !|Bienvenue !|Benvenuto a casa nostra !|Bienvenue chez nous !
-Boh !|Aucune idée !|Dov’è Marco ? Boh !|Où est Marco ? Aucune idée !
-Buon appetito !|Bon appétit !|Buon appetito a tutti !|Bon appétit à tous !
-Buona fortuna !|Bonne chance !|Buona fortuna per il colloquio !|Bonne chance pour l’entretien !
-Buona giornata !|Bonne journée !|Grazie, buona giornata !|Merci, bonne journée !
-Buona notte !|Bonne nuit !|Buona notte, a domani.|Bonne nuit, à demain.
-Certo !|Bien sûr !|Mi aiuti ? Certo !|Tu m’aides ? Bien sûr !
-Che bella sorpresa !|Quelle belle surprise !|Che bella sorpresa, grazie !|Quelle belle surprise, merci !
-Che bello !|Que c’est beau !, Super !|Che bello questo posto !|Que cet endroit est beau !
-Che cosa significa ?|Qu’est-ce que ça veut dire ?|Che cosa significa questa parola ?|Que veut dire ce mot ?
-Che fortuna !|Quelle chance !|Hai vinto ? Che fortuna !|Tu as gagné ? Quelle chance !
-Che ne dici ?|Qu’en dis-tu ?|Andiamo al cinema, che ne dici ?|On va au cinéma, qu’en dis-tu ?
-Che noia !|Quel ennui !|Che noia questo film !|Que ce film est ennuyeux !
-Che ore sono ?|Quelle heure est-il ?|Scusi, che ore sono ?|Excusez-moi, quelle heure est-il ?
-Che peccato !|Quel dommage !|Non puoi venire ? Che peccato !|Tu ne peux pas venir ? Quel dommage !
-Che schifo !|Beurk !, C’est dégoûtant !|Che schifo questo caffè !|Ce café est dégoûtant !
-Che sollievo !|Quel soulagement !|È finito ? Che sollievo !|C’est fini ? Quel soulagement !
-Che tempo fa ?|Quel temps fait-il ?|Che tempo fa oggi ?|Quel temps fait-il aujourd’hui ?
-Ci mancherebbe !|Bien sûr !, C’est la moindre des choses !|Ti aiuto io, ci mancherebbe !|Je t’aide, c’est la moindre des choses !
+A dopo!|À tout à l’heure !|Devo uscire, a dopo!|Je dois sortir, à tout à l’heure !
+Accidenti!|Zut !, Mince !|Accidenti, ho perso il treno!|Mince, j’ai raté le train !
+Allora|Alors|Allora, andiamo?|Alors, on y va ?
+Auguri!|Félicitations !, meilleurs vœux !|Buon compleanno, auguri!|Joyeux anniversaire, meilleurs vœux !
+Basta!|Ça suffit !|Basta, è tardi!|Ça suffit, il est tard !
+Ben fatto!|Bien joué !|Hai finito? Ben fatto!|Tu as fini ? Bien joué !
+Benissimo!|Très bien !|Come stai? Benissimo!|Comment vas-tu ? Très bien !
+Benvenuto!|Bienvenue !|Benvenuto a casa nostra!|Bienvenue chez nous !
+Boh!|Aucune idée !|Dov’è Marco? Boh!|Où est Marco ? Aucune idée !
+Buon appetito!|Bon appétit !|Buon appetito a tutti!|Bon appétit à tous !
+Buona fortuna!|Bonne chance !|Buona fortuna per il colloquio!|Bonne chance pour l’entretien !
+Buona giornata!|Bonne journée !|Grazie, buona giornata!|Merci, bonne journée !
+Buona notte!|Bonne nuit !|Buona notte, a domani.|Bonne nuit, à demain.
+Certo!|Bien sûr !|Mi aiuti? Certo!|Tu m’aides ? Bien sûr !
+Che bella sorpresa!|Quelle belle surprise !|Che bella sorpresa, grazie!|Quelle belle surprise, merci !
+Che bello!|Que c’est beau !, Super !|Che bello questo posto!|Que cet endroit est beau !
+Che cosa significa?|Qu’est-ce que ça veut dire ?|Che cosa significa questa parola?|Que veut dire ce mot ?
+Che fortuna!|Quelle chance !|Hai vinto? Che fortuna!|Tu as gagné ? Quelle chance !
+Che ne dici?|Qu’en dis-tu ?|Andiamo al cinema, che ne dici?|On va au cinéma, qu’en dis-tu ?
+Che noia!|Quel ennui !|Che noia questo film!|Que ce film est ennuyeux !
+Che ore sono?|Quelle heure est-il ?|Scusi, che ore sono?|Excusez-moi, quelle heure est-il ?
+Che peccato!|Quel dommage !|Non puoi venire? Che peccato!|Tu ne peux pas venir ? Quel dommage !
+Che schifo!|Beurk !, C’est dégoûtant !|Che schifo questo caffè!|Ce café est dégoûtant !
+Che sollievo!|Quel soulagement !|È finito? Che sollievo!|C’est fini ? Quel soulagement !
+Che tempo fa?|Quel temps fait-il ?|Che tempo fa oggi?|Quel temps fait-il aujourd’hui ?
+Ci mancherebbe!|Bien sûr !, C’est la moindre des choses !|Ti aiuto io, ci mancherebbe!|Je t’aide, c’est la moindre des choses !
 Ci penso io|Je m’en occupe|Non preoccuparti, ci penso io.|Ne t’inquiète pas, je m’en occupe.
-Ci sentiamo !|On s’appelle !|Ci sentiamo domani !|On s’appelle demain !
-Ci vediamo !|À bientôt !|Ci vediamo domani !|À demain !
-Cin cin !|Santé !|Cin cin ! Alla nostra !|Santé ! À la nôtre !
-Come si dice ?|Comment dit-on ?|Come si dice « merci » in italiano ?|Comment dit-on « merci » en italien ?
-Come ti chiami ?|Comment t’appelles-tu ?|Ciao, come ti chiami ?|Salut, comment t’appelles-tu ?
-Come va ?|Comment ça va ?|Ciao, come va ?|Salut, comment ça va ?
-Dai !|Allez !|Dai, andiamo !|Allez, on y va !
-Davvero ?|Vraiment ?|Davvero ? Non lo sapevo.|Vraiment ? Je ne le savais pas.
+Ci sentiamo!|On s’appelle !|Ci sentiamo domani!|On s’appelle demain !
+Ci vediamo!|À bientôt !|Ci vediamo domani!|À demain !
+Cin cin!|Santé !|Cin cin! Alla nostra!|Santé ! À la nôtre !
+Come si dice?|Comment dit-on ?|Come si dice «merci» in italiano?|Comment dit-on « merci » en italien ?
+Come ti chiami?|Comment t’appelles-tu ?|Ciao, come ti chiami?|Salut, comment t’appelles-tu ?
+Come va?|Comment ça va ?|Ciao, come va?|Salut, comment ça va ?
+Dai!|Allez !|Dai, andiamo!|Allez, on y va !
+Davvero?|Vraiment ?|Davvero? Non lo sapevo.|Vraiment ? Je ne le savais pas.
 Dipende|Ça dépend|Dipende dal tempo.|Ça dépend du temps.
-Dov’è il bagno ?|Où sont les toilettes ?|Scusi, dov’è il bagno ?|Excusez-moi, où sont les toilettes ?
+Dov’è il bagno?|Où sont les toilettes ?|Scusi, dov’è il bagno?|Excusez-moi, où sont les toilettes ?
 Fa freddo|Il fait froid|Oggi fa molto freddo.|Aujourd’hui, il fait très froid.
-Fa niente|Ce n’est rien|Sei in ritardo ? Fa niente.|Tu es en retard ? Ce n’est rien.
+Fa niente|Ce n’est rien|Sei in ritardo? Fa niente.|Tu es en retard ? Ce n’est rien.
 Fammi sapere|Tiens-moi au courant|Fammi sapere domani.|Tiens-moi au courant demain.
-Figurati !|De rien !, Je t’en prie !|Grazie mille ! – Figurati !|Merci beaucoup ! – De rien !
+Figurati!|De rien !, Je t’en prie !|Grazie mille! – Figurati!|Merci beaucoup ! – De rien !
 Hai ragione|Tu as raison|Hai ragione tu.|Tu as raison.
-Ho capito|J’ai compris|Ah, ho capito !|Ah, j’ai compris !
-Ho fame|J’ai faim|Ho fame : mangiamo ?|J’ai faim : on mange ?
-Ho fretta|Je suis pressé(e)|Ho fretta : sono in ritardo.|Je suis pressé : je suis en retard.
+Ho capito|J’ai compris|Ah, ho capito!|Ah, j’ai compris !
+Ho fame|J’ai faim|Ho fame: mangiamo?|J’ai faim : on mange ?
+Ho fretta|Je suis pressé(e)|Ho fretta: sono in ritardo.|Je suis pressé : je suis en retard.
 Ho sete|J’ai soif|Ho sete, vorrei dell’acqua.|J’ai soif, je voudrais de l’eau.
 Ho sonno|J’ai sommeil|Ho sonno, vado a letto.|J’ai sommeil, je vais au lit.
-Magari !|Si seulement !|Vieni in vacanza ? Magari !|Tu viens en vacances ? Si seulement !
-Meno male !|Heureusement !|Meno male che sei arrivato !|Heureusement que tu es arrivé !
+Magari!|Si seulement !|Vieni in vacanza? Magari!|Tu viens en vacances ? Si seulement !
+Meno male!|Heureusement !|Meno male che sei arrivato!|Heureusement que tu es arrivé !
 Mi chiamo Marco|Je m’appelle Marco|Piacere, mi chiamo Marco.|Enchanté, je m’appelle Marco.
 Mi dispiace|Je suis désolé(e)|Mi dispiace, sono in ritardo.|Je suis désolé, je suis en retard.
 Mi manchi|Tu me manques|Mi manchi molto.|Tu me manques beaucoup.
 Mi piace|J’aime, ça me plaît|Mi piace molto questa città.|J’aime beaucoup cette ville.
 Mi raccomando|Surtout !, Je compte sur toi|Mi raccomando, non tardare.|Surtout, ne sois pas en retard.
-In bocca al lupo !|Bonne chance !|Domani l’esame ? In bocca al lupo !|L’examen est demain ? Bonne chance !
+In bocca al lupo!|Bonne chance !|Domani l’esame? In bocca al lupo!|L’examen est demain ? Bonne chance !
 In ogni caso|De toute façon|In ogni caso, ti chiamo.|De toute façon, je t’appelle.
 Ne vale la pena|Ça vaut le coup|Il viaggio è lungo, ma ne vale la pena.|Le voyage est long, mais ça vaut le coup.
-Non capisco|Je ne comprends pas|Non capisco, puoi ripetere ?|Je ne comprends pas, tu peux répéter ?
-Non c’è di che|Il n’y a pas de quoi|Grazie ! – Non c’è di che.|Merci ! – Il n’y a pas de quoi.
-Non c’è problema|Pas de problème|Vieni alle otto ? Non c’è problema.|Tu viens à huit heures ? Pas de problème.
+Non capisco|Je ne comprends pas|Non capisco, puoi ripetere?|Je ne comprends pas, tu peux répéter ?
+Non c’è di che|Il n’y a pas de quoi|Grazie! – Non c’è di che.|Merci ! – Il n’y a pas de quoi.
+Non c’è problema|Pas de problème|Vieni alle otto? Non c’è problema.|Tu viens à huit heures ? Pas de problème.
 Non importa|Ça n’a pas d’importance|Non importa, è lo stesso.|Peu importe, c’est pareil.
 Non lo so|Je ne sais pas|Non lo so, mi dispiace.|Je ne sais pas, désolé.
 Non mi piace|Je n’aime pas|Non mi piace il caffè freddo.|Je n’aime pas le café froid.
 Non vedo l’ora|J’ai hâte|Non vedo l’ora di partire.|J’ai hâte de partir.
-Pazienza !|Tant pis !|Non c’è più pane. Pazienza !|Il n’y a plus de pain. Tant pis !
+Pazienza!|Tant pis !|Non c’è più pane. Pazienza!|Il n’y a plus de pain. Tant pis !
 Per fortuna|Heureusement|Per fortuna non piove.|Heureusement qu’il ne pleut pas.
-Permesso ?|Puis-je entrer ?, Pardon|Permesso ? Posso entrare ?|Puis-je entrer ?
+Permesso?|Puis-je entrer ?, Pardon|Permesso? Posso entrare?|Puis-je entrer ?
 Piano piano|Petit à petit|Piano piano, impari l’italiano.|Petit à petit, tu apprends l’italien.
 più lentamente|plus lentement|Parli più lentamente, per favore.|Parlez plus lentement, s’il vous plaît.
 Può darsi|Peut-être, il se peut|Può darsi che piova.|Il se peut qu’il pleuve.
-Può ripetere ?|Pouvez-vous répéter ?|Scusi, può ripetere ?|Excusez-moi, pouvez-vous répéter ?
+Può ripetere?|Pouvez-vous répéter ?|Scusi, può ripetere?|Excusez-moi, pouvez-vous répéter ?
 Purtroppo|Malheureusement|Purtroppo non posso venire.|Malheureusement, je ne peux pas venir.
-Quanto costa ?|Combien ça coûte ?|Quanto costa questo libro ?|Combien coûte ce livre ?
-Salute !|À tes souhaits !|Starnuti ? Salute !|Tu éternues ? À tes souhaits !
+Quanto costa?|Combien ça coûte ?|Quanto costa questo libro?|Combien coûte ce livre ?
+Salute!|À tes souhaits !|Starnuti? Salute!|Tu éternues ? À tes souhaits !
 Lascia perdere|Laisse tomber|Lascia perdere, non importa.|Laisse tomber, ça n’a pas d’importance.
 Secondo me|À mon avis|Secondo me è una buona idea.|À mon avis, c’est une bonne idée.
-Stammi bene !|Prends soin de toi !|Ciao, stammi bene !|Salut, prends soin de toi !
-Sul serio ?|Sérieusement ?|Sul serio ? Non ci credo !|Sérieusement ? Je n’y crois pas !
-Tieni duro !|Tiens bon !|Tieni duro, ce la fai !|Tiens bon, tu y arrives !
-Tutto bene ?|Tout va bien ?|Sì, tutto bene !|Oui, tout va bien !
+Stammi bene!|Prends soin de toi !|Ciao, stammi bene!|Salut, prends soin de toi !
+Sul serio?|Sérieusement ?|Sul serio? Non ci credo!|Sérieusement ? Je n’y crois pas !
+Tieni duro!|Tiens bon !|Tieni duro, ce la fai!|Tiens bon, tu y arrives !
+Tutto bene?|Tout va bien ?|Sì, tutto bene!|Oui, tout va bien !
 Va bene|D’accord|Va bene, ci vediamo alle otto.|D’accord, on se voit à huit heures.
 Vorrei…|Je voudrais…|Vorrei un caffè, per favore.|Je voudrais un café, s’il vous plaît.
 #plurali|Pluriels irréguliers|repeat|0
@@ -1418,27 +1418,27 @@ l’acqua naturale|l’eau plate|Preferisco l’acqua naturale.|Je préfère l�
 l’antipasto|l’entrée|Come antipasto prendo la bruschetta.|En entrée, je prends la bruschetta.
 l’aperitivo|l’apéritif|Facciamo un aperitivo alle sette.|On prend l’apéritif à sept heures.
 apparecchiare|mettre la table|Apparecchio la tavola.|Je mets la table.
-assaggiare|goûter|Vuoi assaggiare ?|Tu veux goûter ?
+assaggiare|goûter|Vuoi assaggiare?|Tu veux goûter ?
 il cameriere|le serveur|Il cameriere è gentile.|Le serveur est gentil.
-la carta dei vini|la carte des vins|Posso vedere la carta dei vini ?|Je peux voir la carte des vins ?
+la carta dei vini|la carte des vins|Posso vedere la carta dei vini?|Je peux voir la carte des vins ?
 il contorno|l’accompagnement|Come contorno, patate.|En accompagnement, des pommes de terre.
 il coperto|le couvert (frais)|Il coperto costa due euro.|Le couvert coûte deux euros.
 il cucchiaino|la petite cuillère|Mi serve un cucchiaino.|Il me faut une petite cuillère.
-il digestivo|le digestif|Prendiamo un digestivo ?|On prend un digestif ?
+il digestivo|le digestif|Prendiamo un digestivo?|On prend un digestif ?
 la mancia|le pourboire|Lascio la mancia.|Je laisse un pourboire.
-il menù|le menu|Posso vedere il menù ?|Je peux voir le menu ?
+il menù|le menu|Posso vedere il menù?|Je peux voir le menu ?
 ordinare|commander|Vorrei ordinare.|Je voudrais commander.
-il piatto del giorno|le plat du jour|Qual è il piatto del giorno ?|Quel est le plat du jour ?
-la pizzeria|la pizzeria|Andiamo in pizzeria ?|On va à la pizzeria ?
+il piatto del giorno|le plat du jour|Qual è il piatto del giorno?|Quel est le plat du jour ?
+la pizzeria|la pizzeria|Andiamo in pizzeria?|On va à la pizzeria ?
 la porzione|la portion|Una porzione abbondante.|Une portion généreuse.
 il primo|le premier plat (pâtes, riz)|Come primo prendo gli spaghetti.|En premier plat, je prends des spaghettis.
 il secondo piatto|le plat principal|Come secondo piatto, pesce.|Comme plat principal, du poisson.
 il servizio|le service|Il servizio è incluso.|Le service est compris.
-la specialità|la spécialité|Qual è la specialità della casa ?|Quelle est la spécialité de la maison ?
+la specialità|la spécialité|Qual è la specialità della casa?|Quelle est la spécialité de la maison ?
 la tovaglia|la nappe|Una tovaglia bianca.|Une nappe blanche.
-il tovagliolo|la serviette de table|Mi porta un tovagliolo ?|Vous m’apportez une serviette ?
+il tovagliolo|la serviette de table|Mi porta un tovagliolo?|Vous m’apportez une serviette ?
 la trattoria|la trattoria, le petit restaurant|Mangiamo in una trattoria.|Nous mangeons dans une trattoria.
-il vegetariano|le végétarien|C’è un piatto per vegetariani ?|Y a-t-il un plat pour végétariens ?
+il vegetariano|le végétarien|C’è un piatto per vegetariani?|Y a-t-il un plat pour végétariens ?
 il vino della casa|le vin de la maison|Un quarto di vino della casa.|Un quart de vin de la maison.
 #direzioni|Lieux et directions|compass|0
 a piedi|à pied|Ci vado a piedi.|J’y vais à pied.
@@ -1449,12 +1449,12 @@ davanti|devant|Il bar è davanti alla stazione.|Le bar est devant la gare.
 dentro|dedans, à l’intérieur|Aspetto dentro.|J’attends à l’intérieur.
 di fronte a|en face de|La farmacia è di fronte alla scuola.|La pharmacie est en face de l’école.
 dietro|derrière|Il giardino è dietro la casa.|Le jardin est derrière la maison.
-la direzione|la direction|Vado nella direzione giusta ?|Je vais dans la bonne direction ?
+la direzione|la direction|Vado nella direzione giusta?|Je vais dans la bonne direction ?
 l’est|l’est|Il sole sorge a est.|Le soleil se lève à l’est.
 fino a|jusqu’à|Vai fino al semaforo.|Va jusqu’au feu.
 fuori|dehors|Aspetto fuori.|J’attends dehors.
 girare|tourner|Giri a destra dopo il ponte.|Tournez à droite après le pont.
-l’indicazione|l’indication (pour trouver le chemin)|Mi può dare indicazioni ?|Pouvez-vous m’indiquer le chemin ?
+l’indicazione|l’indication (pour trouver le chemin)|Mi può dare indicazioni?|Pouvez-vous m’indiquer le chemin ?
 il metro|le mètre|La fermata è a cento metri.|L’arrêt est à cent mètres.
 in alto|en haut|Il quadro è in alto.|Le tableau est en haut.
 in basso|en bas|Guarda in basso.|Regarde en bas.
@@ -1466,7 +1466,7 @@ oltre|au-delà de|Oltre il ponte c’è il parco.|Au-delà du pont, il y a le pa
 l’ovest|l’ouest|Il sole tramonta a ovest.|Le soleil se couche à l’ouest.
 perdersi|se perdre|Mi sono perso in centro.|Je me suis perdu dans le centre.
 proseguire|continuer (tout droit)|Prosegua dritto per cento metri.|Continuez tout droit sur cent mètres.
-qui vicino|tout près d’ici|C’è una farmacia qui vicino ?|Y a-t-il une pharmacie près d’ici ?
+qui vicino|tout près d’ici|C’è una farmacia qui vicino?|Y a-t-il une pharmacie près d’ici ?
 sopra|sur, au-dessus|Il libro è sopra il tavolo.|Le livre est sur la table.
 sotto|sous, en dessous|Il gatto è sotto il letto.|Le chat est sous le lit.
 il sud|le sud|Napoli è al sud.|Naples est dans le sud.
@@ -1475,7 +1475,7 @@ verso|vers|Cammino verso il centro.|Je marche vers le centre.
 vicino|près|Abito vicino al centro.|J’habite près du centre.
 #salute|Santé|plus|1
 l’allergia|l’allergie|Ho un’allergia.|J’ai une allergie.
-l’ambulanza|l’ambulance|Chiama l’ambulanza !|Appelle l’ambulance !
+l’ambulanza|l’ambulance|Chiama l’ambulanza!|Appelle l’ambulance !
 ammalarsi|tomber malade|Mi sono ammalato in vacanza.|Je suis tombé malade en vacances.
 l’assicurazione|l’assurance|Ho l’assicurazione sanitaria.|J’ai une assurance maladie.
 il cerotto|le pansement|Mi serve un cerotto.|Il me faut un pansement.
@@ -1513,7 +1513,7 @@ amaro|amer|Il caffè è amaro.|Le café est amer.
 antico|ancien, antique|Una chiesa antica.|Une église ancienne.
 aperto|ouvert|Il negozio è aperto.|Le magasin est ouvert.
 basso|bas, petit (taille)|Un tavolo basso.|Une table basse.
-bello|beau|Che bella giornata !|Quelle belle journée !
+bello|beau|Che bella giornata!|Quelle belle journée !
 brutto|laid, mauvais|Fa brutto tempo.|Il fait mauvais temps.
 buono|bon|Il caffè è buono.|Le café est bon.
 caldo|chaud|Il tè è caldo.|Le thé est chaud.
@@ -1651,12 +1651,12 @@ il ciclismo|le cyclisme|Il ciclismo è faticoso.|Le cyclisme est fatigant.
 l’equitazione|l’équitation|L’equitazione è costosa.|L’équitation coûte cher.
 la gara|la compétition, la course|La gara è domenica.|La compétition est dimanche.
 il giocatore|le joueur|Il giocatore corre.|Le joueur court.
-il gol|le but|Che bel gol !|Quel beau but !
+il gol|le but|Che bel gol!|Quel beau but !
 la maratona|le marathon|Corre la maratona di Roma.|Il court le marathon de Rome.
 la medaglia|la médaille|Una medaglia d’oro.|Une médaille d’or.
 il nuoto|la natation|Il nuoto è il mio sport.|La natation est mon sport.
 la palestra|la salle de sport|Vado in palestra.|Je vais à la salle de sport.
-la palla|le ballon, la balle|Passa la palla !|Passe le ballon !
+la palla|le ballon, la balle|Passa la palla!|Passe le ballon !
 la pallacanestro|le basket|La pallacanestro è veloce.|Le basket est rapide.
 la pallavolo|le volley-ball|Gioco a pallavolo.|Je joue au volley.
 il pallone|le ballon (de foot)|Calcio il pallone.|Je tape dans le ballon.
@@ -1668,13 +1668,13 @@ il record|le record|Ha battuto il record.|Il a battu le record.
 il rigore|le penalty|L’arbitro fischia un rigore.|L’arbitre siffle un penalty.
 lo sci|le ski|Lo sci è il mio sport preferito.|Le ski est mon sport préféré.
 la sconfitta|la défaite|Una sconfitta difficile.|Une défaite difficile.
-segnare|marquer (un but)|Segna un gol !|Il marque un but !
+segnare|marquer (un but)|Segna un gol!|Il marque un but !
 la squadra|l’équipe|La mia squadra vince.|Mon équipe gagne.
 il tennis|le tennis|Gioco a tennis.|Je joue au tennis.
 il tifoso|le supporter|I tifosi cantano.|Les supporters chantent.
 la vela|la voile|Faccio un corso di vela.|Je fais un cours de voile.
 vincere|gagner|Vogliamo vincere.|Nous voulons gagner.
-la vittoria|la victoire|Che bella vittoria !|Quelle belle victoire !
+la vittoria|la victoire|Che bella vittoria!|Quelle belle victoire !
 lo yoga|le yoga|Faccio yoga ogni mattina.|Je fais du yoga tous les matins.
 #banca|Banque et administration|bank|0
 l’appuntamento|le rendez-vous|Ho un appuntamento alle tre.|J’ai un rendez-vous à trois heures.
@@ -1687,7 +1687,7 @@ la carta d’identità|la carte d’identité|Ecco la carta d’identità.|Voici
 il certificato|le certificat|Mi serve un certificato.|J’ai besoin d’un certificat.
 la coda|la file d’attente, la queue|C’è una lunga coda.|Il y a une longue file d’attente.
 il codice|le code|Digito il codice.|Je tape le code.
-il codice fiscale|le numéro fiscal|Mi dà il suo codice fiscale ?|Vous me donnez votre numéro fiscal ?
+il codice fiscale|le numéro fiscal|Mi dà il suo codice fiscale?|Vous me donnez votre numéro fiscal ?
 la commissione|les frais (bancaires)|La commissione è di un euro.|Les frais sont d’un euro.
 il conto corrente|le compte courant|Apro un conto corrente.|J’ouvre un compte courant.
 la dichiarazione dei redditi|la déclaration d’impôts|Preparo la dichiarazione dei redditi.|Je prépare ma déclaration d’impôts.
@@ -1696,7 +1696,7 @@ l’estratto conto|le relevé de compte|Ricevo l’estratto conto ogni mese.|Je 
 la firma|la signature|Serve la firma.|La signature est nécessaire.
 la fotocopia|la photocopie|Faccio una fotocopia del documento.|Je fais une photocopie du document.
 il francobollo|le timbre|Mi serve un francobollo.|Il me faut un timbre.
-l’indirizzo|l’adresse|Qual è il tuo indirizzo ?|Quelle est ton adresse ?
+l’indirizzo|l’adresse|Qual è il tuo indirizzo?|Quelle est ton adresse ?
 l’interesse|l’intérêt|Il tasso d’interesse è basso.|Le taux d’intérêt est bas.
 il modulo|le formulaire|Compilo il modulo.|Je remplis le formulaire.
 il mutuo|le prêt immobilier|Abbiamo un mutuo per la casa.|Nous avons un prêt pour la maison.
@@ -1728,7 +1728,7 @@ la caparra|l’acompte, les arrhes|Lascio una caparra.|Je verse un acompte.
 la cassaforte|le coffre-fort|Metto il passaporto nella cassaforte.|Je mets le passeport dans le coffre-fort.
 il check-out|le départ (de l’hôtel)|Il check-out è entro le undici.|Il faut libérer la chambre avant onze heures.
 la conferma|la confirmation|Ho ricevuto la conferma della prenotazione.|J’ai reçu la confirmation de la réservation.
-la culla|le lit pour bébé|Avete una culla per il bambino ?|Avez-vous un lit pour bébé ?
+la culla|le lit pour bébé|Avete una culla per il bambino?|Avez-vous un lit pour bébé ?
 il deposito bagagli|la consigne à bagages|Lascio le valigie al deposito bagagli.|Je laisse les valises à la consigne.
 il facchino|le bagagiste|Il facchino porta le valigie.|Le bagagiste porte les valises.
 la mezza pensione|la demi-pension|Prendiamo la mezza pensione.|Nous prenons la demi-pension.
@@ -1746,13 +1746,13 @@ la tariffa|le tarif|La tariffa è bassa.|Le tarif est bas.
 la tassa di soggiorno|la taxe de séjour|La tassa di soggiorno è di due euro.|La taxe de séjour est de deux euros.
 la terrazza|la terrasse|La colazione è servita in terrazza.|Le petit-déjeuner est servi sur la terrasse.
 la vista|la vue|Una camera con vista mare.|Une chambre avec vue sur la mer.
-il wifi|le wifi|C’è il wifi gratuito ?|Y a-t-il du wifi gratuit ?
+il wifi|le wifi|C’è il wifi gratuito?|Y a-t-il du wifi gratuit ?
 #feste|Fêtes et traditions|gift|0
 l’albero di Natale|le sapin de Noël|Decoriamo l’albero di Natale.|Nous décorons le sapin de Noël.
 l’anniversario|l’anniversaire (de mariage)|Oggi è il nostro anniversario di matrimonio.|Aujourd’hui, c’est notre anniversaire de mariage.
 il ballo|le bal, la danse|Il ballo inizia alle nove.|Le bal commence à neuf heures.
 il battesimo|le baptême|Il battesimo è domenica.|Le baptême est dimanche.
-il brindisi|le toast|Facciamo un brindisi !|Portons un toast !
+il brindisi|le toast|Facciamo un brindisi!|Portons un toast !
 la candela|la bougie|Una candela accesa.|Une bougie allumée.
 il Capodanno|le Nouvel An|Festeggiamo il Capodanno.|Nous fêtons le Nouvel An.
 il Carnevale|le carnaval|Il Carnevale di Venezia è famoso.|Le carnaval de Venise est célèbre.
@@ -1788,8 +1788,8 @@ il buco|le trou|C’è un buco nel muro.|Il y a un trou dans le mur.
 il bullone|le boulon|Stringo il bullone.|Je serre le boulon.
 il cacciavite|le tournevis|Il cacciavite è sul tavolo.|Le tournevis est sur la table.
 la carta vetrata|le papier de verre|Uso la carta vetrata.|J’utilise du papier de verre.
-la cassetta degli attrezzi|la boîte à outils|Dov’è la cassetta degli attrezzi ?|Où est la boîte à outils ?
-la chiave inglese|la clé à molette|Mi passi la chiave inglese ?|Tu me passes la clé à molette ?
+la cassetta degli attrezzi|la boîte à outils|Dov’è la cassetta degli attrezzi?|Où est la boîte à outils ?
+la chiave inglese|la clé à molette|Mi passi la chiave inglese?|Tu me passes la clé à molette ?
 il chiodo|le clou|Un chiodo nel muro.|Un clou dans le mur.
 la colla|la colle|Serve la colla.|Il faut de la colle.
 la corda|la corde|Una corda lunga.|Une longue corde.

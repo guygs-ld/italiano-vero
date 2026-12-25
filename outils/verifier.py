@@ -39,6 +39,8 @@ for i, l in enumerate(bloc.split('\n'), 1):
     n += 1
     if p[0].startswith(('i ', 'gli ', 'le ')) and p[0] not in PLURIEL_OK:
         problemes.append(f'vocabulaire, ligne {i} : « {p[0]} » doit être écrit au singulier (ou ajouté à PLURIEL_OK s’il ne s’emploie qu’au pluriel)')
+    if len(p) == 4 and re.search(r' [!?:;»]|« ', p[0] + ' ' + p[2]):
+        problemes.append(f'vocabulaire, ligne {i} : en italien, pas d’espace avant ! ? : ; « {p[0]} | {p[2]} »')
     if "'" in l:
         problemes.append(f'vocabulaire, ligne {i} : apostrophe droite, utiliser ’ « {l} »')
 print(f'Vocabulaire : {n} mots, {bloc.count(chr(10) + "#") + 1} catégories')
