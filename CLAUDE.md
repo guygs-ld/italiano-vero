@@ -26,7 +26,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | État sauvegardé, thème, audio, onglets, haptique | `js/app.js` |
 | Outils (texte, dates, icônes `ICO`) | `js/utils.js` |
 | Affiches et déroulé de S’entraîner (questions, conjugaison, rédaction) | `js/entrainement.js` |
-| Cadre commun des exercices, vue question, vue carte, résultat, coriandoli | `js/exercice.js` |
+| Cadre commun des exercices, vue question, vue carte, résultat | `js/exercice.js` |
 | Illustrations SVG (`ART`) | `js/illustrations.js` |
 | Onglet Aujourd’hui + session du jour | `js/session.js` |
 | Mot du jour | `js/motdujour.js` |
@@ -41,13 +41,16 @@ Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` e
 `js/demarrage.js`. Les données ne doivent rien appeler au chargement en dehors d’elles-mêmes.
 
 ## Univers visuel des exercices
-Chaque exercice est un lieu italien, avec sa couleur : q marché (vert), c palazzo (rouge et ocre), v cartes et citrons (jaune),
-d radio et mer (bleu), r carte postale (rose), s session du jour (orange), m mot du jour (bleu nuit).
+Registre voulu par Guy : **sobre et adulte, pas enfantin**. Couleurs sourdes, aplats, filets fins, angles discrets ; illustrations
+façon affiche de voyage ou planche botanique ; ni confettis, ni rebonds, ni boutons en relief, ni points d’exclamation dans les résultats.
+Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade (brique et enduit), v cartes et citrons (paille),
+d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir (abricot), m mot du jour (ardoise).
 - `exoPage(x,{title,stage,body,back,prog})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
 - S’entraîner et la session du jour utilisent les mêmes vues (`questionView`, `carteView`, `dicteeView`) : une retouche vaut pour les deux.
-- Résultat : `verdict(ok,html)` ; bouton du bas toujours au même endroit : `act(id,label)`.
-- Police d’affiche : Caprasimo (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement.
+- Résultat : `verdict(ok,html,presque)` ; bouton du bas toujours au même endroit : `act(id,label)`.
+- Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement
+  (sa barre oblique est trop fine : passer par `barre()` pour « stanco/a »).
 
 ## Performances (à préserver)
 - Onglets Vocabulaire et Grammaire : le contenu d’une section n’est créé qu’à son ouverture (événement `toggle`).

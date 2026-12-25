@@ -42,7 +42,7 @@ function dCompare(expected,typed){
 // o : {title, prog, back, ctrl (cadran de réglage), nextLabel, onNext}
 function dicteeView(item,o){
  if(!canSay){exoPage('d',{...o,stage:'<p class="big">Pas de voix ici</p><p class="xdef">La lecture audio n’est pas disponible sur cet appareil : la dictée ne peut pas fonctionner.</p>'});return}
- exoPage('d',{...o,stage:`<div class="radio"><span class="antenne"></span><button class="hp" id="dp" aria-label="Écouter la phrase"><span class="hpi">${ic('play')}</span></button>
+ exoPage('d',{...o,stage:`<div class="radio"><button class="hp" id="dp" aria-label="Écouter la phrase"><span class="hpi">${ic('play')}</span></button>
    <div class="reglages"><div class="cadran">${o.ctrl||'<span class="fm">Écoute bien</span>'}</div><button class="lent" id="ds"><span class="bouton"></span>Plus lentement</button></div></div>
   <div class="papier"><textarea class="ta dt" id="dt" rows="3" placeholder="Écris ce que tu entends…" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta dictée"></textarea></div>
   <div class="acc" role="group" aria-label="Lettres accentuées">${['à','è','é','ì','ò','ù'].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
@@ -56,9 +56,9 @@ function dicteeView(item,o){
   const c=dCompare(item.it,ta.value);ta.disabled=true;V.querySelector('.acc').remove();
   $('#dr').innerHTML=verdict(c.ok,`<p class="dw" lang="it">${c.res.map(r=>`<span class="${r.k}">${esc(r.w)}</span>`).join(' ')}</p>
    ${c.extra.length?`<p>En trop : ${c.extra.map(x=>`<span class="dx">${esc(x)}</span>`).join(' ')}</p>`:''}<p>${nb(esc(item.fr))}</p>
-   ${c.ok?'':'<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>'}`);
+   ${c.ok?'':'<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>'}`,c.res.filter(r=>r.k!=='ko').length>=c.res.length/2);
   $('#dv').parentNode.outerHTML=act('dn',o.nextLabel||'Phrase suivante');
-  $('#dn').onclick=()=>o.onNext(c.ok);$('#dn').focus({preventScroll:true});montre();if(c.ok)coriandoli(hp);
+  $('#dn').onclick=()=>o.onNext(c.ok);$('#dn').focus({preventScroll:true});montre();
  };
 }
 

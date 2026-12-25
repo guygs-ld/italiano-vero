@@ -128,6 +128,10 @@ if sync_playwright:
             page.click('#cv'); verdict(bon, 'conjugaison')
             attendu('fenêtres mal corrigées', page.locator('.win.ok' if bon else '.win.ko').count() == len(formes))
             capture('conjugaison'); page.click('#cv')
+        # Formes longues avec barre (« ci siamo incontrati/e ») : deux lignes au plus dans une fenêtre.
+        lignes = page.evaluate("""(()=>{const v=CJ.find(x=>x.inf==='incontrarsi');V.querySelector('.wins').innerHTML=cjForms(v,'pc').map(f=>fenetre(forme(f.show))).join('');
+          return Math.max(...[...V.querySelectorAll('.form>span')].map(e=>Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight))))})()""")
+        attendu(f'une forme verbale longue prend {lignes} lignes', lignes <= 2)
         ouvrir('v'); capture('cartes')
         for bon in [True, False]:
             page.fill('#an', page.evaluate("W.deck[W.i][1].split(/[,/]/)[0]") if bon else 'zzz')

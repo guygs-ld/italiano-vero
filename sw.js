@@ -9,7 +9,7 @@
 const CACHE = 'promemoria-v2';
 const PAGE_TIMEOUT = 2500;
 // Fichiers appelés par le CSS (index.html ne les nomme pas) : à garder aussi pour le premier usage hors ligne.
-const EN_PLUS = ['fonts/caprasimo.woff2'];
+const EN_PLUS = ['fonts/gloock.woff2'];
 
 self.addEventListener('install', e => {
   // Enregistre la page et tous les fichiers qu’elle appelle, pour un premier usage hors ligne.

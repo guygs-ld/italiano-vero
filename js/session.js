@@ -61,5 +61,4 @@ function sesEnd(){
  <div class="row">${wotdDone(st)&&!WOTD_ILLIMITE?'':`<button class="go big" id="wo">${ic('grid')}Mot du jour</button>`}<button class="ghost" id="bh">Retour</button></div></div>${ART.colline}</section>`;
  if($('#wo'))$('#wo').onclick=()=>{if(wotdDone(st)&&WOTD_ILLIMITE)wotdNext();motDuJour();scrollTo(0,0)};
  $('#bh').onclick=()=>{render();scrollTo(0,0)};
- coriandoli(V.querySelector('.poster h2'));
 }

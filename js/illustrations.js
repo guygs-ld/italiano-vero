@@ -1,79 +1,81 @@
 // Illustrations des exercices (affiches de l’onglet S’entraîner et d’Aujourd’hui), dessinées en SVG.
-// Couleurs communes à toute la série : crème, encre, tomate, citron, basilic, mer, rose.
+// Registre : affiche de voyage et planche botanique. Couleurs sourdes, peu de détails, pas de personnages ni de traits « dessin animé ».
 const ART=(()=>{
- const C={cr:'#fff3d9',ink:'#22304a',to:'#cf472b',li:'#f6c629',ba:'#1f6b4a',ba2:'#5fa777',me:'#1668a0',me2:'#7fb9d6',ro:'#e58aa0',te:'#b9582f',oc:'#f0b267',mel:'#6b2d5c',bo:'#8a4a2a'};
- const svg=(w,h,s,c='')=>`<svg class="art ${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${s}</svg>`;
- const citron=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-17 0C-15-9-8-12 0-12S13-9 15-3c2 0 5 1 5 3s-3 3-5 3C13 9 8 12 0 12S-15 9-17 0z" fill="${C.li}"/><path d="M-9-5c3-3 7-4 11-3" stroke="#fff" stroke-opacity=".65" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>`;
- const feuille=(x,y,r,k=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${k})" d="M0 0C4-10 16-13 28-8 22 3 10 7 0 0z" fill="${C.ba2}"/>`;
- const tomate=(x,y,r=8)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.to}"/><path d="M${x-4} ${y-r+1}l4 3 4-3-2 5h-4z" fill="${C.ba2}"/>`;
- const cypres=(x,y,h,f=C.ba)=>`<path d="M${x} ${y-h}c${h*.16} ${h*.35} ${h*.17} ${h*.8} 0 ${h}c-${h*.17}-${h*.2}-${h*.16}-${h*.65} 0-${h}z" fill="${f}"/>`;
+ const C={iv:'#f4ecdb',sa:'#dcc7a0',sa2:'#bfa47a',ink:'#2b2f33',br:'#7d3b2c',br2:'#9c5240',oc:'#d9ad4b',ve:'#3f5546',ve2:'#5f7350',nu:'#24394b',nu2:'#3a566d',no:'#6f452e',no2:'#8a5a3d'};
+ const svg=(w,h,s,mode='xMidYMax meet',c='')=>`<svg class="art ${c}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${mode}" aria-hidden="true">${s}</svg>`;
+ const f=n=>+n.toFixed(2),poly=(pts,fill,o='')=>`<path d="M${pts.map(p=>f(p[0])+' '+f(p[1])).join('L')}z" fill="${fill}"${o}/>`;
+ const ligne=(d,c,l=1,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${l}" ${o}/>`;
 
- // Marché : l’étal des Questions
- const n=10,tw=19,x0=150;let toile='',feston='';
- for(let i=0;i<n;i++){const f=i%2?C.cr:C.to;toile+=`<path d="M${x0+12+i*(tw-2.4)} 26h${tw-2.4}L${x0+(i+1)*tw} 62h-${tw}z" fill="${f}"/>`;feston+=`<path d="M${x0+i*tw} 62h${tw}v6a${tw/2} ${tw/2} 0 0 1-${tw} 0z" fill="${i%2?'#efe0bd':'#b33a21'}"/>`}
- const cagette=(x,c)=>`${c}<path d="M${x} 122h52l-4 20h-44z" fill="${C.oc}"/><path d="M${x+2} 129h48M${x+4} 136h44" stroke="${C.bo}" stroke-opacity=".45" stroke-width="2"/>`;
- const marche=svg(360,186,`<path d="M163 62v120M327 62v120" stroke="${C.cr}" stroke-width="5"/>
-  ${cagette(166,citron(180,118,-14,.72)+citron(204,117,12,.72)+citron(192,107,4,.72))}
-  ${cagette(219,tomate(231,117)+tomate(247,116)+tomate(261,118)+tomate(239,105)+tomate(254,104))}
-  ${cagette(272,`<g fill="${C.mel}"><ellipse cx="288" cy="115" rx="14" ry="8" transform="rotate(-18 288 115)"/><ellipse cx="309" cy="115" rx="14" ry="8" transform="rotate(14 309 115)"/><ellipse cx="299" cy="105" rx="14" ry="8" transform="rotate(-6 299 105)"/></g>`+feuille(311,103,-30,.4))}
-  <path d="M152 140h186v46H152z" fill="${C.te}"/><path d="M152 140h186v6H152z" fill="#8f3f1f"/><path d="M152 163h186" stroke="#8f3f1f" stroke-opacity=".5" stroke-width="2"/>
-  <g class="tag"><path d="M245 140v8" stroke="${C.cr}" stroke-width="2"/><rect x="226" y="148" width="38" height="28" rx="4" fill="${C.cr}"/><text x="245" y="169" text-anchor="middle" font-size="20" fill="${C.ba}">?</text></g>
-  ${feston}${toile}
-  <path d="M24 22h100a12 12 0 0 1 12 12v22a12 12 0 0 1-12 12H112l3 15-20-15H24a12 12 0 0 1-12-12V34a12 12 0 0 1 12-12z" fill="${C.cr}"/><text x="74" y="51" text-anchor="middle" font-size="14.5" fill="${C.ink}">Quanto costa ?</text>`,'a-m');
+ // Questions : un portique en perspective, avec son ombre portée au sol.
+ const portique=(()=>{
+  const VX=64,VY=112,A=300,B=62,HT=1.95,HA=1.2,K=1.5,M=.28;          // point de fuite, écartement du mur, œil, hauteurs, soleil
+  const mur=(z,h,e=1)=>[VX+A*e/z,VY-B*(h-1)*1.15/z+0],sol=(X,z)=>[VX+A*X/z,VY+B*1.15/z];
+  const arc=(z1,z2,g)=>{const p=[g(z1,0)],m=(z1+z2)/2,r=(z2-z1)/2;for(let i=0;i<=18;i++){const a=Math.PI*i/18;p.push(g(m-r*Math.cos(a),HA*.78+Math.sin(a)*.5))}p.push(g(z2,0));return p};
+  const ombre=(z,h)=>sol(1-h*K*.42,z+h*M);
+  const Z=[];for(let z=1.02;z<9;z+=.62)Z.push([z,z+.46]);
+  let s=poly([[0,VY],[360,VY],[360,186],[0,186]],'#c9a765');
+  s+=poly([[0,VY-9],[34,VY-15],[70,VY-8],[70,VY],[0,VY]],'#1d352b');
+  s+=poly([ombre(.9,0),ombre(.9,HT),ombre(40,HT),ombre(40,0)],'#75643c');
+  Z.forEach(([a,b])=>{s+=poly(arc(a,b,ombre),'#c9a765')});
+  s+=poly([mur(.9,0),mur(.9,HT),mur(60,HT),mur(60,0)],C.sa);
+  s+=poly([mur(.9,HT),mur(.9,HT+.13),mur(60,HT+.13),mur(60,HT)],C.iv);
+  s+=poly([mur(.9,1.62),mur(.9,1.66),mur(60,1.66),mur(60,1.62)],C.sa2);
+  Z.forEach(([a,b],i)=>{const id='ar'+i;s+=`<clipPath id="${id}">${poly(arc(a,b,(z,h)=>mur(z,h)),'#000')}</clipPath><g clip-path="url(#${id})">${poly(arc(a,b,(z,h)=>mur(z,h)),'#22332c')}${poly([mur(b,0),mur(b,1.7),mur(b,1.7,1.16),mur(b,0,1.16)],'#a98d62')}</g>`});
+  const t=sol(-.12,3.1);s+=`<path d="M${f(t[0])} ${f(t[1])}l-30 3.500 29-5z" fill="#75643c"/><path d="M${f(t[0]-2.2)} ${f(t[1])}l.6-14q1.600-2 3.200 0l.6 14z" fill="${C.ink}"/><circle cx="${f(t[0])}" cy="${f(t[1]-17)}" r="2.1" fill="${C.ink}"/>`;
+  return svg(360,186,s,'xMidYMid slice');
+ })();
 
- // Palazzo : les six personnes de la Conjugaison
- let fen='';[0,1].forEach(c=>[0,1,2].forEach(r=>{const x=54+c*46,y=50+r*38,ouv=(c+r)%2===0;
-  fen+=`<path d="M${x} ${y+26}v-17a10 10 0 0 1 20 0v17z" fill="${ouv?C.li:C.ink}"/><path d="M${x-9} ${y+2}h8v24h-8zM${x+21} ${y+2}h8v24h-8z" fill="${C.ba}"/><path d="M${x-9} ${y+8}h8m-8 6h8m-8 6h8M${x+21} ${y+8}h8m-8 6h8m-8 6h8" stroke="${C.ba2}" stroke-width="1.5"/><path d="M${x-10} ${y+26}h40v3.5h-40z" fill="${C.cr}"/>`;
-  if(ouv)fen+=`<g fill="${C.to}"><circle cx="${x+4}" cy="${y+22}" r="3"/><circle cx="${x+10}" cy="${y+21}" r="3.4"/><circle cx="${x+16}" cy="${y+22}" r="3"/></g><path d="M${x} ${y+23}h20v4H${x}z" fill="${C.bo}"/>`}));
- let tuiles='';for(let i=0;i<9;i++)tuiles+=`<path d="M${36+i*12} 30h12v4a6 6 0 0 1-12 0z" fill="${i%2?'#8f2f1b':'#7a2614'}"/>`;
- const palazzo=svg(180,172,`<path d="M42 36h96v136H42z" fill="${C.oc}"/><path d="M42 36h96v8H42z" fill="#d9944a"/>${fen}<path d="M80 172v-8a10 8 0 0 1 20 0v8z" fill="${C.bo}"/><path d="M42 18h96l8 13H34z" fill="#8f2f1b"/>${tuiles}
-  <path d="M8 60q17 9 34 2M138 62q17 8 34-4" stroke="${C.cr}" stroke-width="1.5" fill="none"/><path d="M12 62h12l-1 16H13zM150 65l12-2 1 17-12 1z" fill="${C.cr}"/><path d="M28 64l9 0-1 11h-7z" fill="${C.li}"/>`);
+ // Conjugaison : détail d’une façade, volets et lumière rasante.
+ const facade=(()=>{
+  let s=`<path d="M0 0h180v172H0z" fill="${C.sa}"/><path d="M0 0h180v13H0z" fill="${C.iv}"/><path d="M0 13h180v4H0z" fill="${C.sa2}"/><path d="M0 95h180v5H0z" fill="${C.iv}"/><path d="M0 100h180v2.500H0z" fill="${C.sa2}"/>`;
+  [32,112].forEach(y=>[-2,60,122].forEach((x,i)=>{const ferme=(x+y)%4===2&&y>40||i===0&&y<40;
+   s+=`<path d="M${x+12} ${y+48}V${y+4}h36v44z" fill="${C.iv}"/><path d="M${x+16} ${y+48}V${y+8}h28v40z" fill="#2a3a36"/>`;
+   s+=ferme?`<path d="M${x+16} ${y+8}h13.500v40H${x+16}zM${x+30.500} ${y+8}H${x+44}v40H${x+30.500}z" fill="${C.ve}"/>`:`<path d="M${x+1} ${y+8}h11v40h-11zM${x+48} ${y+8}h11v40h-11z" fill="${C.ve}"/><path d="M${x+30} ${y+8}v40M${x+16} ${y+24}h28" stroke="${C.iv}" stroke-width="1.6"/>`;
+   const v=ferme?[x+18,x+32]:[x+2.500,x+49.500];v.forEach(a=>{for(let k=0;k<9;k++)s+=`<path d="M${a} ${y+12+k*4}h${ferme?10:8}" stroke="#2c3e33" stroke-width="1"/>`});
+   s+=`<path d="M${x+9} ${y+48}h42v3.500H${x+9}z" fill="${C.iv}"/><path d="M${x+9} ${y+51.500}h42v2H${x+9}z" fill="${C.sa2}"/>`}));
+  s+=`<path d="M0 0h74L0 128zM180 60v112H116z" fill="#4a2a1e" fill-opacity=".2"/>`;
+  return svg(180,172,s,'xMidYMid slice');
+ })();
 
- // Cartes à jouer
- const carte=(r,x,y,f,in_)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-34" y="-50" width="68" height="100" rx="8" fill="${f}"/>${in_}</g>`;
- const cartes=svg(180,172,`${carte(-20,52,98,C.to,`<rect x="-28" y="-44" width="56" height="88" rx="5" fill="none" stroke="${C.cr}" stroke-width="2"/><path d="M0-22l12 22L0 22-12 0z" fill="${C.cr}"/>`)}
-  ${carte(18,130,98,C.me,`<rect x="-28" y="-44" width="56" height="88" rx="5" fill="none" stroke="${C.cr}" stroke-width="2"/><circle r="14" fill="${C.cr}"/><circle r="7" fill="${C.me}"/>`)}
-  ${carte(-2,91,86,C.cr,`<rect x="-34" y="-50" width="68" height="100" rx="8" fill="none" stroke="${C.ink}" stroke-opacity=".12" stroke-width="1.5"/>${feuille(2,-22,-24,.8)}${feuille(-2,-22,196,.7)}${citron(0,-6,-62,1.25)}<text y="36" text-anchor="middle" font-size="12.5" fill="${C.ink}">il limone</text>`)}`);
+ // Citron botanique : deux tons, nervures fines.
+ const feuille=(x,y,r,k=1,a='#66795a',b='#516448')=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0 0C9-13 28-17 50-3 30 1 12 2 0 0z" fill="${a}"/><path d="M0 0C10 9 32 10 50-3 30 1 12 2 0 0z" fill="${b}"/><path d="M0 0C14 2 32 1 50-3M12 1l6-6M22 1l7-6M32 0l6-5M14 1.500l8 4M25 1l8 4" stroke="#93a183" stroke-width=".7" fill="none"/></g>`;
+ const citron=(x,y,r,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M0-31c4 0 6 3 8 6C18-18 21-8 21 2c0 12-7 20-14 25-3 2-3 7-7 7s-4-5-7-7C-14 22-21 14-21 2c0-10 3-20 13-27 2-3 4-6 8-6z" fill="#dfb544"/><path d="M8-25C18-18 21-8 21 2c0 12-7 20-14 25-3 2-3 7-7 7 6-8 13-16 14-30 .5-9-1-20-6-29z" fill="#c4942f"/><path d="M-13-8c2-6 5-9 9-12M-15 2c0-2 0-3 .5-5" stroke="#f3dc93" stroke-width="2.200" stroke-linecap="round" fill="none"/><g fill="#b98a2b"><circle cx="-6" cy="6" r=".8"/><circle cx="2" cy="-4" r=".8"/><circle cx="-1" cy="15" r=".8"/><circle cx="7" cy="8" r=".8"/><circle cx="-10" cy="12" r=".8"/><circle cx="4" cy="-14" r=".8"/></g></g>`;
+ let tr='';for(let i=-5;i<=5;i++)tr+=`M${i*9-50}-55l100 110M${i*9+50}-55l-100 110`;
+ const cartes=svg(180,172,`<g transform="translate(108 92) rotate(9)"><rect x="-37" y="-55" width="74" height="110" rx="5" fill="${C.iv}"/><clipPath id="dos"><rect x="-32" y="-50" width="64" height="100" rx="2"/></clipPath><rect x="-32" y="-50" width="64" height="100" rx="2" fill="${C.ve}"/><g clip-path="url(#dos)">${ligne(tr,'#8d9c85',.8)}</g></g>
+  <g transform="translate(78 88) rotate(-4)"><rect x="-37" y="-55" width="74" height="110" rx="5" fill="#000" fill-opacity=".18" transform="translate(2.500 3)"/><rect x="-37" y="-55" width="74" height="110" rx="5" fill="#fbf6ea"/><rect x="-32" y="-50" width="64" height="100" rx="2" fill="none" stroke="#c9b88f" stroke-width=".8"/>${ligne('M-4-40C2-34 1-30 0-24',C.no,1.8)}${feuille(0,-28,-14,.52)}${feuille(-1,-30,196,.5)}${citron(0,2,4,.9)}<text y="44" text-anchor="middle" font-size="9.500" fill="${C.ink}">il limone</text></g>`);
 
- // Radio de la Dictée
- const radio=svg(180,172,`<g class="ondes" fill="none" stroke="${C.li}" stroke-width="4" stroke-linecap="round"><path d="M146 46a16 16 0 0 1 0 22"/><path d="M155 37a29 29 0 0 1 0 40"/><path d="M164 28a42 42 0 0 1 0 58"/></g>
-  <path d="M118 66L136 26" stroke="${C.cr}" stroke-width="3.5" stroke-linecap="round"/><circle cx="137" cy="24" r="4.5" fill="${C.to}"/>
-  <path d="M44 66c0-14 8-20 18-20h40c10 0 18 6 18 20" fill="none" stroke="${C.bo}" stroke-width="6"/>
-  <rect x="16" y="64" width="132" height="86" rx="14" fill="${C.cr}"/><rect x="16" y="130" width="132" height="20" rx="10" fill="#ead9b0"/>
-  <circle cx="54" cy="104" r="27" fill="${C.to}"/><g stroke="${C.cr}" stroke-width="3" stroke-linecap="round"><path d="M38 95h32M34 104h40M38 113h32"/></g>
-  <rect x="92" y="78" width="44" height="20" rx="4" fill="${C.ink}"/><path d="M98 91h32M101 91v-5M108 91v-5M115 91v-5M122 91v-5" stroke="${C.cr}" stroke-width="1.8"/><path d="M118 80v16" stroke="${C.li}" stroke-width="2.5"/>
-  <circle cx="101" cy="115" r="8" fill="${C.me}"/><path d="M101 115v-6" stroke="${C.cr}" stroke-width="2.4" stroke-linecap="round"/><circle cx="126" cy="115" r="8" fill="${C.me}"/><path d="M126 115l4-4" stroke="${C.cr}" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M30 150h14v8H30zM120 150h14v8h-14z" fill="${C.bo}"/>
-  <path d="M0 166q11-10 22.500 0t22.500 0 22.500 0 22.500 0 22.500 0 22.500 0 22.500 0 22.500 0V172H0z" fill="${C.me2}"/>`);
+ // Dictée : un poste de radio en noyer.
+ const radio=(()=>{let g='',t='';for(let x=22;x<84;x+=3)g+=`M${x} 62v62`;for(let i=0;i<15;i++)t+=`M${97+i*4} 82v${i%5?4:8}`;
+  return svg(180,172,`<path d="M-300 144h780v60h-780z" fill="#1b2c3a"/><rect x="8" y="48" width="164" height="94" rx="7" fill="${C.no}"/><rect x="8" y="48" width="164" height="7" rx="3.500" fill="${C.no2}"/>${ligne('M12 134c40-4 90 3 156-2M12 59c50 3 100-3 156 0','#5c3825',.8)}
+  <rect x="18" y="62" width="68" height="66" rx="3" fill="#c9b48a"/>${ligne(g.replaceAll('v62','v66'),'#a78f64',1)}
+  <rect x="94" y="62" width="70" height="32" rx="3" fill="#efe0b9"/>${ligne(t,'#6b5a3a',.9)}<path d="M99 72h16M121 72h12M139 72h18" stroke="#6b5a3a" stroke-width="1.500"/><path d="M128 64v28" stroke="${C.br2}" stroke-width="1.600"/>
+  <circle cx="109" cy="112" r="10" fill="#3a2519"/><circle cx="109" cy="112" r="7" fill="#c7a866"/><circle cx="149" cy="112" r="10" fill="#3a2519"/><circle cx="149" cy="112" r="7" fill="#c7a866"/><path d="M109 112v-6M149 112l4.500-4" stroke="#3a2519" stroke-width="1.500"/><path d="M24 142h12v4H24zM144 142h12v4h-12z" fill="#2c1b12"/>`)})();
 
- // Carte postale de la Rédaction
- const postale=svg(180,172,`<g transform="rotate(-7 90 92)"><rect x="12" y="40" width="150" height="102" rx="5" fill="${C.cr}"/><rect x="19" y="47" width="136" height="88" rx="2" fill="${C.me2}"/><circle cx="122" cy="73" r="15" fill="${C.li}"/><path d="M19 104h136v31H19z" fill="${C.me}"/><path d="M96 114h24M108 122h30M70 126h20" stroke="${C.cr}" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-  <path d="M19 88c20-8 44-2 58 16v0c4 8 4 20-2 31H19z" fill="${C.ba2}"/><path d="M27 84h14v18H27z" fill="${C.oc}"/><path d="M41 78h13v24H41z" fill="${C.ro}"/><path d="M54 88h13v14H54z" fill="${C.cr}"/><path d="M25 84l9-6 9 6zM39 78l8.500-6 8.500 6zM52 88l8.500-5 8.500 5z" fill="${C.to}"/><path d="M32 90h4v5h-4zM45 84h4v5h-4zM58 93h4v5h-4z" fill="${C.ink}"/>${cypres(74,104,24)}
-  <path d="M112 104l14 0-3 6h-8z" fill="${C.cr}"/><path d="M119 86v18l-9 0z" fill="${C.cr}"/><path d="M121 90v14h7z" fill="${C.to}"/></g>
-  <g transform="translate(126 128) rotate(38)"><path d="M-7-56H7V6L0 22-7 6z" fill="${C.li}"/><path d="M-7-56H7v-8a4 4 0 0 0-4-4h-6a4 4 0 0 0-4 4z" fill="${C.to}"/><path d="M-7 6H7L0 22z" fill="${C.oc}"/><path d="M-2.600 16h5.200L0 22z" fill="${C.ink}"/><path d="M-2-56V6" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>`);
+ // Rédaction : une enveloppe par avion et un stylo-plume.
+ const lettre=(()=>{let b='';for(let i=0;i<13;i++)b+=`<path d="M${14+i*12} 138l4-6h6l-4 6zM${14+i*12} 46l4-6h6l-4 6z" fill="${i%2?C.nu2:C.br2}"/>`;
+  return svg(180,172,`<g transform="rotate(-5 90 90)"><path d="M12 42h156v100H12z" fill="#000" fill-opacity=".14"/><path d="M12 38h156v100H12z" fill="#fbf6ea"/>${b}
+  <path d="M130 50h28v34h-28z" fill="${C.iv}" stroke="#cbbd9c" stroke-width=".8" stroke-dasharray="2 1.500"/><path d="M133 53h22v28h-22z" fill="${C.ve}"/><path d="M133 81V68q5.500-7 11 0v13zM144 81V68q5.500-7 11 0v13z" fill="${C.sa}"/>
+  <g fill="none" stroke="${C.ink}" stroke-opacity=".5" stroke-width="1"><circle cx="112" cy="66" r="13"/><circle cx="112" cy="66" r="8.500"/><path d="M125 60q6-3 12 0t12 0M125 66q6-3 12 0t12 0M125 72q6-3 12 0t12 0"/></g>
+  ${ligne('M56 100c6-8 8 4 13-1s6-6 10 0 9-5 13 0 10-3 24-1M56 113c5-6 9 3 14 0s8-4 13 0 8-2 15-1',C.ink,1.300,'stroke-opacity=".75" stroke-linecap="round"')}</g>
+  <g transform="translate(118 118) rotate(-52)"><path d="M0 0l13-4.500v9z" fill="#c7a866"/><path d="M0 0h9" stroke="#6b5a3a" stroke-width=".8"/><path d="M13-5h44v10H13z" fill="${C.ink}"/><path d="M36-5.500h3v11h-3z" fill="#c7a866"/><path d="M57-5h6q4 0 4 5t-4 5h-6z" fill="${C.ink}"/><path d="M15-3h40" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></g>`)})();
 
- // Collines au soleil levant : la Session du jour
- let rais='';for(let i=0;i<13;i++){const a=Math.PI+i*Math.PI/12,b=.07;rais+=`<path d="M252 96L${252+440*Math.cos(a-b)} ${96+440*Math.sin(a-b)}L${252+440*Math.cos(a+b)} ${96+440*Math.sin(a+b)}z"/>`}
- const colline=svg(360,170,`<g class="rais" fill="#fff3d9" fill-opacity=".22">${rais}</g><circle cx="252" cy="96" r="36" fill="${C.li}"/>
-  <path d="M0 128c60-34 120-30 180-8s120 14 180-10v60H0z" fill="${C.ba2}"/><path d="M0 146c50-18 110-18 170-2s130 12 190-8v34H0z" fill="${C.ba}"/>
-  <path d="M150 172c-6-14 18-18 10-28s-22-12-18-26" stroke="${C.cr}" stroke-width="5" fill="none" stroke-linecap="round"/>
-  <path d="M116 88h40v30h-40z" fill="${C.cr}"/><path d="M156 96h22v22h-22z" fill="${C.oc}"/><path d="M111 89l25-15 25 15zM154 97l13-8 14 8z" fill="${C.to}"/><path d="M123 98h7v8h-7zM141 98h7v8h-7zM132 107h8v11h-8zM163 103h6v7h-6z" fill="${C.ink}"/>
-  ${cypres(102,122,46,'#174f37')}${cypres(90,124,36,'#174f37')}${cypres(188,124,40,'#174f37')}${cypres(300,128,34,'#174f37')}${cypres(312,127,44,'#174f37')}${cypres(325,125,32,'#174f37')}
-  <g stroke="#2f8a5f" stroke-width="3" stroke-linecap="round" fill="none"><path d="M16 160q30-8 60-5M100 162q30-3 56 2M212 162q36 0 66-7M300 158q28-4 48-11"/></g>`,'a-s').replace('xMidYMax meet','xMidYMax slice');
+ // Session du jour : collines du soir, en plans superposés.
+ const cypres=(x,y,h,c)=>`<path d="M${x} ${y-h}c${f(h*.1)} ${f(h*.3)} ${f(h*.12)} ${f(h*.75)} ${f(h*.03)} ${h}h-${f(h*.06)}c-${f(h*.09)}-${f(h*.25)}-${f(h*.07)}-${f(h*.7)} ${f(h*.03)}-${h}z" fill="${c}"/>`;
+ const colline=svg(360,170,`<circle cx="262" cy="74" r="26" fill="#f6e3b6"/><path d="M0 104c50-20 96-26 150-12s120 8 210-14v92H0z" fill="#b98d62"/><path d="M0 122c70-26 130-14 190-4s110 0 170-16v68H0z" fill="#8a7a4e"/>
+  <path d="M150 96h15v11h-15zM165 99h9v8h-9z" fill="#ecdcb8"/><path d="M148 96l9.500-6 9.500 6zM164 99l5-4 7 4z" fill="${C.br}"/>${cypres(143,108,24,'#3b4a36')}${cypres(181,109,20,'#3b4a36')}${cypres(187,110,26,'#3b4a36')}
+  <path d="M0 140c60-20 130-12 196-2s112 2 164-12v44H0z" fill="#5a6544"/>${[0,1,2,3,4,5,6].map(i=>cypres(214+i*17,143-i*2.300,36-i*1.500,'#2d3b2e')).join('')}<path d="M0 158c70-14 150-8 220-3s100-2 140-9v24H0z" fill="#39493a"/>
+  ${ligne('M18 150c40-8 70-8 110-3M40 156c30-5 50-5 84-1M244 152c30 1 60-2 92-7','#77805a',1)}`,'xMidYMax slice');
 
- // Lettres : le Mot du jour
- const L=[['G','#5a9a4f',-7,4],['I','#8a8d93',4,-3],['O','#c9a227',-3,3],['C','#8a8d93',6,-2],['O','#5a9a4f',-5,5]];
- const lettres=svg(360,92,L.map((l,i)=>`<g transform="translate(${64+i*58} ${48+l[3]}) rotate(${l[2]})"><rect x="-25" y="-22" width="50" height="50" rx="8" fill="#000" fill-opacity=".25"/><rect x="-25" y="-26" width="50" height="50" rx="8" fill="${l[1]}"/><text y="11" text-anchor="middle" font-size="32" fill="#fff">${l[0]}</text></g>`).join(''),'a-l');
+ // Mot du jour : cinq cases.
+ const lettres=svg(360,92,[['G','#4f7f56'],['I',''],['O','#b98d3a'],['C',''],['O','#4f7f56']].map((l,i)=>`<g transform="translate(${38+i*58} 18)"><rect width="50" height="50" rx="4" fill="${l[1]||'none'}" stroke="${l[1]||'#7c8491'}" stroke-width="1.200"/><text x="25" y="36" text-anchor="middle" font-size="30" fill="${C.iv}">${l[0]}</text></g>`).join(''));
 
- // Décors qui remplissent le bas de l’écran (cartes et dictée) : le haut du dessin reste toujours visible.
- const fond=(w,h,s,c)=>svg(w,h,s,c).replace('xMidYMax meet','xMidYMin slice');
- const fleur=(x,y)=>`<g transform="translate(${x} ${y})"><g fill="#fffaf0"><circle cx="0" cy="-9" r="7"/><circle cx="8.500" cy="-3" r="7"/><circle cx="5.300" cy="7" r="7"/><circle cx="-5.300" cy="7" r="7"/><circle cx="-8.500" cy="-3" r="7"/></g><circle r="4.500" fill="${C.te}"/></g>`;
- // Sur grand écran, le dessin garde sa taille et se prolonge de chaque côté (il dépasse du cadre SVG).
- const branche=`<path d="M-12 44C60 8 140 58 226 34S350 8 404 30" stroke="${C.bo}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M74 28v44M204 40v44M326 18v40" stroke="${C.bo}" stroke-width="4" stroke-linecap="round"/>
-  ${feuille(74,46,24,2.3)}${feuille(74,40,150,2.1)}${feuille(204,56,8,2.5)}${feuille(204,60,168,2.2)}${feuille(326,36,20,2)}${feuille(326,34,160,2.1)}${feuille(140,38,-50,1.6)}${feuille(268,24,-64,1.6)}${feuille(8,34,-60,1.7)}
-  ${(citron(74,116,84,2.5)+citron(204,134,95,2.8)+citron(326,96,98,2.3)).replaceAll(C.li,'#ffe25c')}${fleur(146,56)}${fleur(272,46)}`;
- const citrons=fond(390,230,[-1,1,0].map(i=>`<g transform="translate(${i*416} ${-i*14})">${branche}</g>`).join(''),'fond');
- const vague=(y,a,f)=>{let d=`M-920 ${y}`;for(let x=-920;x<1300;x+=60)d+=`q15-${a} 30 0t30 0`;return `<path d="${d}V460H-920z" fill="${f}"/>`};
- const mer=fond(390,150,`<circle cx="256" cy="40" r="24" fill="${C.li}"/>${vague(66,12,'#2f86bd')}<g transform="translate(22 0)"><g class="barque"><path d="M96 74h64l-12 18h-40z" fill="${C.to}"/><path d="M126 70V18l-26 52z" fill="${C.cr}"/><path d="M131 70V26l24 44z" fill="#f3e2b8"/><path d="M128.500 14v62" stroke="${C.bo}" stroke-width="3"/></g></g>${vague(88,12,'#1f75ab')}${vague(112,12,'#0f5487')}`,'fond');
- return {marche,palazzo,cartes,radio,postale,colline,lettres,citrons,mer,C};
+ // Décors qui remplissent le bas de l’écran (cartes et dictée) : le haut du dessin reste toujours visible,
+ // et sur grand écran il se prolonge de chaque côté (il dépasse du cadre SVG).
+ const branche=`${ligne('M-12 44C60 14 140 56 226 34S350 12 404 30',C.no,4,'stroke-linecap="round"')}${ligne('M84 30c4 12 0 22 2 34M212 38c-3 12 2 26 0 38M330 19c3 10-1 20 1 30',C.no,2.200)}
+  ${feuille(84,44,28,1.250)}${feuille(82,38,162,1.150)}${feuille(212,54,12,1.350)}${feuille(211,60,172,1.200)}${feuille(330,34,24,1.150)}${feuille(329,32,166,1.150)}${feuille(140,43,-38,1)}${feuille(272,24,-46,1)}${feuille(24,31,-40,1)}${feuille(168,46,52,.9)}
+  ${citron(87,112,6,1.650)}${citron(212,128,-4,1.800)}${citron(331,92,5,1.500)}`;
+ const citrons=svg(390,230,[-1,1,0].map(i=>`<g transform="translate(${i*416} ${-i*14})">${branche}</g>`).join(''),'xMidYMin slice','fond');
+ // Mer calme : des lignes fines, comme une onde sonore qui s’apaise.
+ const mer=svg(390,150,Array.from({length:9},(_,i)=>{const y=30+i*(9+i*1.300),a=7-i*.55;let d=`M-920 ${y+i*7}`;for(let x=-920;x<1300;x+=90)d+=`q22-${f(a)} 45 0t45 0`;return ligne(d,C.iv,1.300,`stroke-opacity="${f(.42-i*.032)}"`)}).join(''),'xMidYMin slice','fond');
+ return {portique,facade,cartes,radio,lettre,colline,lettres,citrons,mer,C};
 })();

@@ -10,7 +10,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `index.html` | La page : en-tête, 4 onglets (Aujourd'hui, Grammaire, Vocabulaire, S'entraîner), numéro de version |
 | `css/style.css` | Mise en forme générale (thème clair et sombre) |
 | `css/exercices.css` | Affiches et décors des exercices |
-| `fonts/caprasimo.woff2` | Police des titres d'exercices (Caprasimo, licence OFL jointe) |
+| `fonts/gloock.woff2` | Police des titres d'exercices (Gloock, licence OFL jointe) |
 | `js/utils.js` | Outils communs : texte, dates, icônes |
 | `js/app.js` | Cœur : progression enregistrée, thème, audio, favoris, onglets, mises à jour |
 | `js/grammaire.js` | Onglet Grammaire |

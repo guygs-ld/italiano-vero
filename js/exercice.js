@@ -1,6 +1,6 @@
 // Cadre commun des exercices : chaque exercice a son décor (attribut data-x sur <body>, couleurs dans css/exercices.css).
-//   q : le marché (questions)      c : le palazzo (conjugaison)   v : les cartes (vocabulaire)
-//   d : la radio (dictée)          r : la carte postale (rédaction)
+//   q : le portique (questions)    c : la façade (conjugaison)    v : les cartes (vocabulaire)
+//   d : la radio (dictée)          r : la correspondance (rédaction)
 // Les vues ci-dessous servent à la fois à l’onglet S’entraîner et à la session du jour.
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
@@ -13,26 +13,20 @@ function exoPage(x,o){
  V.querySelector('.xb').onclick=o.back;scrollTo(0,0);
 }
 
-// Résultat d’une réponse : exclamation italienne + explication.
-const BRAVI=['Esatto','Bravo','Perfetto','Ottimo','Giusto'],QUASI=['Quasi','Peccato','Ci sei quasi'];
-function verdict(ok,html){
- const l=ok?BRAVI:QUASI;haptic(ok?14:[30,50,30]);
- return `<div class="vd ${ok?'ok':'ko'}" role="status"><span class="vi">${ic(ok?'check':'x')}</span><div class="vt"><strong lang="it">${l[Math.floor(Math.random()*l.length)]}&nbsp;!</strong>${html}</div></div>`;
+// Résultat d’une réponse : un mot italien, puis l’explication. Ton sobre, sans point d’exclamation.
+// presque : vrai si la réponse était presque bonne (« Quasi » au lieu de « Non proprio »).
+const BRAVI=['Esatto','Giusto','Corretto','Perfetto'];
+function verdict(ok,html,presque){
+ haptic(ok?14:[30,50,30]);
+ return `<div class="vd ${ok?'ok':'ko'}" role="status"><span class="vi">${ic(ok?'check':'x')}</span><div class="vt"><strong lang="it">${ok?BRAVI[Math.floor(Math.random()*BRAVI.length)]:presque?'Quasi':'Non proprio'}</strong>${html}</div></div>`;
 }
+// La barre de « stanco/a » est trop fine dans la police d’affiche : elle passe en police courante.
+const barre=s=>s.replace(/\//g,'<span class="sl">/</span>');
 // Phrase italienne suivie de son bouton d’écoute, qui ne se retrouve jamais seul à la ligne.
 const phrase=t=>{const s=nb(t),i=s.lastIndexOf(' ');return `${s.slice(0,i+1)}<span class="nw">${s.slice(i+1)} ${spk(t)}</span>`};
 // Fait défiler juste ce qu’il faut pour que le résultat soit visible au-dessus du bouton du bas.
 const montre=()=>{const v=V.querySelector('.vd');if(v)v.scrollIntoView({block:'nearest',behavior:'smooth'})};
 const act=(id,label,attr='')=>`<div class="act"><button class="go big" id="${id}"${attr}>${label}</button></div>`;
-
-// Petite pluie de coriandoli (confettis) autour d’un élément après une bonne réponse.
-function coriandoli(el){
- if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const r=el.getBoundingClientRect(),d=document.createElement('div'),c=['#cf472b','#f6c629','#5fa777','#7fb9d6','#e58aa0','#fff3d9'];
- d.className='cor';d.setAttribute('aria-hidden','true');d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';
- d.innerHTML=Array.from({length:22},(_,i)=>{const a=Math.PI*2*i/22+Math.random()*.3,l=60+Math.random()*80;return `<i style="--x:${Math.round(Math.cos(a)*l*1.25)}px;--y:${Math.round(Math.sin(a)*l-30)}px;--r:${Math.round(Math.random()*540)}deg;background:${c[i%6]};${i%3?'':'border-radius:50%'}"></i>`}).join('');
- document.body.append(d);setTimeout(()=>d.remove(),1100);
-}
 
 // ---------- Question de grammaire ----------
 // « Passato prossimo — io / mangiare » → étiquette + jetons ; « Noi ___ a casa. (restare) » → phrase + indice.
@@ -58,7 +52,6 @@ function questionView(q,o){
   $('#fb').innerHTML=verdict(good,`<p>${good?note:`La réponse était <b lang="it">${ans}</b>. `}${nb(q.e)}</p><p class="x" lang="it">${phrase(q.x)}</p>`);
   V.querySelector('.xbody').insertAdjacentHTML('beforeend',act('nx',o.nextLabel||'Question suivante'));
   $('#nx').onclick=o.next;$('#nx').focus({preventScroll:true});montre();
-  if(good)coriandoli(gp);
  };
  if(w){
   const wa=$('#wa'),go=()=>{const v=wa.value.trim();if(!v||wa.disabled)return;wa.disabled=true;$('#wk').disabled=true;const good=norm(v)===norm(ans);wa.classList.add(good?'ok':'ko');fin(good,v.toLowerCase()!==ans.toLowerCase()?`Écriture exacte : <b lang="it">${ans}</b>. `:'')};
@@ -72,12 +65,12 @@ function questionView(q,o){
 
 // ---------- Carte de vocabulaire ----------
 const carteCoin=w=>`<span class="cc">${ic(IC[w[3]]||'layers')}${WC[w[3]].n}</span>`;
-const carteDos=w=>`<span class="w" lang="it">${w[0]}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class="tr">${w[1]}</span>${w[2]?`<span class="ph"><span lang="it">${nb(w[2])}</span>${TR[w[0]]?`<small>${nb(TR[w[0]])}</small>`:''}</span>`:''}`;
+const carteDos=w=>`<span class="w" lang="it">${barre(w[0])}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class="tr">${w[1]}</span>${w[2]?`<span class="ph"><span lang="it">${nb(w[2])}</span>${TR[w[0]]?`<small>${nb(TR[w[0]])}</small>`:''}</span>`:''}`;
 // o : {title, right, prog, back, ctrl, itf (italien → français), note, focus, empty (libellé sans réponse), onEmpty, ok(w), ko(w) → message, next, nextLabel}
 function carteView(w,o){
  const front=o.itf?w[0]:w[1],back=o.itf?w[1]:w[0];
  exoPage('v',{...o,stage:`${o.ctrl||''}<div class="fc"><i></i><i></i><div class="flip" id="fl">
-   <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span><span class="w"${o.itf?' lang="it"':''}>${front}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
+   <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span><span class="w"${o.itf?' lang="it"':''}>${barre(front)}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
    <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w)}</div></div></div>
   <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
   <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.citrons}`});
@@ -92,7 +85,7 @@ function carteView(w,o){
   done=true;an.disabled=true;const ok=!!an.value.trim()&&same(an.value,back),msg=ok?o.ok(w):o.ko(w);
   an.classList.add(ok?'ok':'ko');flip(true);
   $('#fb').innerHTML=verdict(ok,`<p>${ok?'':`La réponse était <b>${back}</b>. `}${msg}</p>`);
-  ck.textContent=o.nextLabel||'Carte suivante';ck.focus({preventScroll:true});montre();if(ok)setTimeout(()=>coriandoli(fl),260);
+  ck.textContent=o.nextLabel||'Carte suivante';ck.focus({preventScroll:true});montre();
  };
  ck.onclick=go;an.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
  if(o.focus)an.focus({preventScroll:true});
