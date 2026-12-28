@@ -6,18 +6,18 @@
 :root{--disp:Gloock,"Iowan Old Style","Palatino Linotype",Georgia,serif;--iv:#f4ecdb;--encre:#2b2f33;--rx:10px}
 [data-x=q]{--top:#29483c;--on:#f4ecdb;--pg:var(--bg);--gb:#29483c;--gt:#f4ecdb}
 [data-x=c]{--top:#6b3226;--on:#f4ecdb;--pg:#e4cda8;--gb:#3f5546;--gt:#f4ecdb}
-[data-x=v]{--top:#ead7a8;--on:#2b2f33;--pg:#ead7a8;--gb:#2b2f33;--gt:#f4ecdb}
+[data-x=v]{--top:#5e3f2b;--on:#f4ecdb;--pg:#5e3f2b;--gb:#f4ecdb;--gt:#3a2418}
 [data-x=d]{--top:#24394b;--on:#f4ecdb;--pg:#24394b;--gb:#f4ecdb;--gt:#24394b}
 [data-x=r]{--top:#dcc0b3;--on:#33282a;--pg:#dcc0b3;--gb:#33282a;--gt:#f4ecdb}
 [data-x=s]{--top:#dba873;--on:#2b2f33;--gb:#2d3b2e;--gt:#f4ecdb}
 [data-x=m]{--top:#262d38;--on:#f4ecdb;--gb:#f4ecdb;--gt:#262d38}
-.aff[data-x=c]{--top:#7d3b2c}.aff[data-x=v]{--top:#cda24a}.aff[data-x=r]{--top:#d3b0a1}
+.aff[data-x=c]{--top:#7d3b2c}.aff[data-x=v]{--top:#cda24a;--on:#2b2f33}.aff[data-x=r]{--top:#d3b0a1}
 /* La nuit */
 [data-theme=dark] [data-x=q]{--top:#203a30;--gb:#f4ecdb;--gt:#203a30}
 [data-theme=dark] [data-x=c]{--top:#3f1e17;--pg:#5a4636;--gb:#f4ecdb;--gt:#3f1e17}
 [data-theme=dark] .aff[data-x=c]{--top:#5e2d22}
-[data-theme=dark] [data-x=v]{--top:#3b3423;--on:#f4ecdb;--pg:#3b3423;--gb:#f4ecdb;--gt:#3b3423}
-[data-theme=dark] .aff[data-x=v]{--top:#7a5f28}
+[data-theme=dark] [data-x=v]{--top:#3c291c;--on:#f4ecdb;--pg:#3c291c;--gb:#f4ecdb;--gt:#3a2418;--nuit:rgba(20,14,10,.45)}
+[data-theme=dark] .aff[data-x=v]{--top:#7a5f28;--on:#f4ecdb}
 [data-theme=dark] [data-x=d]{--top:#1a2a38;--pg:#1a2a38;--gt:#1a2a38}
 [data-theme=dark] [data-x=r]{--top:#4b383a;--on:#f4ecdb;--pg:#4b383a;--gb:#f4ecdb;--gt:#4b383a}
 [data-theme=dark] .aff[data-x=r]{--top:#6b4f4f}
@@ -82,12 +82,18 @@ body[data-x] #view{display:flex;flex-direction:column;min-height:100vh;min-heigh
 .act .go{width:100%}
 
 /* Dessin qui occupe la place libre en bas de la zone colorée */
-[data-x=v] .stage,[data-x=d] .stage{display:flex;flex-direction:column;overflow:clip}
+[data-x=v] .stage,[data-x=d] .stage{display:flex;flex-direction:column}[data-x=d] .stage{overflow:clip}
 .nw{white-space:nowrap}
 .sl{font-family:var(--sans);font-weight:300;padding:0 .06em}
 .stage>.fond{overflow:visible;flex:1 1 0;height:0;min-height:86px;width:100vw;margin:22px 0 0 calc(50% - 50vw);pointer-events:none}
 @media (min-width:521px){.stage>.fond{width:520px;margin:22px auto 0;min-height:150px}}
-[data-theme=dark] [data-x=v] .fond{opacity:.8}
+/* Cartes : une table en bois sur toute la page. Le résultat se pose par-dessus les objets, qui ne bougent pas. */
+body[data-x=v]{background:linear-gradient(var(--nuit,transparent) 0 0),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cpath fill='%235e3f2b' d='M0 0h600v120H0z'/%3E%3Cpath fill='%233c2618' d='M0 0h600v1.6H0z'/%3E%3Cg fill='none' opacity='.7'%3E%3Cpath stroke='%234e3422' stroke-width='1.6' d='M-600 16c100 -6 200 -6 300 0s200 6 300 0c100 -6 200 -6 300 0s200 6 300 0'/%3E%3Cpath stroke='%236d4b34' stroke-width='1' d='M-503 31c100 -5 200 -5 300 0s200 5 300 0c100 -5 200 -5 300 0s200 5 300 0'/%3E%3Cpath stroke='%234e3422' stroke-width='1' d='M-406 47c100 6 200 6 300 0s200 -6 300 0c100 6 200 6 300 0s200 -6 300 0'/%3E%3Cpath stroke='%236d4b34' stroke-width='1.6' d='M-309 58c100 -4 200 -4 300 0s200 4 300 0c100 -4 200 -4 300 0s200 4 300 0'/%3E%3Cpath stroke='%234e3422' stroke-width='1' d='M-212 74c100 7 200 7 300 0s200 -7 300 0c100 7 200 7 300 0s200 -7 300 0'/%3E%3Cpath stroke='%236d4b34' stroke-width='1' d='M-115 90c100 -6 200 -6 300 0s200 6 300 0c100 -6 200 -6 300 0s200 6 300 0'/%3E%3Cpath stroke='%234e3422' stroke-width='1.6' d='M-18 104c100 5 200 5 300 0s200 -5 300 0c100 5 200 5 300 0s200 -5 300 0'/%3E%3C/g%3E%3Cpath fill='%23593b28' d='M0 120h600v120H0z'/%3E%3Cpath fill='%233c2618' d='M0 120h600v1.6H0z'/%3E%3Cg fill='none' opacity='.7'%3E%3Cpath stroke='%234e3422' stroke-width='1.6' d='M-389 136c100 -6 200 -6 300 0s200 6 300 0c100 -6 200 -6 300 0s200 6 300 0'/%3E%3Cpath stroke='%236d4b34' stroke-width='1' d='M-292 151c100 -5 200 -5 300 0s200 5 300 0c100 -5 200 -5 300 0s200 5 300 0'/%3E%3Cpath stroke='%234e3422' stroke-width='1' d='M-195 167c100 6 200 6 300 0s200 -6 300 0c100 6 200 6 300 0s200 -6 300 0'/%3E%3Cpath stroke='%236d4b34' stroke-width='1.6' d='M-98 178c100 -4 200 -4 300 0s200 4 300 0c100 -4 200 -4 300 0s200 4 300 0'/%3E%3Cpath stroke='%234e3422' stroke-width='1' d='M-1 194c100 7 200 7 300 0s200 -7 300 0c100 7 200 7 300 0s200 -7 300 0'/%3E%3Cpath stroke='%236d4b34' stroke-width='1' d='M-504 210c100 -6 200 -6 300 0s200 6 300 0c100 -6 200 -6 300 0s200 6 300 0'/%3E%3Cpath stroke='%234e3422' stroke-width='1.6' d='M-407 224c100 5 200 5 300 0s200 -5 300 0c100 5 200 5 300 0s200 -5 300 0'/%3E%3C/g%3E%3C/svg%3E") center top var(--pg)}
+[data-x=v] .stage,[data-x=v] .act{background:none}
+body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
+[data-x=v] #fb{position:relative;z-index:1;height:58px}
+[data-x=v] .stage>.fond{min-height:120px}
+[data-theme=dark] [data-x=v] .fond{filter:brightness(.74)}
 
 /* Résultat */
 .vd{display:flex;gap:12px;margin-top:14px;padding:14px 16px;border-radius:var(--rx);background:var(--surface);color:var(--ink);animation:vd .24s ease-out both;scroll-margin:20px 0 96px}
@@ -183,8 +189,8 @@ body[data-x] #view{display:flex;flex-direction:column;min-height:100vh;min-heigh
 [data-x=v] .toolbar .in,[data-x=v] .toolbar .ghost{min-height:44px;border:0;border-radius:var(--rx);background-color:var(--surface);color:var(--ink);white-space:nowrap}
 [data-x=v] .toolbar>select{flex:1 1 0;padding-top:0;padding-bottom:0}
 .fc{position:relative;width:min(100%,400px);height:clamp(302px,37svh,330px);margin:4px auto 18px;perspective:1400px}
-.fc>i{position:absolute;inset:0;border-radius:12px;background:#3f5546;transform:rotate(-1.6deg)}
-.fc>i+i{background:#7d3b2c;transform:rotate(1.2deg)}
+.fc>i{position:absolute;inset:0;border-radius:12px;background:#cdbd98;box-shadow:0 5px 12px rgba(25,14,8,.4);transform:rotate(-1.6deg)}
+.fc>i+i{background:#e2d6b9;box-shadow:0 1px 3px rgba(25,14,8,.35);transform:rotate(1.2deg)}
 .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s ease-in-out;cursor:pointer;animation:tire .25s ease-out}
 .flip.on{transform:rotateY(180deg)}
 @keyframes tire{from{transform:translateY(-8px)}to{transform:none}}

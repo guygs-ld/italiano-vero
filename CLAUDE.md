@@ -47,7 +47,7 @@ Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` e
 ## Univers visuel des exercices
 Registre voulu par Guy : **sobre et adulte, pas enfantin**. Couleurs sourdes, aplats, filets fins, angles discrets ; illustrations
 façon affiche de voyage ou planche botanique ; ni confettis, ni rebonds, ni boutons en relief, ni points d’exclamation dans les résultats.
-Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade (brique et enduit), v cartes et citrons (paille),
+Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade (brique et enduit), v table de café (bois sombre ; Guy n’aimait pas les citrons),
 d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir (abricot), m mot du jour (ardoise).
 - `exoPage(x,{title,stage,body,back,prog})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.

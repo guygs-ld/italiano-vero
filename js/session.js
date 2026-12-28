@@ -51,7 +51,7 @@ function sesStep(){
 // Mot nouveau : on le découvre, il revient demain en révision.
 function sesNew(w,o,next){
  dessinsCharge();
- exoPage('v',{...o,title:'Mot nouveau',stage:`<div class="fc"><i></i><i></i><div class="flip"><div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,dessinTire(w[0]))}</div></div></div><p class="xnote">Il reviendra demain dans ta révision.</p>${ART.citrons}`,body:act('nx','Continuer')});
+ exoPage('v',{...o,title:'Mot nouveau',stage:`<div class="fc"><i></i><i></i><div class="flip"><div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,dessinTire(w[0]))}</div></div></div><p class="xnote">Il reviendra demain dans ta révision.</p>${ART.table}`,body:act('nx','Continuer')});
  srsLearn(w[0]);
  $('#nx').onclick=next;$('#nx').focus({preventScroll:true});
 }

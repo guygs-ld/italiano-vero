@@ -91,7 +91,7 @@ function carteView(w,o){
    <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span>${dessin(d)}<span class="w"${o.itf?' lang="it"':''}>${barre(front)}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
    <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,d)}</div></div></div>
   <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
-  <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.citrons}`});
+  <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.table}`});
  const an=$('#an'),ck=$('#ck'),fl=$('#fl');let done=false;
  const flip=on=>{fl.classList.toggle('on',on);fl.querySelector('.av').setAttribute('aria-hidden',on);fl.querySelector('.ar').setAttribute('aria-hidden',!on)};
  fl.onclick=e=>{if(!e.target.closest('.spk,.star'))flip(!fl.classList.contains('on'))};

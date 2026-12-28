@@ -71,11 +71,16 @@ const ART=(()=>{
 
  // Décors qui remplissent le bas de l’écran (cartes et dictée) : le haut du dessin reste toujours visible,
  // et sur grand écran il se prolonge de chaque côté (il dépasse du cadre SVG).
- const branche=`${ligne('M-12 44C60 14 140 56 226 34S350 12 404 30',C.no,4,'stroke-linecap="round"')}${ligne('M84 30c4 12 0 22 2 34M212 38c-3 12 2 26 0 38M330 19c3 10-1 20 1 30',C.no,2.200)}
-  ${feuille(84,44,28,1.250)}${feuille(82,38,162,1.150)}${feuille(212,54,12,1.350)}${feuille(211,60,172,1.200)}${feuille(330,34,24,1.150)}${feuille(329,32,166,1.150)}${feuille(140,43,-38,1)}${feuille(272,24,-46,1)}${feuille(24,31,-40,1)}${feuille(168,46,52,.9)}
-  ${citron(87,112,6,1.650)}${citron(212,128,-4,1.800)}${citron(331,92,5,1.500)}`;
- const citrons=svg(390,230,[-1,1,0].map(i=>`<g transform="translate(${i*416} ${-i*14})">${branche}</g>`).join(''),'xMidYMin slice','fond');
+ // Table de café vue de dessus : espresso, carnet, stylo et cantuccini (le bois est dans css/exercices.css).
+ const ombre='fill="#24150d" fill-opacity=".34"',rr=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" ${c[0]==='#'?`fill="${c}"`:c}/>`,rond=(r,c,x=0,y=0)=>`<circle cx="${x}" cy="${y}" r="${r}" ${c[0]==='#'?`fill="${c}"`:c}/>`;
+ const biscuit=(x,y,a)=>{const d='M-26 8C-28-6-10-12 6-11C22-10 32-4 30 8C28 14-24 15-26 8z';return `<g transform="translate(${x} ${y}) rotate(${a})"><path d="${d}" ${ombre} transform="translate(3 5)"/><path d="${d}" fill="#b98149"/><path d="M-22 6C-22-4-8-8 6-7.500C19-7 27-2 26 6C22 10-20 11-22 6z" fill="#dcb37e"/><path d="M-13-1q4-3 7 0-3 4-7 0zM-1 4q4-3 8 0-4 3-8 0zM9-2q4-3 8 0-4 3-8 0zM16 4q3-3 7 0-3 3-7 0z" fill="#8a5a3d"/></g>`};
+ const table=svg(390,330,`<g transform="translate(110 160)">${rond(87,ombre,7,11)}${rond(86,'#efe6d4')}${rond(78,'fill="none" stroke="#7d3b2c" stroke-width="2"')}${rond(60,'#e0d2b6')}
+   <g transform="rotate(-32)">${rr(42,-8,42,24,11,'fill="#24150d" fill-opacity=".16"')}${rr(40,-12,42,24,11,'#f8f2e5')}${rr(50,-5.500,23,11,5.500,'#d6c7a8')}</g>${rond(52,'fill="#24150d" fill-opacity=".2"',3,5)}${rond(51,'#f8f2e5')}${rond(44.500,'#d9ccb1')}${rond(42,'#4a2c1a',0,1)}
+   <path d="M-41 1A41 41 0 0 1 28-30C10-22-6-24-18-10C-28 2-24 16-32 24A41 41 0 0 1-41 1z" fill="#a8733f"/><path d="M-34-2A34 34 0 0 1 6-33C-4-24-16-22-24-10C-28-4-30 2-34-2z" fill="#c89a62"/>
+   <g transform="rotate(38)"><path d="M-86 66C-86 58-72 56-64 61L10 65.500C13 66 13 69 10 69.500L-64 72C-72 77-86 74-86 66z" fill="#24150d" fill-opacity=".22"/><path d="M-86 62C-86 54-72 52-64 57L10 61.500C13 62 13 65 10 65.500L-64 68C-72 73-86 70-86 62z" fill="#aaa393"/><path d="M-83 62C-82 56-72 55-67 59C-71 63-79 64-83 62z" fill="#dcd6c8"/></g></g>
+  <g transform="translate(312 134) rotate(-17)">${rr(-52,-84,122,190,5,ombre)}${rr(-60,-94,122,190,5,'#36493c')}${rr(-54,-89,113,181,2,'#efe6d4')}${rr(-60,-94,115,190,5,'#4a6353')}${rr(-60,-94,12,190,4,'#3b5044')}${rr(-28,-62,62,34,2,'#efe6d4')}${ligne('M-18-50h42M-18-40h28',C.br,1.800,'stroke-linecap="round"')}${rr(38,-94,6,190,0,C.br)}</g>
+  <g transform="translate(292 230) rotate(24)">${rr(-66,3,136,8,4,ombre)}${rr(-70,-6,118,10,5,C.nu)}${rr(-68,-4.500,112,2,1,'fill="#fff" fill-opacity=".14"')}${rr(-8,-6,4,10,0,C.oc)}${rr(-62,-8.500,34,3,1.500,C.oc)}<path d="M48-6L70-1L48 4z" fill="${C.oc}"/></g>${biscuit(204,270,14)}${biscuit(176,288,-28)}`,'xMidYMin slice','fond');
  // Mer calme : des lignes fines, comme une onde sonore qui s’apaise.
  const mer=svg(390,150,Array.from({length:9},(_,i)=>{const y=30+i*(9+i*1.300),a=7-i*.55;let d=`M-920 ${y+i*7}`;for(let x=-920;x<1300;x+=90)d+=`q22-${f(a)} 45 0t45 0`;return ligne(d,C.iv,1.300,`stroke-opacity="${f(.42-i*.032)}"`)}).join(''),'xMidYMin slice','fond');
- return {portique,facade,cartes,radio,lettre,colline,lettres,citrons,mer,C};
+ return {portique,facade,cartes,radio,lettre,colline,lettres,table,mer,C};
 })();
