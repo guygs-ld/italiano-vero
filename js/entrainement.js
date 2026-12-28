@@ -1,5 +1,5 @@
-// Onglet S’entraîner : l’affiche de chaque exercice, puis questions, conjugaison et rédaction.
-// (Cartes : vocabulaire.js · Dictée : dictee.js · cadre commun et vues partagées : exercice.js)
+// Onglet S’entraîner (le premier, affiché à l’ouverture) : l’affiche de chaque exercice, puis questions, conjugaison et rédaction.
+// (Mot du jour : motdujour.js · Cartes : vocabulaire.js · Dictée : dictee.js · cadre commun et vues partagées : exercice.js)
 let QS=null;                 // exercice ouvert (q, c, v, d, r) ou null : les affiches
 let QM='mix',CT='all',RS={i:null,d:{}};
 const wr=q=>q.t||/\(.+\)/.test(q.q)||q.c==='pronomi';
@@ -7,15 +7,19 @@ const wr=q=>q.t||/\(.+\)/.test(q.q)||q.c==='pronomi';
 function quizHub(){QS=null;RS.i=null;quizHome()}
 function quizHome(){
  if(QS){({q:qMenu,c:cMenu,v:words,d:dictee,r:rMenu})[QS]();return}
- exo(null);dessinsCharge();const due=srsDue().length;
+ exo(null);const due=srsDue().length,st=wotdState(),fini=wotdDone(st);
+ // Rappel discret : dernière sauvegarde absente ou vieille de plus de 30 jours.
+ const rappel=(!S.bk||dayNumber(today())-dayNumber(S.bk)>30)&&Object.keys(S.srs).length>=20;
  V.innerHTML=`<div class="hub">${[
-  ['q','Questions','Huit thèmes de grammaire','portique'],
-  ['c','Conjugaison',`${CJ.length} verbes, quatre temps`,'facade'],
+  ['m','Mot du jour',fini?(WOTD_ILLIMITE?'Passe au mot suivant':'Nouveau mot demain'):st.g.length?`Essai ${st.g.length+1} sur ${WT}`:`${WL} lettres, ${WT} essais`,'lettres'],
+  ['q','Questions','Grammaire, 8 thèmes','portique'],
+  ['c','Conjugaison',`${CJ.length} verbes, 4 temps`,'facade'],
   ['v','Cartes',due?`${due} mot${due>1?'s':''} à réviser`:'Tout le vocabulaire','cartes'],
   ['d','Dictée','Écoute, puis écris','radio'],
   ['r','Rédaction',`${RED.length} textes à traduire`,'lettre']]
-  .map(([x,t,s,a])=>`<button class="aff" data-x="${x}">${ART[a]}<span class="at"><strong>${t}</strong><span>${s}</span></span></button>`).join('')}</div>`;
- V.querySelectorAll('.aff').forEach(b=>b.onclick=()=>{haptic(8);QS=b.dataset.x;quizHome()});
+  .map(([x,t,s,a])=>`<button class="aff" data-x="${x}">${ART[a]}<span class="at"><strong>${t}</strong><span>${s}</span></span></button>`).join('')}</div>${rappel?'<p class="def note">Pense à <button class="link" id="br">sauvegarder ta progression</button> de temps en temps.</p>':''}`;
+ V.querySelectorAll('.aff').forEach(b=>b.onclick=()=>{haptic(8);if(b.dataset.x==='m'){if(fini&&WOTD_ILLIMITE)wotdNext();motDuJour();scrollTo(0,0);return}QS=b.dataset.x;quizHome()});
+ if($('#br'))$('#br').onclick=showBackup;
 }
 
 // ---------- Questions ----------

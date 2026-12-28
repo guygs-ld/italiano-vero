@@ -14,6 +14,8 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 - Noms des sections de grammaire en italien.
 - Ponctuation : pas d’espace avant `! ? : ;` en italien (« Dove abiti? »), une espace en français (« Où habites-tu ? »).
 - Un QCM n’a qu’une seule bonne réponse : pas de proposition fausse qui serait juste dans une autre lecture (« siamo a casa / in casa »).
+- Trois onglets : S’entraîner (le premier, affiché à l’ouverture), Grammaire, Vocabulaire. L’onglet Aujourd’hui et sa session du jour
+  ont été retirés à la demande de Guy (28/12) : ne pas les remettre. Le mot du jour est la première affiche de S’entraîner.
 - Mot du jour : 5 lettres, 5 essais, seuls les mots du vocabulaire sont acceptés ; pour l’instant sans limite
   d’un mot par jour (`WOTD_ILLIMITE` dans `js/motdujour.js`).
 
@@ -33,7 +35,6 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Cadre commun des exercices, vue question, vue carte, résultat | `js/exercice.js` |
 | Illustrations SVG (`ART`) | `js/illustrations.js` |
 | Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table`) |
-| Onglet Aujourd’hui + session du jour | `js/session.js` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
 | Dictée | `js/dictee.js` |
@@ -49,10 +50,10 @@ Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` e
 Registre voulu par Guy : **sobre et adulte, pas enfantin**. Couleurs sourdes, aplats, filets fins, angles discrets ; illustrations
 façon affiche de voyage ou planche botanique ; ni confettis, ni rebonds, ni boutons en relief, ni points d’exclamation dans les résultats.
 Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade au choix du temps, puis tableau (brique), v table de café (bois sombre ; Guy n’aimait pas les citrons),
-d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir (abricot), m mot du jour (ardoise).
+d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardoise).
 - `exoPage(x,{title,stage,body,back,prog})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
-- S’entraîner et la session du jour utilisent les mêmes vues (`questionView`, `carteView`, `dicteeView`) : une retouche vaut pour les deux.
+- Affiches de S’entraîner : six, en deux colonnes égales (trois sur ordinateur) ; sous-titre court, sur une ligne.
 - Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
   laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). Le dessin est au recto **dans les deux
   sens** : Guy apprend, l’image l’aide à découvrir un mot inconnu. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
@@ -66,7 +67,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir 
 - Onglets Vocabulaire et Grammaire : le contenu d’une section n’est créé qu’à son ouverture (événement `toggle`).
   Ne pas tout construire d’avance.
 - Recherche du vocabulaire : index préparé une fois (`vocabIndex`) et saisie différée de 150 ms.
-- `js/donnees/dessins.js` n’est pas dans les `<script>` de `index.html` : il est chargé par `dessinsCharge()` à l’ouverture des exercices.
+- `js/donnees/dessins.js` n’est pas dans les `<script>` de `index.html` : il est chargé par `dessinsCharge()` à l’ouverture des cartes,
+  jamais au démarrage (S’entraîner est l’écran d’ouverture).
 - Les listes dérivées sont mises en cache (`allWords`, `wotdList`, `wotdOk`, `GRAM`) : si on ajoute des mots
   pendant l’exécution, remettre ces caches à `null`.
 - `sw.js` sert les fichiers depuis le téléphone ; seule la page est vérifiée sur le réseau.

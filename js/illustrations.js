@@ -1,4 +1,4 @@
-// Illustrations des exercices (affiches de l’onglet S’entraîner et d’Aujourd’hui), dessinées en SVG.
+// Illustrations des exercices (affiches de l’onglet S’entraîner), dessinées en SVG.
 // Registre : affiche de voyage et planche botanique. Couleurs sourdes, peu de détails, pas de personnages ni de traits « dessin animé ».
 const ART=(()=>{
  const C={iv:'#f4ecdb',sa:'#dcc7a0',sa2:'#bfa47a',ink:'#2b2f33',br:'#7d3b2c',br2:'#9c5240',oc:'#d9ad4b',ve:'#3f5546',ve2:'#5f7350',nu:'#24394b',nu2:'#3a566d',no:'#6f452e',no2:'#8a5a3d'};
@@ -59,15 +59,8 @@ const ART=(()=>{
   ${ligne('M56 100c6-8 8 4 13-1s6-6 10 0 9-5 13 0 10-3 24-1M56 113c5-6 9 3 14 0s8-4 13 0 8-2 15-1',C.ink,1.300,'stroke-opacity=".75" stroke-linecap="round"')}</g>
   <g transform="translate(118 118) rotate(-52)"><path d="M0 0l13-4.500v9z" fill="#c7a866"/><path d="M0 0h9" stroke="#6b5a3a" stroke-width=".8"/><path d="M13-5h44v10H13z" fill="${C.ink}"/><path d="M36-5.500h3v11h-3z" fill="#c7a866"/><path d="M57-5h6q4 0 4 5t-4 5h-6z" fill="${C.ink}"/><path d="M15-3h40" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></g>`)})();
 
- // Session du jour : collines du soir, en plans superposés.
- const cypres=(x,y,h,c)=>`<path d="M${x} ${y-h}c${f(h*.1)} ${f(h*.3)} ${f(h*.12)} ${f(h*.75)} ${f(h*.03)} ${h}h-${f(h*.06)}c-${f(h*.09)}-${f(h*.25)}-${f(h*.07)}-${f(h*.7)} ${f(h*.03)}-${h}z" fill="${c}"/>`;
- const colline=svg(360,170,`<circle cx="262" cy="74" r="26" fill="#f6e3b6"/><path d="M0 104c50-20 96-26 150-12s120 8 210-14v92H0z" fill="#b98d62"/><path d="M0 122c70-26 130-14 190-4s110 0 170-16v68H0z" fill="#8a7a4e"/>
-  <path d="M150 96h15v11h-15zM165 99h9v8h-9z" fill="#ecdcb8"/><path d="M148 96l9.500-6 9.500 6zM164 99l5-4 7 4z" fill="${C.br}"/>${cypres(143,108,24,'#3b4a36')}${cypres(181,109,20,'#3b4a36')}${cypres(187,110,26,'#3b4a36')}
-  <path d="M0 140c60-20 130-12 196-2s112 2 164-12v44H0z" fill="#5a6544"/>${[0,1,2,3,4,5,6].map(i=>cypres(214+i*17,143-i*2.300,36-i*1.500,'#2d3b2e')).join('')}<path d="M0 158c70-14 150-8 220-3s100-2 140-9v24H0z" fill="#39493a"/>
-  ${ligne('M18 150c40-8 70-8 110-3M40 156c30-5 50-5 84-1M244 152c30 1 60-2 92-7','#77805a',1)}`,'xMidYMax slice');
-
- // Mot du jour : cinq cases.
- const lettres=svg(360,92,[['G','#4f7f56'],['I',''],['O','#b98d3a'],['C',''],['O','#4f7f56']].map((l,i)=>`<g transform="translate(${38+i*58} 18)"><rect width="50" height="50" rx="4" fill="${l[1]||'none'}" stroke="${l[1]||'#7c8491'}" stroke-width="1.200"/><text x="25" y="36" text-anchor="middle" font-size="30" fill="${C.iv}">${l[0]}</text></g>`).join(''));
+ // Mot du jour : trois essais, le dernier est le bon (g gris, j jaune, v vert).
+ const lettres=svg(180,124,[['TEMPO','ggjgv'],['SONNO','gvvgv'],['MONDO','vvvvv']].map((l,y)=>[...l[0]].map((c,x)=>`<g transform="translate(${f(9+x*33)} ${f(14+y*33)})"><rect width="30" height="30" rx="3" fill="${{g:'#454e5b',j:'#a9803a',v:'#4f7f56'}[l[1][x]]}"/><text x="15" y="21.500" text-anchor="middle" font-size="18" fill="${C.iv}">${c}</text></g>`).join('')).join(''),'xMidYMid meet');
 
  // Décors qui remplissent le bas de l’écran (cartes et dictée) : le haut du dessin reste toujours visible,
  // et sur grand écran il se prolonge de chaque côté (il dépasse du cadre SVG).
@@ -92,5 +85,5 @@ const ART=(()=>{
   <g class="obj" data-o="stylo" data-x="226" data-y="170" data-a="204" transform="translate(226 170) rotate(204)">${rr(-73,-9,136,8,4,ombre)}${rr(-70,-6,118,10,5,C.nu)}${rr(-68,.8,112,2,1,'fill="#fff" fill-opacity=".14"')}${rr(-8,-6,4,10,0,C.oc)}${rr(-62,3.500,34,3,1.500,C.oc)}<path d="M48-6L70-1L48 4z" fill="${C.oc}"/>${zone(-74,-22,150,42)}</g>`,'xMidYMin slice','fond');
  // Mer calme : des lignes fines, comme une onde sonore qui s’apaise.
  const mer=svg(390,150,Array.from({length:9},(_,i)=>{const y=30+i*(9+i*1.300),a=7-i*.55;let d=`M-920 ${y+i*7}`;for(let x=-920;x<1300;x+=90)d+=`q22-${f(a)} 45 0t45 0`;return ligne(d,C.iv,1.300,`stroke-opacity="${f(.42-i*.032)}"`)}).join(''),'xMidYMin slice','fond');
- return {portique,facade,cartes,radio,lettre,colline,lettres,table,plat,mer,C};
+ return {portique,facade,cartes,radio,lettre,lettres,table,plat,mer,C};
 })();

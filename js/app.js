@@ -4,13 +4,12 @@
 // fav.w : mots favoris
 // srs   : révision espacée, { mot : { s : étape, d : prochaine date AAAA-MM-JJ } } (voir revision.js)
 // wotd  : mot du jour en cours, { d : date, w : mot, g : essais } (voir motdujour.js)
-// ses   : date de la dernière session du jour terminée (voir session.js)
 // bk    : date de la dernière sauvegarde téléchargée (voir sauvegarde.js)
 const STORE="parliamo";
 function normState(o){
  o=o&&typeof o==="object"?o:{};
  return {fav:{w:Array.isArray(o.fav&&o.fav.w)?o.fav.w:[]},srs:o.srs&&typeof o.srs==="object"?o.srs:{},
-  wotd:o.wotd||null,ses:o.ses||null,bk:o.bk||null,wrong:o.wrong||{}};
+  wotd:o.wotd||null,bk:o.bk||null,wrong:o.wrong||{}};
 }
 let S={};
 try{const j=localStorage.getItem(STORE);if(j)S=JSON.parse(j)}catch(e){}
@@ -44,7 +43,7 @@ document.addEventListener("click",e=>{const el=e.target&&e.target.closest?e.targ
 const st=el.closest(".star");if(st){e.preventDefault();e.stopPropagation();const a=S.fav.w,k=decodeURIComponent(st.dataset.k),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);save();st.setAttribute("aria-pressed",i<0)}});
 
 // ---------- Onglets ----------
-let tab="today",cat="mix",G=null,W={i:0,flip:false,deck:null};
+let tab="quiz",cat="mix",G=null,W={i:0,flip:false,deck:null};
 const enter=()=>{V.classList.remove("enter");void V.offsetWidth;V.classList.add("enter");clearTimeout(enter.t);enter.t=setTimeout(()=>V.classList.remove("enter"),400)};
 const selectTab=t=>{tab=t;G=null;W.cat=null;QS=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render();enter();scrollTo(0,0)};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
@@ -63,7 +62,7 @@ function haptic(p){
  if(HAP){const n=Array.isArray(p)?Math.ceil(p.length/2):1;for(let i=0;i<n;i++)setTimeout(()=>HAP.click(),i*90)}
 }
 
-function render(){jeu(false);({today:todayView,gram:grammar,vocab:vocab,quiz:quizHome})[tab]()}
+function render(){jeu(false);({quiz:quizHome,gram:grammar,vocab:vocab})[tab]()}
 
 // ---------- Mises à jour ----------
 const UPD_RE=/APP_BUILD\s*=\s*"([^"]+)"/;

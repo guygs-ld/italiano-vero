@@ -139,9 +139,3 @@ function motDuJour(){
  wotdKeyH=ev=>{if(!$('#wd')){document.removeEventListener('keydown',wotdKeyH);wotdKeyH=null;return}if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=ev.key==='Enter'?'enter':ev.key==='Backspace'?'back':ev.key.toLowerCase();if(k==='enter'||k==='back'||/^[a-z]$/.test(k)){ev.preventDefault();press(k)}};
  document.addEventListener('keydown',wotdKeyH);
 }
-
-// Petit aperçu (sans les lettres) pour l’écran Aujourd’hui.
-function wotdMini(){
- const st=wotdState();
- return st.g.map(g=>`<div class="wr mini">${wotdScore(g,st.w).map(c=>`<span class="wc ${c}"></span>`).join('')}</div>`).join('');
-}

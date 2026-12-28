@@ -5,7 +5,7 @@ Contrôle :
 - les données de vocabulaire (format, doublons, traductions manquantes, pluriels douteux) ;
 - l'appli dans un navigateur (Playwright, écran de téléphone) : aucune erreur JavaScript,
   chaque onglet et chaque section s'ouvre, chaque exercice est joué (bonne et mauvaise réponse),
-  session du jour entière, mot du jour.
+  mot du jour joué depuis son affiche.
 
 Usage : python3 outils/verifier.py            (sort avec le code 1 en cas de problème)
         python3 outils/verifier.py --captures (enregistre aussi des captures dans /tmp/promemoria-*.png)
@@ -63,6 +63,12 @@ if sync_playwright:
         page.goto((racine / 'index.html').as_uri())
         page.wait_for_timeout(400)
 
+        # L’appli s’ouvre sur S’entraîner, premier des trois onglets.
+        if page.eval_on_selector_all('#tabs button', 'b=>b.map(x=>x.dataset.t+":"+x.ariaSelected).join()') != 'quiz:true,gram:false,vocab:false' or not page.locator('.hub').count():
+            problemes.append('onglets : S’entraîner doit être le premier et s’ouvrir au démarrage')
+        if page.evaluate("typeof DESSINS!=='undefined'"):
+            problemes.append('démarrage : dessins.js (400 Ko) ne doit être chargé qu’à l’ouverture des cartes')
+
         def ouvrir_tout():
             for _ in range(3):
                 page.evaluate('document.querySelectorAll("#view details").forEach(d=>d.open=true)')
@@ -104,7 +110,7 @@ if sync_playwright:
             attendu(f'{quoi} : résultat {"juste" if ok else "faux"} attendu', page.locator('.vd.ok' if ok else '.vd.ko').count() == 1)
 
         onglet('quiz')
-        attendu('il manque une affiche', page.locator('.aff').count() == 5)
+        attendu('il manque une affiche', page.locator('.aff').count() == 6)
         ouvrir('q'); capture('questions-themes')
         for theme in page.eval_on_selector_all('[data-c]', 'b=>b.map(x=>x.dataset.c)'):
             for fmt in ['qcm', 'write']:
@@ -137,7 +143,7 @@ if sync_playwright:
           document.querySelectorAll('.cjc').forEach((c,i)=>{c.innerHTML=forme(v,t,i);const e=c.firstChild;if(e.offsetHeight>36||e.scrollWidth>c.clientWidth)r.push('forme trop longue : '+e.textContent)})}));return r})()"""):
             problemes.append(f'conjugaison, {souci}')
         # Dessins des cartes : chaque mot illustré existe, une seule fois, et son dessin aussi.
-        page.wait_for_function("typeof DESSINS!=='undefined'")
+        ouvrir('v'); page.wait_for_function("typeof DESSINS!=='undefined'")
         for souci in page.evaluate("""(()=>{const vus={},r=[];IMAGES.split('\\n').forEach(l=>{const i=l.indexOf(': '),d=l.slice(0,i);
           if(i<0||!(d[0]==='#'?/^#[0-9a-f]{6}$/.test(d):DESSINS[d]))r.push('dessin introuvable : '+l);
           l.slice(i+2).split('; ').forEach(m=>{if(!wordByKey(m))r.push('mot illustré absent du vocabulaire : '+m);if(vus[m])r.push('mot illustré deux fois : '+m);vus[m]=1})});return r})()"""):
@@ -180,34 +186,21 @@ if sync_playwright:
             if i == 0:
                 capture('redaction')
             page.click('#bq')
+        # ---- Mot du jour, depuis son affiche ----
         page.evaluate("selectTab('quiz')")
-        # ---- Session du jour, jouée en entier ----
-        onglet('today')
-        page.click('#ss')
-        for _ in range(60):
-            if page.locator('#bh').count():
-                break
-            if page.locator('#an').count():
-                w = page.evaluate('SES.steps[SES.i].w')
-                page.fill('#an', w[1].split(',')[0].split('/')[0] if 'Que veut dire' in page.inner_text('#fl') else w[0]); page.click('#ck'); page.click('#ck')
-            elif page.locator('.opt').count():
-                page.locator('.opt').first.click(); page.click('#nx')
-            elif page.locator('#wa').count():
-                page.fill('#wa', 'zzz'); page.click('#wk'); page.click('#nx')
-            elif page.locator('#dt').count():
-                page.fill('#dt', 'zzz'); page.click('#dv'); page.click('#dn')
-            else:
-                page.click('#nx')
-        attendu('la session du jour ne se termine pas', page.locator('#bh').count() == 1 and page.evaluate('S.ses===today()'))
-        attendu('la barre d’onglets ne revient pas', page.is_visible('nav'))
-        page.click('#bh'); page.wait_for_timeout(100)
-        page.click('#wo'); page.wait_for_timeout(150)
+        page.click('.aff[data-x=m]'); page.wait_for_timeout(150)
+        attendu('mot du jour : la barre d’onglets reste affichée', not page.is_visible('nav'))
         mot = page.evaluate('S.wotd.w')
         for c in mot:
             page.keyboard.press(c)
         page.keyboard.press('Enter'); page.wait_for_timeout(2200)
         if not page.evaluate('wotdWon(S.wotd)'):
             problemes.append('mot du jour : le bon mot n’est pas reconnu')
+        page.click('#wb'); page.wait_for_timeout(100)
+        attendu('mot du jour : Retour doit ramener aux affiches, avec les onglets', page.locator('.hub').count() == 1 and page.is_visible('nav'))
+        attendu('mot du jour : l’affiche n’annonce pas le mot suivant', 'mot suivant' in page.inner_text('.aff[data-x=m]'))
+        page.click('.aff[data-x=m]'); page.wait_for_timeout(100)
+        attendu('mot du jour : l’affiche doit lancer un nouveau mot', page.evaluate('S.wotd.w') != mot and page.locator('.kb').count() == 1)
         if captures:
             page.screenshot(path='/tmp/promemoria-motdujour.png')
         stats = page.evaluate('({mots:allWords().length,motsJeu:wotdList().length,essais:wotdOk().size})')

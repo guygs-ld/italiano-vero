@@ -1,5 +1,5 @@
 // Sauvegarde de la progression : télécharger un fichier, ou restaurer un fichier téléchargé avant.
-// Le fichier contient les favoris, la révision espacée, le mot du jour, la session du jour et le thème.
+// Le fichier contient les favoris, la révision espacée, le mot du jour et le thème.
 
 function backupSummary(d){
  const nf=d.fav.w.length,nr=Object.keys(d.srs).length;

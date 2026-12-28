@@ -1,4 +1,4 @@
-/* Exercices : affiches de l’onglet S’entraîner et d’Aujourd’hui, puis un décor par exercice.
+/* Exercices : affiches de l’onglet S’entraîner, puis un décor par exercice.
    Registre voulu : sobre et adulte. Couleurs sourdes, aplats, filets fins, angles discrets, mouvements courts sans rebond.
    Le décor est choisi par data-x (sur <body> pendant un exercice, sur chaque affiche sinon) :
    --top fond coloré · --on texte sur ce fond · --pg fond de page · --gb/--gt bouton principal. */
@@ -9,7 +9,6 @@
 [data-x=v]{--top:#5e3f2b;--on:#f4ecdb;--pg:#5e3f2b;--gb:#f4ecdb;--gt:#3a2418}
 [data-x=d]{--top:#24394b;--on:#f4ecdb;--pg:#24394b;--gb:#f4ecdb;--gt:#24394b}
 [data-x=r]{--top:#dcc0b3;--on:#33282a;--pg:#dcc0b3;--gb:#33282a;--gt:#f4ecdb}
-[data-x=s]{--top:#dba873;--on:#2b2f33;--gb:#2d3b2e;--gt:#f4ecdb}
 [data-x=m]{--top:#262d38;--on:#f4ecdb;--gb:#f4ecdb;--gt:#262d38}
 .aff[data-x=c]{--top:#7d3b2c}.aff[data-x=v]{--top:#cda24a;--on:#2b2f33}.aff[data-x=r]{--top:#d3b0a1}
 /* La nuit */
@@ -21,7 +20,6 @@
 [data-theme=dark] [data-x=d]{--top:#1a2a38;--pg:#1a2a38;--gt:#1a2a38}
 [data-theme=dark] [data-x=r]{--top:#4b383a;--on:#f4ecdb;--pg:#4b383a;--gb:#f4ecdb;--gt:#4b383a}
 [data-theme=dark] .aff[data-x=r]{--top:#6b4f4f}
-[data-theme=dark] [data-x=s]{--top:#8f6540;--on:#fbf5e8;--gb:#f4ecdb;--gt:#2b2f33}
 
 .art{display:block;width:100%;font-family:var(--disp)}
 .go.big{min-height:50px;padding:0 24px;border-radius:var(--rx);font-size:1rem}
@@ -32,30 +30,14 @@
 /* ---------- Affiches (S’entraîner) ---------- */
 .hub{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .aff{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--top);color:var(--on);text-align:left;cursor:pointer;transition:opacity .12s}
-.aff:first-child{grid-column:1/-1}
-.aff .art{height:clamp(106px,14.4svh,176px)}
+.aff .art{height:clamp(106px,16.2svh,176px)}
 .aff[data-x=v] .art,.aff[data-x=r] .art{padding-top:10px}
 .aff[data-x=d] .art{overflow:visible}
-.aff:first-child .art{height:clamp(130px,19svh,210px)}
 .at{display:block;padding:12px 14px 14px;background:var(--top);position:relative}
 .at strong{display:block;font:400 1.3rem/1.15 var(--disp)}
-.aff:first-child .at strong{font-size:1.7rem}
 .at span{display:block;margin-top:3px;font-size:.86rem;line-height:1.3;opacity:.9}
 @media (hover:hover){.aff .art{transition:transform .5s ease}.aff:hover .art{transform:scale(1.025)}}
 .aff:active{opacity:.88}
-
-/* ---------- Affiches (Aujourd’hui) ---------- */
-.poster{border-radius:12px;overflow:hidden;background:var(--top);color:var(--on);margin-bottom:12px}
-.pt{padding:20px 20px 4px}
-.poster h2{margin:0 0 6px;font:400 1.85rem/1.1 var(--disp);letter-spacing:0}
-.poster p{margin:0 0 16px;font-size:.98rem;line-height:1.45;max-width:46ch}
-.poster .fait{display:flex;align-items:center;gap:6px;font-weight:600}
-.poster .row{margin:0}
-.poster .row .ghost{background:none;border-color:currentColor;color:inherit;padding:0 18px;border-radius:var(--rx)}
-.poster .art{max-height:230px}.poster[data-x=m] .art{max-height:96px}
-.poster[data-x=s] .art{margin-top:-26px}
-.poster[data-x=s] .pt{position:relative;z-index:1}
-.poster .wg.small{padding:12px 20px 20px;margin:0}
 
 /* ---------- Cadre d’un exercice ---------- */
 body[data-x]{background:var(--pg);overflow-x:clip;margin-top:calc(-1*env(safe-area-inset-top,0px))}
@@ -72,9 +54,6 @@ body[data-x] #view{display:flex;flex-direction:column;min-height:100vh;min-heigh
 .xb:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 [data-x] .stage :focus-visible{outline-color:currentColor}
 .xt{margin:0;font:600 1rem/1.2 var(--sans);letter-spacing:0;flex:1;min-width:0}
-.xp{display:flex;gap:4px;margin:4px 0 8px}
-.xp i{flex:1;height:2px;background:color-mix(in srgb,currentColor 28%,transparent);transition:background .3s}
-.xp i.f,.xp i.c{background:currentColor}.xp i.c{opacity:.65}
 .big:not(.go){margin:10px 0 6px;font:400 2.05rem/1.1 var(--disp)}
 .xdef,.xnote{margin:0 0 16px;font-size:.96rem;line-height:1.45}
 .xnote{margin:12px 0 0;text-align:center}
@@ -288,6 +267,7 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 .rs .it{color:var(--it);font-weight:600}
 .rs .kw{font-size:.86rem}
 
-@media (min-width:600px){.hub{grid-template-columns:repeat(4,1fr)}.themes{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:600px){.hub{grid-template-columns:repeat(3,1fr)}.themes{grid-template-columns:repeat(4,1fr)}}
 @media (max-height:700px){.qz{min-height:150px;padding-bottom:22px}[data-x=c] .lg{min-height:52px}}
+@media (max-width:374px){.at span{font-size:.8rem}}
 @media (max-width:350px){.hp{width:100px;height:100px}.radio{gap:12px;padding:14px}.at strong{font-size:1.12rem}}

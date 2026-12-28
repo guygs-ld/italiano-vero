@@ -1,15 +1,14 @@
 // Cadre commun des exercices : chaque exercice a son décor (attribut data-x sur <body>, couleurs dans css/exercices.css).
 //   q : le portique (questions)    c : la façade, puis le tableau (conjugaison)    v : les cartes (vocabulaire)
 //   d : la radio (dictée)          r : la correspondance (rédaction)
-// Les vues ci-dessous servent à la fois à l’onglet S’entraîner et à la session du jour.
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
 function exo(x){if(x)document.body.dataset.x=x;else delete document.body.dataset.x;themeBar()}
 
-// Page d’exercice. o : {title, right, prog, back, stage (zone colorée), body (suite)}
+// Page d’exercice. o : {title, right, back, stage (zone colorée), body (suite)}
 function exoPage(x,o){
  exo(x);
- V.innerHTML=`<div class="stage"><div class="xbar"><button class="xb" id="${o.prog?'sq':'bq'}" aria-label="${o.prog?'Quitter la session':'Retour'}">${ic(o.prog?'x':'left')}</button><h2 class="xt">${o.title}</h2>${o.right||''}</div>${o.prog||''}${o.stage||''}</div><div class="xbody">${o.body||''}</div>`;
+ V.innerHTML=`<div class="stage"><div class="xbar"><button class="xb" id="bq" aria-label="Retour">${ic('left')}</button><h2 class="xt">${o.title}</h2>${o.right||''}</div>${o.stage||''}</div><div class="xbody">${o.body||''}</div>`;
  V.querySelector('.xb').onclick=o.back;scrollTo(0,0);
 }
 
@@ -40,7 +39,7 @@ function qPrompt(s,titre){
  const m=s.match(/^(.*\S)\s*\(([^()]+)\)\s*$/),t=m?m[1]:s;
  return `<p class="q">${t.replace('___',gap)}</p>${m?`<p class="qhint">${m[2].split(', ').map(x=>`<span>${x}</span>`).join('')}</p>`:''}`;
 }
-// q : {q, o, a | t, ans ; e, x} · o : {title, prog, back, write, idx, next, nextLabel}
+// q : {q, o, a | t, ans ; e, x} · o : {title, back, write, idx, next}
 function questionView(q,o){
  const w=o.write,ans=q.ans||q.o[q.a],idx=o.idx||sh([0,1,2]);
  exoPage('q',{...o,stage:`<div class="qz">${qPrompt(q.q,o.title)}</div>`,
@@ -50,7 +49,7 @@ function questionView(q,o){
  const fin=(good,note='')=>{
   gp.textContent=ans;gp.className='gap '+(good?'ok':'ko');
   $('#fb').innerHTML=verdict(good,`<p>${good?note:`La réponse était <b lang="it">${ans}</b>. `}${nb(q.e)}</p><p class="x" lang="it">${phrase(q.x)}</p>`);
-  V.querySelector('.xbody').insertAdjacentHTML('beforeend',act('nx',o.nextLabel||'Question suivante'));
+  V.querySelector('.xbody').insertAdjacentHTML('beforeend',act('nx','Question suivante'));
   $('#nx').onclick=o.next;$('#nx').focus({preventScroll:true});montre();
  };
  if(w){
@@ -83,7 +82,7 @@ function dessinsCharge(){
 // ---------- Carte de vocabulaire ----------
 const carteCoin=w=>`<span class="cc">${ic(IC[w[3]]||'layers')}${WC[w[3]].n}</span>`;
 const carteDos=(w,d='')=>`${dessin(d)}<span class="w" lang="it">${barre(w[0])}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class="tr">${w[1]}</span>${w[2]?`<span class="ph"><span lang="it">${nb(w[2])}</span>${TR[w[0]]?`<small>${nb(TR[w[0]])}</small>`:''}</span>`:''}`;
-// o : {title, right, prog, back, ctrl, itf (italien → français), note, focus, empty (libellé sans réponse), onEmpty, ok(w), ko(w) → message, next, nextLabel}
+// o : {title, right, back, ctrl, itf (italien → français), note, focus, empty (libellé sans réponse), onEmpty, ok(w), ko(w) → message, next}
 function carteView(w,o){
  // Le dessin est au recto dans les deux sens : il aide à découvrir un mot italien encore inconnu.
  const front=o.itf?w[0]:w[1],back=o.itf?w[1]:w[0],d=dessinTire(w[0]);dessinsCharge();
@@ -103,7 +102,7 @@ function carteView(w,o){
   done=true;an.disabled=true;const ok=!!an.value.trim()&&same(an.value,back),msg=ok?o.ok(w):o.ko(w);
   an.classList.add(ok?'ok':'ko');flip(true);
   $('#fb').innerHTML=verdict(ok,`<p>${ok?'':`La réponse était <b>${back}</b>. `}${msg}</p>`);
-  ck.textContent=o.nextLabel||'Carte suivante';ck.focus({preventScroll:true});montre();
+  ck.textContent='Carte suivante';ck.focus({preventScroll:true});montre();
  };
  ck.onclick=go;an.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
  if(o.focus)an.focus({preventScroll:true});

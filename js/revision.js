@@ -15,9 +15,6 @@ function srsDue(){
  return Object.keys(S.srs).filter(k=>S.srs[k].d<=t&&wordByKey(k))
   .sort((a,b)=>S.srs[a].d.localeCompare(S.srs[b].d)||S.srs[a].s-S.srs[b].s);
 }
-const srsDueOn=d=>Object.keys(S.srs).filter(k=>S.srs[k].d<=d&&wordByKey(k)).length;
-// Mots jamais vus en révision, au hasard.
-const srsNew=n=>sh(allWords().filter(x=>!S.srs[x[0]]&&x[2])).slice(0,n);
 
 // Réponse juste : le mot passe à l’étape suivante. Renvoie le nombre de jours avant la prochaine révision.
 function srsOk(k){
@@ -26,8 +23,6 @@ function srsOk(k){
 }
 // Réponse fausse : retour à l’étape 0, à revoir aujourd’hui.
 function srsKo(k){S.srs[k]={s:0,d:today()};save()}
-// Mot découvert (session du jour) : il revient demain.
-function srsLearn(k){if(!S.srs[k]){S.srs[k]={s:1,d:addDays(today(),1)};save()}}
 const srsQuand=j=>j<=0?"À revoir aujourd’hui.":j===1?"Prochaine révision demain.":`Prochaine révision dans ${j} jours.`;
 
 // Ancienne liste « mots à revoir » : ses mots passent dans la révision, à revoir aujourd’hui.

@@ -1,4 +1,4 @@
-// Dictée (S’entraîner > Dictée, et dernière étape de la session du jour) :
+// Dictée (S’entraîner > Dictée) :
 // écouter une phrase italienne, l’écrire, puis comparer mot à mot.
 // Vert : mot juste · jaune : seul l’accent manque · rouge : mot manquant ou faux.
 
@@ -39,11 +39,11 @@ function dCompare(expected,typed){
 }
 
 // Affiche une dictée. La radio sert de bouton d’écoute ; le petit bouton à droite lit plus lentement.
-// o : {title, prog, back, ctrl (cadran de réglage), nextLabel, onNext}
+// o : {title, back, ctrl (cadran de réglage), onNext}
 function dicteeView(item,o){
  if(!canSay){exoPage('d',{...o,stage:'<p class="big">Pas de voix ici</p><p class="xdef">La lecture audio n’est pas disponible sur cet appareil : la dictée ne peut pas fonctionner.</p>'});return}
  exoPage('d',{...o,stage:`<div class="radio"><button class="hp" id="dp" aria-label="Écouter la phrase"><span class="hpi">${ic('play')}</span></button>
-   <div class="reglages"><div class="cadran">${o.ctrl||'<span class="fm">Écoute bien</span>'}</div><button class="lent" id="ds"><span class="bouton"></span>Plus lentement</button></div></div>
+   <div class="reglages"><div class="cadran">${o.ctrl}</div><button class="lent" id="ds"><span class="bouton"></span>Plus lentement</button></div></div>
   <div class="papier"><textarea class="ta dt" id="dt" rows="3" placeholder="Écris ce que tu entends…" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta dictée"></textarea></div>
   <div class="acc" role="group" aria-label="Lettres accentuées">${['à','è','é','ì','ò','ù'].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
   <div id="dr"></div>${ART.mer}`,body:act('dv','Vérifier')});
@@ -57,7 +57,7 @@ function dicteeView(item,o){
   $('#dr').innerHTML=verdict(c.ok,`<p class="dw" lang="it">${c.res.map(r=>`<span class="${r.k}">${esc(r.w)}</span>`).join(' ')}</p>
    ${c.extra.length?`<p>En trop : ${c.extra.map(x=>`<span class="dx">${esc(x)}</span>`).join(' ')}</p>`:''}<p>${nb(esc(item.fr))}</p>
    ${c.ok?'':'<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>'}`,c.res.filter(r=>r.k!=='ko').length>=c.res.length/2);
-  $('#dv').parentNode.outerHTML=act('dn',o.nextLabel||'Phrase suivante');
+  $('#dv').parentNode.outerHTML=act('dn','Phrase suivante');
   $('#dn').onclick=()=>o.onNext(c.ok);$('#dn').focus({preventScroll:true});montre();
  };
 }

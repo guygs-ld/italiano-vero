@@ -7,7 +7,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | La page : en-tête, 4 onglets (Aujourd'hui, Grammaire, Vocabulaire, S'entraîner), numéro de version |
+| `index.html` | La page : en-tête, 3 onglets (S'entraîner, Grammaire, Vocabulaire), numéro de version |
 | `css/style.css` | Mise en forme générale (thème clair et sombre) |
 | `css/exercices.css` | Affiches et décors des exercices |
 | `fonts/gloock.woff2` | Police des titres d'exercices (Gloock, licence OFL jointe) |
@@ -23,7 +23,6 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/revision.js` | Révision espacée des mots |
 | `js/dictee.js` | Dictée |
 | `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |
-| `js/session.js` | Onglet Aujourd'hui et session du jour |
 | `js/sauvegarde.js` | Télécharger et restaurer la progression |
 | `js/demarrage.js` | Lance l'appli (chargé en dernier) |
 | `js/donnees/*.js` | Contenu seul : questions, vocabulaire (une ligne par mot), conjugaisons, fiches de grammaire, textes de rédaction |
@@ -47,14 +46,13 @@ Un nouveau fichier s'ajoute seulement dans `index.html` ; `outils/version.py` lu
 
 ## Fonctions
 
-- **Aujourd'hui** : session du jour (mots à réviser, 4 mots nouveaux, 3 questions de grammaire, une dictée) et mot du jour.
 - **Révision espacée** : un mot réussi revient après 1, 3, 7, 21, 60 puis 120 jours ; un mot raté revient le jour même.
-  Les cartes de vocabulaire et la session du jour l'alimentent ; « À réviser aujourd'hui » dans les cartes.
+  Les cartes de vocabulaire l'alimentent ; choisir « À réviser aujourd'hui » dans les cartes.
 - **Dictée** : écouter une phrase (vitesse normale ou lente), l'écrire, correction mot à mot (vert juste, jaune accent, rouge faux).
 - **Mot du jour** : un mot de 5 lettres tiré du vocabulaire ; pour l'instant sans limite (« Mot suivant » après chaque partie, réglage `WOTD_ILLIMITE` dans `js/motdujour.js`) ; vert, jaune, gris ; les lettres vertes restent en place.
 - Mot du jour : seuls les mots de 5 lettres du vocabulaire sont acceptés comme essais ; barre d'onglets masquée pendant le jeu ; retour haptique (vibration sur Android, iPhone sous iOS 18 ou plus).
 - **Sauvegarde** (bouton en haut à gauche) : télécharger un fichier de sauvegarde et le restaurer plus tard.
-- Grammaire (fiches, verbes irréguliers), vocabulaire (favoris ⭐, recherche), S'entraîner (questions, conjugaison, cartes, dictée, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
+- Grammaire (fiches, verbes irréguliers), vocabulaire (favoris ⭐, recherche), S'entraîner (mot du jour, questions, conjugaison, cartes, dictée, rédaction FR → IT), écoute 🔊 (synthèse vocale du navigateur).
 
 ## Installer sur le téléphone
 
