@@ -3,7 +3,7 @@
 //   d : la radio (dictée)          r : la correspondance (rédaction)
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
-function exo(x){if(x)document.body.dataset.x=x;else delete document.body.dataset.x;themeBar();cale()}
+function exo(x){if(x){document.body.dataset.x=x;V.classList.remove('enter')}else delete document.body.dataset.x;themeBar();cale()}
 // Cartes sur téléphone : tout tient dans la fenêtre, sans défilement (css/exercices.css). Quand le clavier s’ouvre,
 // l’écran prend la hauteur restante : la carte et le champ restent visibles au-dessus du clavier.
 function cale(){
@@ -32,6 +32,8 @@ const barre=s=>s.replace(/\//g,'<span class="sl">/</span>');
 const phrase=t=>{const s=nb(t),i=s.lastIndexOf(' ');return `${s.slice(0,i+1)}<span class="nw">${s.slice(i+1)} ${spk(t)}</span>`};
 // Fait défiler juste ce qu’il faut pour que le résultat soit visible au-dessus du bouton du bas.
 const montre=()=>{const v=V.querySelector('.vd');if(v)v.scrollIntoView({block:'nearest',behavior:'smooth'})};
+// Place le curseur dans le champ, sauf au doigt : le clavier du téléphone s’ouvrirait tout seul et masquerait la question.
+const curseur=e=>{if(!coarse)e.focus({preventScroll:true})};
 const act=(id,label,attr='')=>`<div class="act"><button class="go big" id="${id}"${attr}>${label}</button></div>`;
 
 // ---------- Question de grammaire ----------
@@ -63,7 +65,7 @@ function questionView(q,o){
   const wa=$('#wa'),go=()=>{const v=wa.value.trim();if(!v||wa.disabled)return;wa.disabled=true;$('#wk').disabled=true;const good=norm(v)===norm(ans);wa.classList.add(good?'ok':'ko');fin(good,v.toLowerCase()!==ans.toLowerCase()?`Écriture exacte : <b lang="it">${ans}</b>. `:'')};
   // Ce qu’on tape s’écrit en direct dans la phrase.
   wa.oninput=()=>{gp.textContent=wa.value.trim();gp.classList.toggle('live',!!wa.value.trim())};
-  wa.focus();$('#wk').onclick=go;wa.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+  curseur(wa);$('#wk').onclick=go;wa.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
  }else V.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
   const k=+b.dataset.k;
   V.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const i=+x.dataset.k;x.classList.add(i===q.a?'ok':i===k?'ko':'off')});fin(k===q.a)});
@@ -112,5 +114,5 @@ function carteView(w,o){
   ck.textContent='Carte suivante';ck.focus({preventScroll:true});montre();
  };
  ck.onclick=go;an.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
- if(o.focus)an.focus({preventScroll:true});
+ if(o.focus)curseur(an);
 }

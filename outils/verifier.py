@@ -219,6 +219,27 @@ if sync_playwright:
         attendu('mot du jour : l’affiche doit lancer un nouveau mot', page.evaluate('S.wotd.w') != mot and page.locator('.kb').count() == 1)
         if captures:
             page.screenshot(path='/tmp/promemoria-motdujour.png')
+        # ---- Au doigt : le clavier ne s’ouvre jamais tout seul, et la question à écrire reste visible au-dessus de lui ----
+        tel = nav.new_context(viewport={'width': 360, 'height': 640}, has_touch=True, is_mobile=True).new_page()
+        tel.on('pageerror', lambda e: erreurs.append(str(e)))
+        tel.goto((racine / 'index.html').as_uri())
+        attendu('écran tactile non simulé', tel.evaluate('coarse'))
+        ouvert = "document.activeElement.matches('input,textarea')"
+        def sans_clavier(quoi):
+            tel.wait_for_timeout(80)
+            attendu(f'{quoi} : le clavier s’ouvre tout seul', not tel.evaluate(ouvert))
+        tel.evaluate("selectTab('quiz');QS='v';words()"); sans_clavier('cartes')
+        for _ in range(2):
+            tel.tap('#an'); tel.keyboard.type('zz'); tel.keyboard.press('Enter'); sans_clavier('cartes, résultat')
+            tel.tap('#ck'); sans_clavier('cartes, carte suivante')
+        tel.evaluate("QS='q';QM='write';cat='mix';startQuiz()"); sans_clavier('questions')
+        for _ in range(2):
+            attendu('questions : le clavier masquerait le champ', tel.evaluate("document.querySelector('.ig').getBoundingClientRect().bottom") <= 340)
+            tel.tap('#wa'); tel.keyboard.type('zz'); tel.keyboard.press('Enter'); sans_clavier('questions, résultat')
+            tel.tap('#nx'); sans_clavier('questions, question suivante')
+        for ecran in ["QS='c';CT='all';conj()", "QS='d';dictee()", "QS='r';RS.i=null;rMenu()"]:
+            tel.evaluate(ecran); sans_clavier(ecran)
+        tel.close()
         stats = page.evaluate('({mots:allWords().length,motsJeu:wotdList().length,essais:wotdOk().size})')
         print(f'Appli : {stats["mots"]} mots chargés, {stats["motsJeu"]} mots possibles pour le mot du jour')
         problemes += [f'erreur JavaScript : {e}' for e in erreurs]

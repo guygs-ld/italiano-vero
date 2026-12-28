@@ -92,7 +92,7 @@ function conj(){
   body:`<p class="consigne">Écris les trois formes qui manquent.</p>
   <div class="tab">${PIT.map((p,i)=>`<div class="lg${hid.includes(i)?' trou':''}"><span class="pr"><b lang="it">${p}</b><span>${PFR[i]}</span></span><div class="cjc">${hid.includes(i)?`<input class="in" data-i="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${p} (${PFR[i]})">`:forme(v,t,i)}</div></div>`).join('')}</div>
   <div id="fb"></div><details class="aide"><summary>Comment se forme ce temps&nbsp;?</summary>${(e=>e.length>1?`<ol>${e.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<p>${e[0]}</p>`)(formation(v,t))}</details>${act('cv','Vérifier')}`});
- const ins=[...V.querySelectorAll('input[data-i]')];if(!coarse)ins[0].focus({preventScroll:true});let done=false;
+ const ins=[...V.querySelectorAll('input[data-i]')];curseur(ins[0]);let done=false;
  const go=()=>{
   if(done){conj();return}
   if(ins.every(x=>!x.value.trim())){ins[0].focus();return}
