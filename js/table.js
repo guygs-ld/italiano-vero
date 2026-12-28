@@ -3,18 +3,30 @@
 //   stylo : écrit « ciao » sur l’étiquette du carnet              ·   carnet : s’ouvre sur un proverbe, se referme au clic suivant
 // Mouvements calmes, sans rebond. Un objet déjà en mouvement ignore le clic. Rien n’est enregistré : la table est neuve à chaque carte.
 
-// [proverbe, sens en français], une barre par ligne
+// [proverbe, son équivalent en français (ou son sens, s’il n’y en a pas)], une barre par ligne : 3 lignes au plus de chaque côté
 const PROVERBES=[
- ['Chi va piano|va sano|e va lontano.','Qui va doucement|va sûrement et loin.'],
- ['Chi dorme|non piglia|pesci.','Qui dort n’attrape|pas de poissons.'],
- ['Il mattino|ha l’oro|in bocca.','L’avenir est à ceux|qui se lèvent tôt.'],
+ ['Chi va piano|va sano|e va lontano.','Qui va lentement|va sûrement.'],
+ ['Chi dorme|non piglia|pesci.','Qui dort n’attrape|pas de poisson.'],
+ ['Il mattino|ha l’oro|in bocca.','L’avenir appartient|à ceux qui|se lèvent tôt.'],
  ['Tutte le strade|portano|a Roma.','Tous les chemins|mènent à Rome.'],
  ['Meglio tardi|che mai.','Mieux vaut tard|que jamais.'],
  ['L’appetito vien|mangiando.','L’appétit vient|en mangeant.'],
- ['Non c’è rosa|senza spine.','Pas de rose|sans épines.'],
+ ['Non c’è rosa|senza spine.','Il n’y a pas de rose|sans épines.'],
  ['Can che abbaia|non morde.','Chien qui aboie|ne mord pas.'],
  ['Chi trova un|amico trova|un tesoro.','Qui trouve un ami|trouve un trésor.'],
- ['Sbagliando|s’impara.','C’est en se trompant|qu’on apprend.']];
+ ['Sbagliando|s’impara.','C’est en se trompant|qu’on apprend.'],
+ ['L’abito|non fa|il monaco.','L’habit ne fait pas|le moine.'],
+ ['Chi tace|acconsente.','Qui ne dit mot|consent.'],
+ ['Non è tutto oro|quel che|luccica.','Tout ce qui brille|n’est pas or.'],
+ ['Chi semina|vento raccoglie|tempesta.','Qui sème le vent|récolte la tempête.'],
+ ['A caval donato|non si guarda|in bocca.','À cheval donné,|on ne regarde pas|les dents.'],
+ ['Lontano dagli|occhi, lontano|dal cuore.','Loin des yeux,|loin du cœur.'],
+ ['Ride bene|chi ride|ultimo.','Rira bien|qui rira le dernier.'],
+ ['Una rondine|non fa|primavera.','Une hirondelle|ne fait pas|le printemps.'],
+ ['Chi non risica|non rosica.','Qui ne risque rien|n’a rien.'],
+ ['L’unione|fa la forza.','L’union|fait la force.'],
+ ['Volere|è potere.','Quand on veut,|on peut.'],
+ ['Tra il dire e|il fare c’è di|mezzo il mare.','Entre le dire|et le faire,|il y a un monde.']];
 let PROV=[];
 
 const calme=matchMedia('(prefers-reduced-motion:reduce)');
@@ -72,14 +84,18 @@ const GESTES={
   const ouvre=!o.dataset.on;
   if(ouvre){
    if(!PROV.length)PROV=sh(PROVERBES);
-   const [it,fr]=PROV.pop().map(s=>s.split('|')),h=it.length*17;
-   o.querySelector('.page').innerHTML=it.map((l,i)=>`<text lang="it" x="4" y="${-8-h/2+i*17+8}" font-size="13.500" font-family="Gloock,Georgia,serif">${l}</text>`).join('')+fr.map((l,i)=>`<text x="4" y="${h/2+12+i*13}" font-size="10.300" fill="#7d3b2c" font-family="Inter,system-ui,sans-serif">${l}</text>`).join('');
+   ecritProverbe(o.querySelector('.page'),PROV.pop());
   }
   o.dataset.on=ouvre?1:'';
   if(ouvre)o.scrollIntoView({block:'nearest',behavior:calme.matches?'auto':'smooth'});   // petit écran : le proverbe doit être visible
   await livre(o,ouvre);
  }
 };
+// Écrit un proverbe sur la page, en un bloc centré entre les deux filets.
+function ecritProverbe(page,p){
+ const [it,fr]=p.map(s=>s.split('|')),h=it.length*17,y=2.5-(h+6+fr.length*13)/2;
+ page.innerHTML=it.map((l,i)=>`<text lang="it" x="4" y="${y+13+i*17}" font-size="13.500" font-family="Gloock,Georgia,serif">${l}</text>`).join('')+fr.map((l,i)=>`<text x="4" y="${y+h+15.5+i*13}" font-size="10.300" fill="#7d3b2c" font-family="Inter,system-ui,sans-serif">${l}</text>`).join('');
+}
 // Ouvre ou referme le carnet : l’élastique, la couverture, puis un premier feuillet qui la suit.
 async function livre(o,ouvre){
  const q=s=>o.querySelector(s),plat=q('.plat'),feuillet=q('.feuillet'),titre=q('.titre'),elas=q('.elas'),FIN=1.76;

@@ -12,6 +12,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
   Seuls les mots qui s’emploient au pluriel en italien (gli occhiali, le forbici, i soldi, i pantaloni…) gardent
   l’article pluriel : ils s’affichent alors dans la colonne « Pluriel ».
 - Noms des sections de grammaire en italien.
+- Français de Belgique pour l’heure : « dix heures moins quart », pas « moins le quart ». Proverbes : l’équivalent français attesté, pas un mot à mot.
 - Ponctuation : pas d’espace avant `! ? : ;` en italien (« Dove abiti? »), une espace en français (« Où habites-tu ? »).
 - Un QCM n’a qu’une seule bonne réponse : pas de proposition fausse qui serait juste dans une autre lecture (« siamo a casa / in casa »).
 - Trois onglets : S’entraîner (le premier, affiché à l’ouverture), Grammaire, Vocabulaire. L’onglet Aujourd’hui et sa session du jour

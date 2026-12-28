@@ -137,8 +137,10 @@ if sync_playwright:
         attendu('la place a changé la réponse en cours', page.input_value('#wa') == 'zz' and page.locator('.vd').count() == 0)
         page.evaluate('ask()')
         attendu('les lanternes doivent rester allumées à la question suivante', page.evaluate("document.querySelector('.feu').getAttribute('opacity')") == '1')
-        attendu('heure en toutes lettres incorrecte', page.evaluate("[heure(780),heure(570),heure(645),heure(0),heure(1435)].map(h=>h.join(' ')).join('|')")
-                == 'È l’una. Il est une heure.|Sono le nove e mezza. Il est neuf heures et demie.|Sono le undici meno un quarto. Il est onze heures moins le quart.|Sono le dodici. Il est minuit.|Sono le dodici meno cinque. Il est minuit moins cinq.')
+        attendu('heure en toutes lettres incorrecte', page.evaluate("[780,570,645,0,1435].map(m=>heures(m)[0].join(' ')).join('|')")
+                == 'È l’una. Il est une heure.|Sono le nove e mezza. Il est neuf heures et demie.|Sono le undici meno un quarto. Il est onze heures moins quart.|È mezzanotte. Il est minuit.|Sono le dodici meno cinque. Il est minuit moins cinq.')
+        for souci in page.evaluate("""(()=>{const r=[];for(let m=0;m<1440;m+=5){const h=heures(m);if(new Set(h.map(x=>x[0])).size<h.length||h.some(x=>/undefined|NaN|moins le quart/.test(x.join())))r.push(m+' '+h.join(' '))}return r})()"""):
+            problemes.append(f'heure en toutes lettres : {souci}')
         for larg, haut in [(320, 568), (360, 640), (375, 547), (390, 844), (1180, 800)]:
             page.set_viewport_size({'width': larg, 'height': haut})
             for fmt in ['qcm', 'write']:
@@ -200,6 +202,9 @@ if sync_playwright:
             if objet != 'cafe':
                 page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=9000)
             attendu(f'« {objet} » ne s’anime pas', page.evaluate(f"(()=>{{const o=document.querySelector('[data-o={objet}]'),getAnimations=document.getAnimations;return !!({effet})}})()"))
+        # Chaque proverbe tient sur la page du carnet, entre les deux filets.
+        for souci in page.evaluate("""(()=>{const g=document.querySelector('[data-o=carnet] .page');return PROVERBES.filter(p=>{ecritProverbe(g,p);const b=g.getBBox();return p.length!==2||b.width>104||b.y<-59||b.y+b.height>64}).map(p=>p[0])})()"""):
+            problemes.append(f'proverbe trop grand pour le carnet : {souci}')
         attendu('la table a changé la carte ou la réponse', page.evaluate("[document.querySelector('#an').value,document.querySelectorAll('.flip.on').length].join()") == 'zz,0')
         page.evaluate("words()")
         for bon in [True, False]:

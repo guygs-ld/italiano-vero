@@ -64,14 +64,40 @@ addEventListener('resize',placeCale);
 // ---------- L’heure ----------
 const maintenant=()=>{const d=new Date();return d.getHours()*60+Math.round(d.getMinutes()/5)*5};
 function aiguilles(m){const g=V.querySelector('.place');g.querySelector('.hh').style.transform=`rotate(${m/2}deg)`;g.querySelector('.mm').style.transform=`rotate(${m*6}deg)`}
-// Heure en toutes lettres (minutes multiples de 5) : [italien, français]. Après la demie, on retranche à l’heure suivante.
-function heure(m){
- m=(m+1440)%1440;const mn=m%60,moins=mn>30,h=(Math.floor(m/60)+(moins?1:0))%24,k=h%12;
- const I=['dodici','una','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici'],F=['','une heure','deux heures','trois heures','quatre heures','cinq heures','six heures','sept heures','huit heures','neuf heures','dix heures','onze heures'];
- const i={0:'',5:' e cinque',10:' e dieci',15:' e un quarto',20:' e venti',25:' e venticinque',30:' e mezza',35:' meno venticinque',40:' meno venti',45:' meno un quarto',50:' meno dieci',55:' meno cinque'}[mn];
- const fr={0:'',5:' cinq',10:' dix',15:' et quart',20:' vingt',25:' vingt-cinq',30:k?' et demie':' et demi',35:' moins vingt-cinq',40:' moins vingt',45:' moins le quart',50:' moins dix',55:' moins cinq'}[mn];
- return [(k===1?'È l’una':'Sono le '+I[k])+i+'.','Il est '+(k?F[k]:h?'midi':'minuit')+fr+'.'];
+// Façons de dire l’heure m (minutes depuis minuit, multiples de 5) : [[italien, français], …], la plus courante d’abord.
+// Français de Belgique, comme Guy : « moins quart », pas « moins le quart ».
+const MIN={it:['','cinque','dieci','quindici','venti','venticinque','trenta','trentacinque','quaranta','quarantacinque','cinquanta','cinquantacinque'],
+ fr:['','cinq','dix','quinze','vingt','vingt-cinq','trente','trente-cinq','quarante','quarante-cinq','cinquante','cinquante-cinq']};
+const HIT=['dodici','una','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici'],HFR=['','une heure','deux heures','trois heures','quatre heures','cinq heures','six heures','sept heures','huit heures','neuf heures','dix heures','onze heures'];
+function heures(m){
+ m=(m+1440)%1440;
+ const mn=m%60,q=mn/5,h=Math.floor(m/60),s=(h+1)%24,r=[];
+ const it=h=>h%12===1?'È l’una':'Sono le '+HIT[h%12],fr=h=>h%12?HFR[h%12]:h?'midi':'minuit',mezzo=h=>h%12?'':h?'mezzogiorno':'mezzanotte';
+ const dis=(a,b)=>r.push([a+'.','Il est '+b+'.']);
+ if(!mn){
+  if(mezzo(h))dis('È '+mezzo(h),fr(h));
+  dis(it(h),fr(h));dis(mezzo(h)?`È ${mezzo(h)} in punto`:it(h)+' in punto',fr(h)+' pile');
+  if(!mezzo(h))dis(it(h)+(h<4?' di notte':h<12?' di mattina':h<18?' del pomeriggio':' di sera'),fr(h)+(h<12?' du matin':h<18?' de l’après-midi':' du soir'));
+ }else if(mn<=30){
+  const a=mn===15?'un quarto':mn===30?'mezza':MIN.it[q],b=mn===15?' et quart':mn===30?(mezzo(h)?' et demi':' et demie'):' '+MIN.fr[q];
+  dis(`${it(h)} e ${a}`,fr(h)+b);
+  if(mezzo(h)&&mn<30)dis(`È ${mezzo(h)} e ${a}`,fr(h)+b);
+  if(mn===15||mn===30)dis(`${it(h)} e ${MIN.it[q]}`,`${fr(h)} ${MIN.fr[q]}`);
+  if(mn===5)dis(mezzo(h)?`È ${h?'mezzogiorno passato':'mezzanotte passata'}`:it(h)+(h%12===1?' passata':' passate'),fr(h)+(mezzo(h)?' passé':h%12===1?' passée':' passées'));
+ }else{
+  const d=12-q,a=mn===45?'un quarto':MIN.it[d],b=`${fr(s)} moins ${mn===45?'quart':MIN.fr[d]}`,verso=mezzo(s)?'a '+mezzo(s):s%12===1?'all’una':'alle '+HIT[s%12];
+  dis(`${it(s)} meno ${a}`,b);
+  if(mezzo(s))dis(`È ${mezzo(s)} meno ${a}`,b);
+  if(mn===45)dis(`Manca un quarto ${verso}`,b);
+  if(mn===50||mn===55)dis(`Mancano ${a} minuti ${verso}`,b);
+  if(mn===55)dis(mezzo(s)?`È quasi ${mezzo(s)}`:s%12===1?'È quasi l’una':'Sono quasi le '+HIT[s%12],'presque '+fr(s));
+  dis(`${it(h)} e ${MIN.it[q]}`,`${fr(h)} ${MIN.fr[q]}`);
+ }
+ return r;
 }
+// Une autre heure au hasard : les heures justes, les quarts et les demies reviennent plus souvent, pour varier les tournures.
+const auHasard=a=>a[Math.floor(Math.random()*a.length)];
+const autreHeure=()=>Math.floor(Math.random()*24)*60+auHasard([0,0,0,0,5,10,15,15,20,25,30,30,35,40,45,45,50,55,55]);
 
 // ---------- Gestes ----------
 Object.assign(GESTES,{
@@ -89,16 +115,17 @@ Object.assign(GESTES,{
  async campanile(o){
   const e=V.querySelector('.place .ens'),avant=PLACE.h??maintenant();
   // Premier toucher : l’heure qu’il est. Ensuite, une autre heure à chaque fois.
-  let m=avant;if(PLACE.vu)while(m%720===avant%720)m=5*Math.floor(Math.random()*288);
+  let m=avant;if(PLACE.vu)while(m%720===avant%720)m=autreHeure();
+  const l=heures(m),[it,fr]=PLACE.vu?auHasard(l):l[0];
   PLACE.vu=true;PLACE.h=m;
   joue(o.querySelector('.cloche'),[0,17,-15,13,-11,8,-5,2,0].map(a=>({transform:`rotate(${a}deg)`})),2300);
   o.querySelectorAll('.sons path').forEach((s,i)=>[0,1,2].forEach(k=>joue(s,[{opacity:0},{opacity:.8,offset:.3},{opacity:0}],620,{delay:120+k*560+(i>1?140:0)})));
   const tour=((m-avant)%720+720)%720;if(tour)await glisse(500+tour*1.7,k=>aiguilles(avant+tour*k));aiguilles(m);
-  const [it,fr]=heure(m),a=e.querySelector('.eit'),b=e.querySelector('.efr');a.textContent=it;b.textContent=fr;
+  const a=e.querySelector('.eit'),b=e.querySelector('.efr');a.textContent=it;b.textContent=fr;
   const w=Math.max(a.getComputedTextLength(),b.getComputedTextLength())+26;
   e.querySelector('.cadre').setAttribute('width',w);e.querySelector('.cadre').setAttribute('x',-8-w);e.querySelector('.filet').setAttribute('width',w-6);e.querySelector('.filet').setAttribute('x',-5-w);[a,b].forEach(t=>t.setAttribute('x',-8-w/2));
-  // Petit décor : l’enseigne grandit pour rester lisible, sans sortir de l’écran.
-  const s=o.getScreenCTM().a,k=Math.max(1,Math.min(1/s,(254+(innerWidth/s-390)/2)/(w+8)));e.setAttribute('transform',`scale(${k.toFixed(3)})`);
+  // Petit décor : l’enseigne grandit pour rester lisible ; phrase longue : elle rétrécit un peu. Elle ne sort jamais de l’écran.
+  const s=o.getScreenCTM().a,k=Math.min(Math.max(1,1/s),(256+(innerWidth/s-390)/2)/(w+8));e.setAttribute('transform',`scale(${k.toFixed(3)})`);
   await joue(e,[{opacity:0},{opacity:1}],260,{fill:'forwards'});
   await new Promise(ok=>setTimeout(ok,3600));
   await joue(e,[{opacity:1},{opacity:0}],320,{fill:'forwards'});
