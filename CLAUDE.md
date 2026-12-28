@@ -48,7 +48,7 @@ Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` e
 ## Univers visuel des exercices
 Registre voulu par Guy : **sobre et adulte, pas enfantin**. Couleurs sourdes, aplats, filets fins, angles discrets ; illustrations
 façon affiche de voyage ou planche botanique ; ni confettis, ni rebonds, ni boutons en relief, ni points d’exclamation dans les résultats.
-Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade (brique et enduit), v table de café (bois sombre ; Guy n’aimait pas les citrons),
+Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade au choix du temps, puis tableau (brique), v table de café (bois sombre ; Guy n’aimait pas les citrons),
 d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir (abricot), m mot du jour (ardoise).
 - `exoPage(x,{title,stage,body,back,prog})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
@@ -56,6 +56,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir 
 - Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
   laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). Le dessin est au recto **dans les deux
   sens** : Guy apprend, l’image l’aide à découvrir un mot inconnu. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
+- Conjugaison : la lisibilité d’abord (Guy trouvait les fenêtres illisibles). Une ligne par personne, trois formes à écrire, terminaison en gras,
+  police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.
 - Résultat : `verdict(ok,html,presque)` ; bouton du bas toujours au même endroit : `act(id,label)`.
 - Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement
   (sa barre oblique est trop fine : passer par `barre()` pour « stanco/a »).

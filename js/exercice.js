@@ -1,5 +1,5 @@
 // Cadre commun des exercices : chaque exercice a son décor (attribut data-x sur <body>, couleurs dans css/exercices.css).
-//   q : le portique (questions)    c : la façade (conjugaison)    v : les cartes (vocabulaire)
+//   q : le portique (questions)    c : la façade, puis le tableau (conjugaison)    v : les cartes (vocabulaire)
 //   d : la radio (dictée)          r : la correspondance (rédaction)
 // Les vues ci-dessous servent à la fois à l’onglet S’entraîner et à la session du jour.
 

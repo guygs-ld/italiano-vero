@@ -5,7 +5,7 @@
 @font-face{font-family:Gloock;src:url("../fonts/gloock.woff2") format("woff2");font-display:swap}
 :root{--disp:Gloock,"Iowan Old Style","Palatino Linotype",Georgia,serif;--iv:#f4ecdb;--encre:#2b2f33;--rx:10px}
 [data-x=q]{--top:#29483c;--on:#f4ecdb;--pg:var(--bg);--gb:#29483c;--gt:#f4ecdb}
-[data-x=c]{--top:#6b3226;--on:#f4ecdb;--pg:#e4cda8;--gb:#3f5546;--gt:#f4ecdb}
+[data-x=c]{--top:#6b3226;--on:#f4ecdb;--pg:#f1e6d2;--gb:#6b3226;--gt:#f4ecdb}
 [data-x=v]{--top:#5e3f2b;--on:#f4ecdb;--pg:#5e3f2b;--gb:#f4ecdb;--gt:#3a2418}
 [data-x=d]{--top:#24394b;--on:#f4ecdb;--pg:#24394b;--gb:#f4ecdb;--gt:#24394b}
 [data-x=r]{--top:#dcc0b3;--on:#33282a;--pg:#dcc0b3;--gb:#33282a;--gt:#f4ecdb}
@@ -14,7 +14,7 @@
 .aff[data-x=c]{--top:#7d3b2c}.aff[data-x=v]{--top:#cda24a;--on:#2b2f33}.aff[data-x=r]{--top:#d3b0a1}
 /* La nuit */
 [data-theme=dark] [data-x=q]{--top:#203a30;--gb:#f4ecdb;--gt:#203a30}
-[data-theme=dark] [data-x=c]{--top:#3f1e17;--pg:#5a4636;--gb:#f4ecdb;--gt:#3f1e17}
+[data-theme=dark] [data-x=c]{--top:#4a241b;--pg:#231c18;--gb:#f4ecdb;--gt:#3f1e17}
 [data-theme=dark] .aff[data-x=c]{--top:#5e2d22}
 [data-theme=dark] [data-x=v]{--top:#3c291c;--on:#f4ecdb;--pg:#3c291c;--gb:#f4ecdb;--gt:#3a2418;--nuit:rgba(20,14,10,.45)}
 [data-theme=dark] .aff[data-x=v]{--top:#7a5f28;--on:#f4ecdb}
@@ -151,40 +151,50 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 [data-x=q] .sc{border-radius:var(--rx)}[data-x=q] .sc .chip{padding:11px 10px;border-radius:7px;font-size:.94rem}
 
 /* ---------- Conjugaison : la façade ---------- */
-/* La zone du haut est la corniche : un bandeau et deux moulures. */
-[data-x=c] .stage{padding-bottom:8px;box-shadow:0 7px 0 var(--iv),0 9px 0 #a98d62,0 26px 22px -14px rgba(70,40,20,.28)}
-[data-theme=dark] [data-x=c] .stage{box-shadow:0 7px 0 #8b7358,0 9px 0 #3a2a1e}
-[data-x=c] .xbody{padding-top:34px}
-/* plaque de rue en marbre */
-.targa{position:relative;align-self:center;max-width:100%;margin-bottom:24px;padding:11px 34px 12px;border-radius:3px;background:#faf7f0;color:var(--encre);text-align:center;box-shadow:inset 0 0 0 3px #faf7f0,inset 0 0 0 4px #8d8878,0 2px 5px rgba(60,35,15,.25)}
-.targa::before,.targa::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#9a9688}
-.targa::before{left:14px}.targa::after{right:14px}
-.targa strong{display:block;font:400 1.7rem/1.2 var(--disp)}
-.targa span{display:block;font-size:.95rem;color:#5b5a52}
-.targa .spk{color:#5b5a52;padding:4px}.targa .spk svg.i{width:19px;height:19px}
-.wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:26px 18px;padding:0 4px 22px}
-.wins.four{grid-template-rows:auto;grid-auto-flow:row;padding-bottom:26px}
-.win{position:relative;display:grid;grid-template-columns:13px minmax(0,1fr) 13px;gap:3px;height:100%}
-.win::after{content:"";position:absolute;left:-3px;right:-3px;top:100%;height:5px;background:var(--iv);box-shadow:0 2px 0 #a98d62}
-.vol{height:100%;background:repeating-linear-gradient(#3f5546 0 4px,#32453a 4px 5px)}
-[data-theme=dark] .vol{background:repeating-linear-gradient(#33463b 0 4px,#26352c 4px 5px)}
-.pane{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:clamp(84px,12.5svh,116px);padding:10px 6px;background:#fbf6ea;color:var(--encre);text-align:center;box-shadow:inset 0 0 0 4px var(--iv),inset 0 0 0 5px #cdb98f;transition:background .25s}
-.pane small{font-size:.8rem;line-height:1.2;color:#6a655a}.pane small b{color:var(--encre)}
-.form{display:grid;place-items:center;min-height:40px;font:400 1.22rem/1.15 var(--disp);overflow-wrap:anywhere}
-.form.long{font-size:1.08rem}.form.xl{font-size:1rem}.win.ok .form{color:#2a6547}
-.pane .in{min-height:40px;padding:6px 4px;border:1px solid #b7a67f;border-radius:4px;background:#fff;color:var(--encre);text-align:center;font-weight:500}
-.pane .in:focus{border-color:#3f5546;box-shadow:0 0 0 2px rgba(63,85,70,.25)}
-[data-x=c] .pane .in.ko{min-height:22px;padding:0;background:none;border-color:transparent;color:#a3402f;text-decoration:line-through}
-.pane .fix{min-height:0;color:#2a6547}
-.wbtn{display:block;padding:0;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
-.wbtn .pane{min-height:clamp(104px,16svh,150px);gap:4px}
-.wbtn strong{font:400 1.22rem/1.15 var(--disp)}
-.wbtn span[lang]{font-size:.94rem;color:#7d3b2c}
-.wbtn:active,.porta:active{opacity:.85}
-@media (hover:hover){.wbtn:hover .pane{background:#fff}}
-.porta{align-self:center;width:min(210px,62%);margin-top:auto;min-height:140px;padding:34px 16px 14px;border:0;border-radius:105px 105px 0 0/96px 96px 0 0;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(0,0,0,.28) 0 calc(50% + 1px),transparent 0) 0 100%/100% 34% no-repeat,#5c3a28;color:var(--iv);box-shadow:inset 0 0 0 5px #4a2d1e,0 0 0 7px var(--iv),0 0 0 8px #a98d62;font-family:inherit;cursor:pointer}
-[data-theme=dark] .porta{box-shadow:inset 0 0 0 5px #4a2d1e,0 0 0 7px #8b7358}
-.porta strong{display:block;font:400 1.26rem/1.2 var(--disp)}.porta span{font-size:.94rem;opacity:.9}
+/* En haut, le verbe et son temps ; dessous, un tableau lisible. La façade n’apparaît qu’au choix du temps. */
+[data-x=c] .stage{padding-bottom:20px}
+[data-x=c] .stage:has(.intro){padding-bottom:0}
+[data-x=c] .intro .art{width:100vw;height:clamp(110px,17svh,170px);margin:12px 0 0 calc(50% - 50vw)}
+/* Choix du temps : son nom, à quoi il sert, un exemple traduit */
+.temps{display:grid;gap:10px;padding-bottom:28px}
+.tp{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:14px 18px 15px;border:1px solid var(--line-2);border-radius:var(--rx);background:var(--surface);color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.tp strong{font:400 1.4rem/1.2 var(--disp)}
+.tp i{font-size:.95rem;color:var(--mute)}
+.tp span{grid-column:1/-1;margin-top:4px;font-size:1rem;line-height:1.4;color:var(--ink-2)}
+.tp .cjx{margin-top:7px;font-size:1.05rem}.tp .cjx b{margin-right:12px;font-weight:650;color:var(--ink)}
+.tp:active{opacity:.85}
+.tp.mix{border-color:var(--gb);background:var(--gb);color:var(--gt)}.tp.mix span{color:inherit;opacity:.9}
+@media (hover:hover){.tp:hover:not(.mix){border-color:var(--ink-2)}}
+@media (min-width:600px){.temps{grid-template-columns:1fr 1fr}.tp.mix{grid-column:1/-1}}
+/* Le verbe et son temps */
+.verbe p{margin:0}
+.verbe .tps{display:inline-flex;flex-wrap:wrap;gap:2px 9px;align-items:baseline;margin:6px 0 12px;padding:6px 12px 7px;border-radius:6px;background:var(--iv);color:#4a2119;font-weight:650;font-size:1.02rem;line-height:1.3}
+.verbe .tps i{font-weight:400}
+.verbe .big{margin:0;font-size:2.3rem;overflow-wrap:anywhere}
+.verbe .spk{color:inherit}.verbe .spk svg.i{width:22px;height:22px}
+.verbe .sens{margin-top:4px;font-size:1.12rem;opacity:.92}
+/* Le tableau : une ligne par personne */
+.consigne{margin:0 0 12px;font-size:1.05rem;font-weight:600}
+.tab{border:1px solid var(--line-2);border-radius:var(--rx);background:var(--surface);color:var(--ink);overflow:hidden}
+.lg{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;min-height:56px;padding:5px 10px 5px 16px;border-top:1px solid var(--line)}
+.lg:first-child{border-top:0}.lg:nth-child(4){border-top:3px solid var(--line-2)}
+.pr{line-height:1.25}.pr b{display:block;font-size:1.08rem;font-weight:650}.pr span{font-size:.9rem;color:var(--mute)}
+.cjc{display:flex;align-items:center;gap:10px;min-width:0}
+.cjf{font-size:1.24rem;line-height:1.3;overflow-wrap:anywhere}.cjf b{font-weight:750}
+[data-x=c] .cjc .in{scroll-margin:120px 0 100px;width:100%;min-height:46px;padding:0 14px;border:1.5px solid #a9957a;border-radius:8px;background:var(--bg);color:var(--ink);font-size:1.2rem}
+[data-x=c] .cjc .in:focus{border-color:var(--gb);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--gb) 22%,transparent)}
+/* Petits écrans : « ci siamo incontrati/e » reste sur une ligne, même corrigé. Clavier ouvert : le bouton ne couvre plus les champs. */
+@media (max-width:389px){.lg{grid-template-columns:74px minmax(0,1fr);gap:8px;padding:5px 8px 5px 12px}.cjc{gap:8px}.cjf{font-size:1.1rem}.mq{width:22px;height:22px}}
+@media (max-height:520px){[data-x=c] .act{position:static}}
+.lg small{display:block;margin-top:1px;font-size:.92rem;line-height:1.35;color:var(--ink-2)}.lg small s{color:var(--ko)}
+.lg.ok{background:var(--ok-bg)}.lg.ko{background:var(--ko-bg)}
+.mq{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:var(--surface)}.mq svg.i{width:15px;height:15px;stroke-width:2.6}
+.lg.ok .mq{background:var(--ok)}.lg.ko .mq{background:var(--ko)}
+.aide{margin-top:12px;border:1px solid var(--line-2);border-radius:var(--rx);background:var(--surface);color:var(--ink)}
+.aide summary{min-height:50px;padding:0 16px;font-size:1.02rem;font-weight:600}
+.aide p,.aide ol{margin:0;padding:0 16px 16px;font-size:1.04rem;line-height:1.55;text-wrap:pretty}
+.aide ol{padding-left:38px}.aide li{margin:0 0 7px}.aide li:last-child{margin:0}.aide li::marker{font-weight:650;color:var(--mute)}
+.aide b{font-weight:700;white-space:nowrap}
 
 /* ---------- Cartes ---------- */
 [data-x=v] .toolbar{margin:2px 0 14px;flex-wrap:nowrap}
@@ -278,6 +288,6 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 .rs .it{color:var(--it);font-weight:600}
 .rs .kw{font-size:.86rem}
 
-@media (min-width:600px){.hub{grid-template-columns:repeat(4,1fr)}.themes{grid-template-columns:repeat(4,1fr)}.wins{gap:30px 40px}}
-@media (max-height:700px){.qz{min-height:150px;padding-bottom:22px}.wins{gap:20px 18px}.pane{min-height:78px}.targa{margin-bottom:16px}[data-x=c] .xbody{padding-top:26px}}
+@media (min-width:600px){.hub{grid-template-columns:repeat(4,1fr)}.themes{grid-template-columns:repeat(4,1fr)}}
+@media (max-height:700px){.qz{min-height:150px;padding-bottom:22px}[data-x=c] .lg{min-height:52px}}
 @media (max-width:350px){.hp{width:100px;height:100px}.radio{gap:12px;padding:14px}.at strong{font-size:1.12rem}}

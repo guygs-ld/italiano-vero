@@ -34,28 +34,72 @@ function startQuiz(){
 function more(){let b=sh(G.pool);const l=G.qs[G.qs.length-1];if(l&&b.length>1&&b[0].q===l.q)b.push(b.shift());G.qs.push(...b.map(q=>({...q,idx:sh([0,1,2]),w:!!(q.t||QM==='write'||(QM==='mix'&&wr(q)&&Math.random()<.5))})))}
 function ask(){const q=G.qs[G.n];questionView(q,{title:CATS[q.c],back:quizHome,write:q.w,idx:q.idx,next:()=>{G.n++;if(G.n>=G.qs.length)more();ask()}})}
 
-// ---------- Conjugaison : les six personnes sont les six fenêtres d’une façade ----------
-const CTX={pres:'io vado',imp:'io andavo',fut:'io andrò',pc:'sono andato'},CTN={pres:'Présent',imp:'Imparfait',fut:'Futur',pc:'Passé composé'};
-const forme=(s,k='')=>`<span class="form${k}${s.length>16?' xl':s.length>11?' long':''}" lang="it"><span>${barre(s)}</span></span>`;
-const fenetre=(h,c='')=>`<div class="win ${c}"><span class="vol"></span><div class="pane">${h}</div><span class="vol"></span></div>`;
+// ---------- Conjugaison : un verbe, un temps, un tableau de six lignes dont trois à compléter ----------
+// [nom, à quoi sert le temps, exemple italien, sa traduction]
+const CTN={pres:['Présent','Ce que je fais, maintenant ou d’habitude','io vado','je vais'],pc:['Passé composé','Ce que j’ai fait, une fois : c’est terminé','io sono andato','je suis allé'],
+ imp:['Imparfait','Ce que je faisais, une habitude, un décor','io andavo','j’allais'],fut:['Futur','Ce que je ferai plus tard','io andrò','j’irai']};
+const FIN={pres:{are:['o','i','a','iamo','ate','ano'],ere:['o','i','e','iamo','ete','ono'],ire:['o','i','e','iamo','ite','ono']},imp:['vo','vi','va','vamo','vate','vano'],fut:['ò','ai','à','emo','ete','anno']};
+const PIT=PR.map(p=>p.split(' (')[0]),PFR=PR.map(p=>p.split(' (')[1].slice(0,-1));
+
+// Comment la forme se construit, en étapes. Tout est calculé à partir des formes du verbe (js/donnees/conjugaison.js).
+function formation(v,t){
+ const it=x=>`<b lang="it">${x}</b>`,liste=a=>a.map(x=>it('-'+x)).join(', '),et=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+ const refl=/si$/.test(v.inf),base=refl?v.inf.slice(0,-2)+'e':v.inf,g=base.slice(-3),rad=base.slice(0,-3),e=refl?[`Commence par le pronom : ${it('mi, ti, si, ci, vi, si')}.`]:[];
+ const coeur='Verbe irrégulier à ce temps : ses six formes sont à retenir.',part=s=>`Pars d’un radical particulier : ${it(s+'-')}.`,double=/i$/.test(rad)?` Le&nbsp;${it('i')} ne se double pas.`:'';
+ if(t==='pc'){
+  const reg=v.pp===rad+{are:'ato',ere:'uto',ire:'ito'}[g],es=v.aux==='e';
+  e.push(`Mets ${it(es?'essere':'avere')} au présent.`,`Ajoute le participe${reg?'':' irrégulier'} : ${it(v.pp)}.`,es?`Accorde-le : ${it('-o')} ou ${it('-a')} au singulier, ${it('-i')} ou ${it('-e')} au pluriel. Écris le masculin ou le féminin, les deux sont acceptés.`:'Il ne change pas selon la personne.');
+  return e;
+ }
+ const f=v[t].map(x=>refl?x.split(' ')[1]:x);
+ if(t==='imp'){
+  const s=f[0].slice(0,-2);if(!f.every((x,i)=>x===s+FIN.imp[i]))return [coeur];
+  return e.concat(s===base.slice(0,-2)?`Enlève ${it('-re')} de l’infinitif : ${it(s+'-')}.`:part(s),`Ajoute ${liste(FIN.imp)}.`);
+ }
+ if(t==='fut'){
+  const s=f[0].slice(0,-1),doux=/[cg]i$/.test(rad),r=g==='are'?(doux?rad.slice(0,-1):rad.replace(/([cg])$/,'$1h'))+'er':base.slice(0,-1);
+  return e.concat(s!==r?part(s):g==='are'?`Change ${it('-are')} en ${it('-er')}${doux?`, sans le ${it('i')}`:''} : ${it(s+'-')}.`:`Enlève le ${it('-e')} final de l’infinitif : ${it(s+'-')}.`,`Ajoute ${liste(FIN.fut)}.`);
+ }
+ const isc=g==='ire'&&f[0]===rad+'isco',fin=isc?['isco','isci','isce','iamo','ite','iscono']:FIN.pres[g],s=f[0].slice(0,-1);
+ const regle=fin.map(e=>(e[0]==='i'?(/i$/.test(rad)?rad.slice(0,-1):g==='are'?rad.replace(/([cg])$/,'$1h'):rad):rad)+e),n=[0,1,2,3,4,5],irr=n.filter(i=>f[i]!==regle[i]),ok=n.filter(i=>f[i]===regle[i]);
+ if(!irr.length)return e.concat(`Enlève ${it('-'+g)} de l’infinitif : ${it(rad+'-')}.`,`Ajoute ${liste(fin)}.${double}`);
+ if(f.every((x,i)=>x===s+FIN.pres[g][i]))return e.concat(part(s),`Ajoute ${liste(fin)}.`);
+ if(!ok.length||rad.length<3)return [coeur];
+ return e.concat(`Retiens ${et(irr.map(i=>it(PIT[i])))} : ces formes sont irrégulières.`,`Pour ${et(ok.map(i=>it(PIT[i])))}, suis la règle : ${it(rad+'-')} avec ${liste(ok.map(i=>fin[i]))}.${double}`);
+}
+// Forme affichée : la terminaison est en gras, pour repérer ce qui change d’une personne à l’autre (sauf verbes trop irréguliers).
+function forme(v,t,i){
+ const s=cjForms(v,t)[i].show,nu=(v.inf==='essere'&&t==='imp')||(t==='pres'&&/^(essere|avere|fare|dire|dare|stare|sapere|potere)$/.test(v.inf));
+ const m=nu?null:t==='pc'?s.match(/^(.*?)([oi]\/[ae])$/):s.match(new RegExp(`^(.*..)(${t==='pres'?['o','i','[ae]','iamo','[aei]te','[ao]no'][i]:FIN[t][i]})$`));
+ return `<span class="cjf" lang="it">${m?`${m[1]}<b>${m[2]}</b>`:s}</span>`;
+}
+
 function cMenu(){
- exoPage('c',{title:'Conjugaison',back:quizHub,body:`<div class="targa"><strong>Quel temps&nbsp;?</strong><span>Un verbe, six fenêtres à compléter</span></div>
-  <div class="wins four">${Object.keys(CJT).map(t=>`<button class="wbtn" data-cj="${t}">${fenetre(`<strong>${CTN[t]}</strong><span lang="it">${CTX[t]}</span>`)}</button>`).join('')}</div>
-  <button class="porta" data-cj="all"><strong>Tous les temps</strong><span>au hasard</span></button>`});
+ exoPage('c',{title:'Conjugaison',back:quizHub,stage:`<div class="intro"><p class="big">Quel temps&nbsp;?</p>${ART.facade}</div>`,
+  body:`<div class="temps">${Object.keys(CTN).map(t=>{const [n,u,a,b]=CTN[t];return `<button class="tp" data-cj="${t}"><strong>${n}</strong><i lang="it">${CJT[t][0]}</i><span>${u}</span><span class="cjx"><b lang="it">${a}</b>${b}</span></button>`}).join('')}
+   <button class="tp mix" data-cj="all"><strong>Tous les temps</strong><span>Un temps au hasard à chaque verbe</span></button></div>`});
  V.querySelectorAll('[data-cj]').forEach(b=>b.onclick=()=>{haptic(8);CT=b.dataset.cj;conj()});
 }
 function conj(){
- const ts=CT==='all'?Object.keys(CJT):[CT],t=ts[Math.floor(Math.random()*ts.length)],v=CJ[Math.floor(Math.random()*CJ.length)],f=cjForms(v,t),hid=sh([0,1,2,3,4,5]).slice(0,3+Math.floor(Math.random()*2));
- const pers=p=>{const m=p.match(/^(.*?) \((.*)\)$/);return `<small><b lang="it">${m?m[1]:p}</b>${m&&m[1]!==m[2]?` ${m[2]}`:''}</small>`};
- exoPage('c',{title:'Conjugaison',back:quizHome,body:`<div class="targa"><strong lang="it">${v.inf} ${spk(v.inf)}</strong><span>${v.fr} · ${CJT[t][1]}</span></div>
-  <div class="wins">${PR.map((p,i)=>fenetre(pers(p)+(hid.includes(i)?`<input class="in" data-i="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${p}">`:forme(f[i].show)))).join('')}</div><div id="fb"></div>${act('cv','Vérifier')}`});
+ const ts=CT==='all'?Object.keys(CJT):[CT],t=ts[Math.floor(Math.random()*ts.length)],v=CJ[Math.floor(Math.random()*CJ.length)],f=cjForms(v,t);
+ // Trois formes à trouver, au moins une au singulier et une au pluriel ; les trois autres servent de modèle.
+ const n=1+Math.floor(Math.random()*2),hid=sh([0,1,2]).slice(0,n).concat(sh([3,4,5]).slice(0,3-n)).sort();
+ exoPage('c',{title:'Conjugaison',back:quizHome,stage:`<div class="verbe" data-inf="${v.inf}" data-t="${t}"><p class="tps">${CTN[t][0]}<i lang="it">${CJT[t][0]}</i></p><p class="big"><span lang="it">${v.inf}</span> ${spk(v.inf)}</p><p class="sens">${v.fr}</p></div>`,
+  body:`<p class="consigne">Écris les trois formes qui manquent.</p>
+  <div class="tab">${PIT.map((p,i)=>`<div class="lg${hid.includes(i)?' trou':''}"><span class="pr"><b lang="it">${p}</b><span>${PFR[i]}</span></span><div class="cjc">${hid.includes(i)?`<input class="in" data-i="${i}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="${p} (${PFR[i]})">`:forme(v,t,i)}</div></div>`).join('')}</div>
+  <div id="fb"></div><details class="aide"><summary>Comment se forme ce temps&nbsp;?</summary>${(e=>e.length>1?`<ol>${e.map(x=>`<li>${x}</li>`).join('')}</ol>`:`<p>${e[0]}</p>`)(formation(v,t))}</details>${act('cv','Vérifier')}`});
  const ins=[...V.querySelectorAll('input[data-i]')];if(!coarse)ins[0].focus({preventScroll:true});let done=false;
  const go=()=>{
   if(done){conj();return}
   if(ins.every(x=>!x.value.trim())){ins[0].focus();return}
   done=true;let ko=0;
-  ins.forEach(x=>{const c=f[+x.dataset.i],ok=c.ok.some(a=>norm(a)===norm(x.value)),win=x.closest('.win');x.disabled=true;x.classList.add(ok?'ok':'ko');if(ok){x.hidden=true;x.insertAdjacentHTML('afterend',forme(c.show))}win.classList.add(ok?'ok':'ko');if(!ok){ko++;x.insertAdjacentHTML('afterend',forme(c.show,' fix'))}});
-  $('#fb').innerHTML=verdict(!ko,`<p>${ko?`${ko===1?'Une forme est corrigée':ko+' formes sont corrigées'} dans ${ko===1?'sa fenêtre':'leurs fenêtres'}.`:'Toutes les formes sont justes.'}</p>`,ko===1);
+  ins.forEach(x=>{
+   const i=+x.dataset.i,c=f[i],r=x.value.trim(),ok=c.ok.some(a=>norm(a)===norm(r)),bas=s=>s.toLowerCase().replace(/[’']/g,'’'),accent=ok&&!c.ok.some(a=>bas(a)===bas(r).replace(/\s+/g,' '));
+   if(!ok)ko++;x.closest('.lg').classList.add(ok?'ok':'ko');
+   x.parentNode.innerHTML=`<span class="mq">${ic(ok?'check':'x')}</span><span>${forme(v,t,i)}${ok?(accent?'<small>Attention à l’accent.</small>':''):`<small>${r?`Ta réponse : <s lang="it">${esc(r)}</s>`:'Pas de réponse'}</small>`}</span>`;
+  });
+  $('#fb').innerHTML=verdict(!ko,`<p>${ko?`${ko===1?'Une forme est corrigée':ko+' formes sont corrigées'} dans le tableau.`:'Les trois formes sont justes.'}</p>`,ko===1);
+  if(ko)V.querySelector('.aide').open=true;
   $('#cv').textContent='Nouveau verbe';$('#cv').focus({preventScroll:true});montre()};
  $('#cv').onclick=go;
  ins.forEach((x,k)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!done&&k<ins.length-1)ins[k+1].focus();else go()}});

@@ -123,17 +123,19 @@ if sync_playwright:
         ouvrir('c'); capture('conjugaison-temps')
         page.click('[data-cj=all]')
         for bon in [True, False]:
-            formes = page.evaluate("""(()=>{const inf=document.querySelector('.targa strong').firstChild.textContent.trim(),fr=document.querySelector('.targa span').textContent.split(' · ')[1];
-              const t=Object.keys(CJT).find(k=>CJT[k][1]===fr),f=cjForms(CJ.find(v=>v.inf===inf),t);return [...document.querySelectorAll('.pane input')].map(i=>f[+i.dataset.i].ok[0])})()""")
+            formes = page.evaluate("""(()=>{const d=document.querySelector('.verbe').dataset,f=cjForms(CJ.find(v=>v.inf===d.inf),d.t);
+              return [...document.querySelectorAll('.cjc input')].map(i=>f[+i.dataset.i].ok[0])})()""")
+            attendu('trois formes à compléter', len(formes) == 3)
             for i, forme in enumerate(formes):
-                page.locator('.pane input').nth(i).fill(forme if bon else 'zzz')
+                page.locator('.cjc input').nth(i).fill(forme if bon else 'zzz')
             page.click('#cv'); verdict(bon, 'conjugaison')
-            attendu('fenêtres mal corrigées', page.locator('.win.ok' if bon else '.win.ko').count() == len(formes))
+            attendu('lignes mal corrigées', page.locator('.lg.ok' if bon else '.lg.ko').count() == len(formes))
+            attendu('l’aide doit s’ouvrir après une erreur', page.evaluate("document.querySelector('.aide').open") == (not bon))
             capture('conjugaison'); page.click('#cv')
-        # Formes longues avec barre (« ci siamo incontrati/e ») : deux lignes au plus dans une fenêtre.
-        lignes = page.evaluate("""(()=>{const v=CJ.find(x=>x.inf==='incontrarsi');V.querySelector('.wins').innerHTML=cjForms(v,'pc').map(f=>fenetre(forme(f.show))).join('');
-          return Math.max(...[...V.querySelectorAll('.form>span')].map(e=>Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight))))})()""")
-        attendu(f'une forme verbale longue prend {lignes} lignes', lignes <= 2)
+        # Toutes les formes tiennent sur une ligne du tableau, et l’aide existe pour chaque verbe et chaque temps.
+        for souci in page.evaluate("""(()=>{const r=[];CJ.forEach(v=>Object.keys(CJT).forEach(t=>{const a=formation(v,t).join(' ');if(!a||/undefined|NaN|null/.test(a))r.push('aide : '+v.inf+' '+t);
+          document.querySelectorAll('.cjc').forEach((c,i)=>{c.innerHTML=forme(v,t,i);const e=c.firstChild;if(e.offsetHeight>36||e.scrollWidth>c.clientWidth)r.push('forme trop longue : '+e.textContent)})}));return r})()"""):
+            problemes.append(f'conjugaison, {souci}')
         # Dessins des cartes : chaque mot illustré existe, une seule fois, et son dessin aussi.
         page.wait_for_function("typeof DESSINS!=='undefined'")
         for souci in page.evaluate("""(()=>{const vus={},r=[];IMAGES.split('\\n').forEach(l=>{const i=l.indexOf(': '),d=l.slice(0,i);
