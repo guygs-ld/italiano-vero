@@ -176,10 +176,12 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 .aide b{font-weight:700;white-space:nowrap}
 
 /* ---------- Cartes ---------- */
-[data-x=v] .toolbar{margin:2px 0 14px;flex-wrap:nowrap}
+/* Une seule ligne en haut : retour, catégorie, sens. */
+[data-x=v] .toolbar{flex:1;min-width:0;margin:0;flex-wrap:nowrap}
+[data-x=v] .xt{flex:none;margin-right:10px}
 [data-x=v] .toolbar .in,[data-x=v] .toolbar .ghost{min-height:44px;border:0;border-radius:var(--rx);background-color:var(--surface);color:var(--ink);white-space:nowrap}
 [data-x=v] .toolbar>select{flex:1 1 0;padding-top:0;padding-bottom:0}
-.fc{position:relative;width:min(100%,400px);height:clamp(302px,37svh,330px);margin:4px auto 18px;perspective:1400px}
+.fc{position:relative;flex:none;width:min(100%,400px);height:clamp(302px,37svh,330px);margin:8px auto 18px;perspective:1400px}
 .fc>i{position:absolute;inset:0;border-radius:12px;background:#cdbd98;box-shadow:0 5px 12px rgba(25,14,8,.4);transform:rotate(-1.6deg)}
 .fc>i+i{background:#e2d6b9;box-shadow:0 1px 3px rgba(25,14,8,.35);transform:rotate(1.2deg)}
 .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s ease-in-out;cursor:pointer;animation:tire .25s ease-out}
@@ -205,6 +207,26 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 .face.ar .w,[data-x=v] .face .w:has(~.tr){font-size:1.75rem}
 .retourne{display:flex;align-items:center;gap:8px;min-height:44px;margin:6px auto 0;border:0;background:none;color:inherit;font:500 .95rem/1 var(--sans);cursor:pointer}
 .retourne svg.i{width:16px;height:16px}
+
+/* Téléphone : l’écran des cartes occupe exactement la fenêtre et ne défile pas (clavier ouvert : voir cale() dans js/exercice.js).
+   Hauteur = 130 px (haut de page, marges, champ) + carte (--fc) + place du résultat (--res), puis la table prend le reste. */
+@media (max-width:600px){
+ html:has(body[data-x=v]){overflow:hidden;overscroll-behavior:none}
+ body[data-x=v] #view{position:fixed;inset:0 0 auto;height:100svh;height:100dvh;min-height:0;overflow:hidden auto;overscroll-behavior:none;container-type:size}
+ [data-x=v] .stage{--sur:env(safe-area-inset-top,0px);--res:calc(118px + env(safe-area-inset-bottom,0px));--fc:min(clamp(302px,37cqh,330px),max(170px,100cqh - 130px - var(--sur) - var(--res)));flex:none;height:100%;min-height:calc(418px + var(--sur));overflow:clip}
+ [data-x=v] .stage:has(#an:focus){--res:8px;min-height:calc(308px + var(--sur))}
+ [data-x=v] .xt{position:absolute;opacity:0;pointer-events:none}
+ .fc{height:var(--fc)}
+ /* Réponse validée : la carte attend que le clavier se referme avant de changer de taille. */
+ .stage:not(:has(#an:focus))>.fc{transition:height .15s .25s}
+ [data-x=v] .stage>.ig{flex:none}
+ [data-x=v] #fb{flex:none}
+ [data-x=v] .stage>.fond{min-height:0;width:clamp(290px,(100cqh - 210px - var(--sur) - var(--fc))*2.05,100vw);margin:22px auto 0}
+ [data-x=v] .vd{padding:12px 16px}
+}
+/* Clavier ouvert sur un petit écran : la carte se resserre. */
+@container (max-height:440px){.face{padding:38px 16px 12px}.face .w{font-size:1.75rem}.dess{min-height:0;margin-bottom:2px}}
+@container (max-height:350px){.face small{display:none}}
 
 /* ---------- Dictée : la radio ---------- */
 .radio{position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:12px 0 22px;padding:16px;border-radius:12px;background:linear-gradient(#8a5a3d 0 6px,transparent 6px),repeating-linear-gradient(91deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),#6f452e;color:var(--iv);box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
@@ -270,4 +292,4 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 @media (min-width:600px){.hub{grid-template-columns:repeat(3,1fr)}.themes{grid-template-columns:repeat(4,1fr)}}
 @media (max-height:700px){.qz{min-height:150px;padding-bottom:22px}[data-x=c] .lg{min-height:52px}}
 @media (max-width:374px){.at span{font-size:.8rem}}
-@media (max-width:350px){.hp{width:100px;height:100px}.radio{gap:12px;padding:14px}.at strong{font-size:1.12rem}}
+@media (max-width:350px){.face{padding:40px 14px 12px}.dess{min-height:34px}.hp{width:100px;height:100px}.radio{gap:12px;padding:14px}.at strong{font-size:1.12rem}}

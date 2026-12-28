@@ -57,6 +57,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
 - Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
   laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). Le dessin est au recto **dans les deux
   sens** : Guy apprend, l’image l’aide à découvrir un mot inconnu. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
+- Cartes sur téléphone : tout tient dans la fenêtre, **aucun défilement** (voulu par Guy). `#view` est fixe, la carte (`--fc`) s’adapte à la hauteur,
+  la table prend le reste ; clavier ouvert, `cale()` (`js/exercice.js`) réduit l’écran à la hauteur visible. Une seule ligne en haut (retour, catégorie, sens).
 - Conjugaison : la lisibilité d’abord (Guy trouvait les fenêtres illisibles). Une ligne par personne, trois formes à écrire, terminaison en gras,
   police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.
 - Résultat : `verdict(ok,html,presque)` ; bouton du bas toujours au même endroit : `act(id,label)`.

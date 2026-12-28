@@ -3,7 +3,14 @@
 //   d : la radio (dictée)          r : la correspondance (rédaction)
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
-function exo(x){if(x)document.body.dataset.x=x;else delete document.body.dataset.x;themeBar()}
+function exo(x){if(x)document.body.dataset.x=x;else delete document.body.dataset.x;themeBar();cale()}
+// Cartes sur téléphone : tout tient dans la fenêtre, sans défilement (css/exercices.css). Quand le clavier s’ouvre,
+// l’écran prend la hauteur restante : la carte et le champ restent visibles au-dessus du clavier.
+function cale(){
+ const v=window.visualViewport,k=v&&document.body.dataset.x==='v'&&innerWidth<=600&&Math.abs(v.scale-1)<.01&&document.documentElement.clientHeight-v.height>100;
+ V.style.cssText=k?`height:${Math.round(v.height)}px;transform:translateY(${Math.round(v.offsetTop)}px)`:'';
+}
+if(window.visualViewport)['resize','scroll'].forEach(e=>visualViewport.addEventListener(e,cale));
 
 // Page d’exercice. o : {title, right, back, stage (zone colorée), body (suite)}
 function exoPage(x,o){
@@ -86,7 +93,7 @@ const carteDos=(w,d='')=>`${dessin(d)}<span class="w" lang="it">${barre(w[0])}</
 function carteView(w,o){
  // Le dessin est au recto dans les deux sens : il aide à découvrir un mot italien encore inconnu.
  const front=o.itf?w[0]:w[1],back=o.itf?w[1]:w[0],d=dessinTire(w[0]);dessinsCharge();
- exoPage('v',{...o,stage:`${o.ctrl||''}<div class="fc"><i></i><i></i><div class="flip" id="fl">
+ exoPage('v',{...o,right:o.ctrl,stage:`<div class="fc"><i></i><i></i><div class="flip" id="fl">
    <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span>${dessin(d)}<span class="w"${o.itf?' lang="it"':''}>${barre(front)}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
    <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,d)}</div></div></div>
   <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
@@ -101,7 +108,7 @@ function carteView(w,o){
   if(!an.value.trim()&&o.onEmpty){o.onEmpty();return}
   done=true;an.disabled=true;const ok=!!an.value.trim()&&same(an.value,back),msg=ok?o.ok(w):o.ko(w);
   an.classList.add(ok?'ok':'ko');flip(true);
-  $('#fb').innerHTML=verdict(ok,`<p>${ok?'':`La réponse était <b>${back}</b>. `}${msg}</p>`);
+  $('#fb').innerHTML=verdict(ok,`<p>${msg}</p>`);
   ck.textContent='Carte suivante';ck.focus({preventScroll:true});montre();
  };
  ck.onclick=go;an.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};

@@ -156,6 +156,22 @@ if sync_playwright:
               return ['.av','.ar'].map(f=>document.querySelectorAll('.face'+f+' .dess svg').length)}""", [mot, sens, tirage])
             attendu(f'dessin de « {mot} » ({sens}, tirage {tirage}) : {vu}', vu == [recto, verso])
         page.evaluate("W.deck=null;W.dir='it';words()")
+        # Téléphone : l’écran des cartes tient dans la fenêtre, sans défilement, résultat compris ; clavier ouvert, le champ reste visible.
+        for larg, haut in [(320, 568), (360, 560), (360, 640), (375, 547), (390, 664), (412, 732), (430, 932)]:
+            page.set_viewport_size({'width': larg, 'height': haut})
+            for reponse in [None, 'zzz']:
+                page.evaluate("W.dir='it';W.deck=[wordByKey('la televisione')];W.i=0;words()")
+                if reponse:
+                    page.fill('#an', reponse); page.click('#ck'); page.wait_for_timeout(450)
+                bas = page.evaluate("Math.max(...['.ig','.retourne','.vd'].map(s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect().bottom:0}))")
+                defile = page.evaluate("(()=>{V.scrollTop=99;scrollTo(0,99);return V.scrollTop+scrollY})()")
+                attendu(f'cartes {larg}×{haut} : l’écran défile ou déborde ({defile}, {bas})', defile == 0 and bas <= haut)
+            page.evaluate("words()"); page.focus('#an')
+            page.evaluate("h=>{Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>h});visualViewport.dispatchEvent(new Event('resize'))}", 340)
+            attendu(f'cartes {larg}×{haut} : le clavier cache le champ', page.evaluate("document.querySelector('.ig').getBoundingClientRect().bottom") <= 340)
+            page.evaluate("delete visualViewport.height;visualViewport.dispatchEvent(new Event('resize'))")
+        page.set_viewport_size({'width': 390, 'height': 844})
+        page.evaluate("W.deck=null;words()")
         # Table de café : chaque objet s’anime sans erreur, sans toucher à la carte ni à la réponse en cours.
         page.fill('#an', 'zz')
         for objet, effet in [('cafe', "getAnimations.call(document).some(a=>a.effect.target.matches('.cuil'))"), ('biscuit', "o.querySelector('.gateau').getAttribute('clip-path')"),

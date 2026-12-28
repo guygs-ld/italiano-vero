@@ -72,7 +72,7 @@ function words(){
  const next=tape=>{W.i++;if(W.i>=W.deck.length){W.deck=mkd();W.i=0}W.tape=!!tape;words()};
  const cats=Object.keys(WC).sort((a,b)=>(b==='general')-(a==='general')||WC[a].n.localeCompare(WC[b].n,'fr'));
  carteView(w,{title:'Cartes',back:quizHub,itf,note,focus:W.tape,empty:'Passer',onEmpty:()=>next(),next,
-  ctrl:`<div class="toolbar"><select class="in" id="wc" aria-label="Catégorie"><option value="">Toutes les catégories</option><option value="__fav"${W.cat==='__fav'?' selected':''}>Mes favoris (${S.fav.w.length})</option><option value="__due"${W.cat==='__due'?' selected':''}>À réviser aujourd’hui (${srsDue().length})</option>${cats.map(k=>`<option value="${k}"${W.cat===k?' selected':''}>${WC[k].n}</option>`).join('')}</select><button class="ghost" id="wd2" aria-label="Changer de sens : ${itf?'italien vers français':'français vers italien'}">${itf?'IT → FR':'FR → IT'}</button></div>`,
+  ctrl:`<div class="toolbar"><select class="in" id="wc" aria-label="Catégorie"><option value="">Tous les mots</option><option value="__fav"${W.cat==='__fav'?' selected':''}>Mes favoris (${S.fav.w.length})</option><option value="__due"${W.cat==='__due'?' selected':''}>À réviser aujourd’hui (${srsDue().length})</option>${cats.map(k=>`<option value="${k}"${W.cat===k?' selected':''}>${WC[k].n}</option>`).join('')}</select><button class="ghost" id="wd2" aria-label="Changer de sens : ${itf?'italien vers français':'français vers italien'}">${itf?'IT → FR':'FR → IT'}</button></div>`,
   ok:x=>srsQuand(srsOk(x[0])),
   // Raté : à revoir aujourd’hui, et la carte revient 4 cartes plus loin.
   ko:x=>{srsKo(x[0]);W.deck.splice(W.i+4,0,x);return 'Ce mot reviendra dans quelques cartes.'}});
