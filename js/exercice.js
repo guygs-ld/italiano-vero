@@ -63,15 +63,33 @@ function questionView(q,o){
   V.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const i=+x.dataset.k;x.classList.add(i===q.a?'ok':i===k?'ko':'off')});fin(k===q.a)});
 }
 
+// ---------- Dessin d’un mot ----------
+// Mots illustrés : js/donnees/images.js. Les dessins (js/donnees/dessins.js, lourd) ne sont chargés qu’à l’ouverture des exercices.
+const DESSIN_CHANCE=.75;     // une carte illustrable sur quatre reste sans dessin, pour varier
+let IMW=null;
+const dessinDe=k=>{if(!IMW){IMW={};IMAGES.split('\n').forEach(l=>{const i=l.indexOf(': ');l.slice(i+2).split('; ').forEach(m=>IMW[m]=l.slice(0,i))})}return IMW[k]};
+// Clé du dessin à montrer cette fois-ci, ou '' (mot non illustrable, ou carte laissée sans dessin).
+const dessinTire=k=>dessinDe(k)&&Math.random()<DESSIN_CHANCE?dessinDe(k):'';
+const dessinSvg=d=>typeof DESSINS==='undefined'?'':`<svg viewBox="0 0 32 32"${d[0]==='#'?` style="color:${d}"`:''}>${DESSINS[d[0]==='#'?'tinta':d]||''}</svg>`;
+const dessin=d=>d?`<span class="dess${d[0]==='#'?' teinte':''}" data-d="${d}" aria-hidden="true">${dessinSvg(d)}</span>`:'';
+function dessinsCharge(){
+ if(typeof DESSINS!=='undefined'||dessinsCharge.ok)return;dessinsCharge.ok=true;
+ const s=document.createElement('script'),places=f=>V.querySelectorAll('.dess:empty').forEach(f);s.src=$('#dessins').href;
+ s.onload=()=>places(e=>{e.innerHTML=dessinSvg(e.dataset.d)});
+ s.onerror=()=>{dessinsCharge.ok=false;s.remove();places(e=>e.remove())};   // hors ligne avant le premier chargement : cartes sans dessin
+ document.head.appendChild(s);
+}
+
 // ---------- Carte de vocabulaire ----------
 const carteCoin=w=>`<span class="cc">${ic(IC[w[3]]||'layers')}${WC[w[3]].n}</span>`;
-const carteDos=w=>`<span class="w" lang="it">${barre(w[0])}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class="tr">${w[1]}</span>${w[2]?`<span class="ph"><span lang="it">${nb(w[2])}</span>${TR[w[0]]?`<small>${nb(TR[w[0]])}</small>`:''}</span>`:''}`;
+const carteDos=(w,d='')=>`${dessin(d)}<span class="w" lang="it">${barre(w[0])}</span>${pl(w,w[3])?`<small>Pluriel : ${pl(w,w[3])}</small>`:''}<span class="tr">${w[1]}</span>${w[2]?`<span class="ph"><span lang="it">${nb(w[2])}</span>${TR[w[0]]?`<small>${nb(TR[w[0]])}</small>`:''}</span>`:''}`;
 // o : {title, right, prog, back, ctrl, itf (italien → français), note, focus, empty (libellé sans réponse), onEmpty, ok(w), ko(w) → message, next, nextLabel}
 function carteView(w,o){
- const front=o.itf?w[0]:w[1],back=o.itf?w[1]:w[0];
+ // De l’italien vers le français, le dessin donnerait la réponse : il n’apparaît qu’au verso.
+ const front=o.itf?w[0]:w[1],back=o.itf?w[1]:w[0],d=dessinTire(w[0]);dessinsCharge();
  exoPage('v',{...o,stage:`${o.ctrl||''}<div class="fc"><i></i><i></i><div class="flip" id="fl">
-   <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span><span class="w"${o.itf?' lang="it"':''}>${barre(front)}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
-   <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w)}</div></div></div>
+   <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span>${o.itf?'':dessin(d)}<span class="w"${o.itf?' lang="it"':''}>${barre(front)}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
+   <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,d)}</div></div></div>
   <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
   <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.citrons}`});
  const an=$('#an'),ck=$('#ck'),fl=$('#fl');let done=false;

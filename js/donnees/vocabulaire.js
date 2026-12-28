@@ -156,6 +156,7 @@ il soffitto|le plafond|Il soffitto è alto.|Le plafond est haut.
 lo specchio|le miroir|Mi guardo allo specchio.|Je me regarde dans le miroir.
 il tappeto|le tapis|Il tappeto è morbido.|Le tapis est doux.
 il tavolo|la table|Il tavolo è in cucina.|La table est dans la cuisine.
+la televisione|la télévision|Guardo la televisione dopo cena.|Je regarde la télévision après le dîner.
 la tazza|la tasse|Una tazza di tè.|Une tasse de thé.
 la tenda|le rideau, la tente|Chiudo la tenda.|Je ferme le rideau.
 il tetto|le toit|Il tetto è rosso.|Le toit est rouge.

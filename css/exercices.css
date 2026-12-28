@@ -182,7 +182,7 @@ body[data-x] #view{display:flex;flex-direction:column;min-height:100vh;min-heigh
 [data-x=v] .toolbar{margin:2px 0 14px;flex-wrap:nowrap}
 [data-x=v] .toolbar .in,[data-x=v] .toolbar .ghost{min-height:44px;border:0;border-radius:var(--rx);background-color:var(--surface);color:var(--ink);white-space:nowrap}
 [data-x=v] .toolbar>select{flex:1 1 0;padding-top:0;padding-bottom:0}
-.fc{position:relative;width:min(100%,400px);height:clamp(240px,31svh,290px);margin:4px auto 18px;perspective:1400px}
+.fc{position:relative;width:min(100%,400px);height:clamp(302px,37svh,330px);margin:4px auto 18px;perspective:1400px}
 .fc>i{position:absolute;inset:0;border-radius:12px;background:#3f5546;transform:rotate(-1.6deg)}
 .fc>i+i{background:#7d3b2c;transform:rotate(1.2deg)}
 .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s ease-in-out;cursor:pointer;animation:tire .25s ease-out}
@@ -199,6 +199,10 @@ body[data-x] #view{display:flex;flex-direction:column;min-height:100vh;min-heigh
 .face .tools button:hover{background:#f0e6cd}
 .face .w{font:400 2.1rem/1.15 var(--disp);overflow-wrap:anywhere;text-wrap:balance}
 .face small{font-size:.92rem;color:#6a655a}
+/* Dessin du mot : prend la place restante, au-dessus du texte. */
+.dess{flex:1 1 0;min-height:44px;max-height:128px;margin-bottom:6px}
+.dess svg{display:block;height:100%;aspect-ratio:1;overflow:visible}
+.dess.teinte svg{filter:drop-shadow(0 0 1px rgba(80,65,30,.45))}
 .face .tr{font-weight:600;font-size:1.08rem;color:#2a6547}
 .face .ph{margin-top:6px;font-size:1rem;font-weight:500;color:var(--encre);line-height:1.35}.face .ph small{display:block;font-weight:400}
 .face.ar .w,[data-x=v] .face .w:has(~.tr){font-size:1.75rem}

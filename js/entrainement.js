@@ -7,7 +7,7 @@ const wr=q=>q.t||/\(.+\)/.test(q.q)||q.c==='pronomi';
 function quizHub(){QS=null;RS.i=null;quizHome()}
 function quizHome(){
  if(QS){({q:qMenu,c:cMenu,v:words,d:dictee,r:rMenu})[QS]();return}
- exo(null);const due=srsDue().length;
+ exo(null);dessinsCharge();const due=srsDue().length;
  V.innerHTML=`<div class="hub">${[
   ['q','Questions','Huit thèmes de grammaire','portique'],
   ['c','Conjugaison',`${CJ.length} verbes, quatre temps`,'facade'],

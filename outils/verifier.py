@@ -134,7 +134,20 @@ if sync_playwright:
         lignes = page.evaluate("""(()=>{const v=CJ.find(x=>x.inf==='incontrarsi');V.querySelector('.wins').innerHTML=cjForms(v,'pc').map(f=>fenetre(forme(f.show))).join('');
           return Math.max(...[...V.querySelectorAll('.form>span')].map(e=>Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight))))})()""")
         attendu(f'une forme verbale longue prend {lignes} lignes', lignes <= 2)
+        # Dessins des cartes : chaque mot illustré existe, une seule fois, et son dessin aussi.
+        page.wait_for_function("typeof DESSINS!=='undefined'")
+        for souci in page.evaluate("""(()=>{const vus={},r=[];IMAGES.split('\\n').forEach(l=>{const i=l.indexOf(': '),d=l.slice(0,i);
+          if(i<0||!(d[0]==='#'?/^#[0-9a-f]{6}$/.test(d):DESSINS[d]))r.push('dessin introuvable : '+l);
+          l.slice(i+2).split('; ').forEach(m=>{if(!wordByKey(m))r.push('mot illustré absent du vocabulaire : '+m);if(vus[m])r.push('mot illustré deux fois : '+m);vus[m]=1})});return r})()"""):
+            problemes.append(souci)
         ouvrir('v'); capture('cartes')
+        # Recto français → italien : dessin visible ; italien → français : seulement au verso (il donnerait la réponse).
+        # Une carte illustrable reste parfois sans dessin, et un mot abstrait n’en a jamais.
+        for mot, sens, tirage, recto, verso in [('il gatto', 'fr', .1, 1, 1), ('il gatto', 'it', .1, 0, 1), ('il gatto', 'fr', .9, 0, 0), ('il dubbio', 'fr', .1, 0, 0)]:
+            vu = page.evaluate("""([m,s,t])=>{const R=Math.random;Math.random=()=>t;W.dir=s;W.dc=W.cat||'';W.deck=[wordByKey(m)];W.i=0;words();Math.random=R;
+              return ['.av','.ar'].map(f=>document.querySelectorAll('.face'+f+' .dess svg').length)}""", [mot, sens, tirage])
+            attendu(f'dessin de « {mot} » ({sens}, tirage {tirage}) : {vu}', vu == [recto, verso])
+        page.evaluate("W.deck=null;W.dir='it';words()")
         for bon in [True, False]:
             page.fill('#an', page.evaluate("W.deck[W.i][1].split(/[,/]/)[0]") if bon else 'zzz')
             page.keyboard.press('Enter'); verdict(bon, 'carte'); capture('carte-verso')

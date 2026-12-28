@@ -17,7 +17,8 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/vocabulaire.js` | Onglet Vocabulaire, pluriels automatiques, cartes |
 | `js/entrainement.js` | Onglet S'entraîner : affiches, questions, conjugaison, rédaction |
 | `js/exercice.js` | Cadre commun des exercices (décor, question, carte, résultat) |
-| `js/illustrations.js` | Illustrations dessinées en SVG |
+| `js/illustrations.js` | Illustrations des exercices dessinées en SVG |
+| `js/donnees/images.js`, `js/donnees/dessins.js` | Mots illustrés sur les cartes, et leurs dessins (dessins maison et Fluent Emoji recolorés, licence MIT jointe) |
 | `js/revision.js` | Révision espacée des mots |
 | `js/dictee.js` | Dictée |
 | `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |

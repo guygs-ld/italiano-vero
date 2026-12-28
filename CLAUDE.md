@@ -21,6 +21,8 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Besoin | Fichier |
 |---|---|
 | Ajouter / corriger un mot | `js/donnees/vocabulaire.js` : une ligne `italien|français|exemple|traduction` sous `#catégorie`. Pluriel irrégulier → `PLO`, sans pluriel → `NP` |
+| Illustrer un mot sur les cartes | `js/donnees/images.js` : ajouter le mot à la ligne d’un dessin existant (`dessin: mot; mot`) |
+| Dessins des cartes (SVG) | `js/donnees/dessins.js` (400 Ko, ne pas le lire en entier : `grep -o "^'[^']*'"` donne les noms) |
 | Questions de grammaire (S’entraîner) | `js/donnees/questions.js` |
 | Fiches de grammaire (textes, exemples) | `js/donnees/grammaire.js` (`GX`, `EXS`) et la mise en page dans `js/grammaire.js` |
 | Conjugaisons | `js/donnees/conjugaison.js` |
@@ -50,6 +52,9 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir 
 - `exoPage(x,{title,stage,body,back,prog})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
 - S’entraîner et la session du jour utilisent les mêmes vues (`questionView`, `carteView`, `dicteeView`) : une retouche vaut pour les deux.
+- Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
+  laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). De l’italien vers le français, le dessin
+  n’apparaît qu’au verso, sinon il donnerait la réponse. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
 - Résultat : `verdict(ok,html,presque)` ; bouton du bas toujours au même endroit : `act(id,label)`.
 - Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement
   (sa barre oblique est trop fine : passer par `barre()` pour « stanco/a »).
@@ -58,6 +63,7 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir 
 - Onglets Vocabulaire et Grammaire : le contenu d’une section n’est créé qu’à son ouverture (événement `toggle`).
   Ne pas tout construire d’avance.
 - Recherche du vocabulaire : index préparé une fois (`vocabIndex`) et saisie différée de 150 ms.
+- `js/donnees/dessins.js` n’est pas dans les `<script>` de `index.html` : il est chargé par `dessinsCharge()` à l’ouverture des exercices.
 - Les listes dérivées sont mises en cache (`allWords`, `wotdList`, `wotdOk`, `GRAM`) : si on ajoute des mots
   pendant l’exécution, remettre ces caches à `null`.
 - `sw.js` sert les fichiers depuis le téléphone ; seule la page est vérifiée sur le réseau.
