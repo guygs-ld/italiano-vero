@@ -78,7 +78,6 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 
 /* Résultat */
 .vd{display:flex;gap:12px;margin-top:14px;padding:14px 16px;border-radius:var(--rx);background:var(--surface);color:var(--ink);animation:vd .24s ease-out both;scroll-margin:20px 0 96px}
-[data-x=q] .vd{padding:16px 0 0;border-top:1px solid var(--line-2);border-radius:0;background:none}
 .vi{flex:none;margin-top:3px;color:var(--ok)}
 .vd.ko .vi{color:var(--ko)}
 .vi svg.i{width:22px;height:22px;stroke-width:2.4}
@@ -96,7 +95,20 @@ body[data-x=v] #view :focus-visible{outline-color:#f4ecdb}
 [data-x] .in.ok{border-color:var(--ok);background:var(--surface);color:var(--ok);font-weight:600}
 [data-x] .in.ko{border-color:var(--ko);background:var(--surface);color:var(--ko)}
 
-/* ---------- Questions : le portique ---------- */
+/* ---------- Questions : le portique, puis la place ---------- */
+/* Pendant une question, toute la page est la place : ciel vert, réponses et résultat posés par-dessus le décor (js/place.js). */
+body[data-x=q]:has(.place){--pg:var(--top);--gb:#f4ecdb;--gt:#29483c}
+body[data-x=q]:has(.place) #view{min-height:100dvh}
+[data-x=q] .stage:has(.place){flex:1;display:flex;flex-direction:column;overflow:clip}
+.stage:has(.place)~.xbody{display:none}
+.stage>:is(.xbar,.qz,.opts,.ig,#fb){position:relative;z-index:1}
+[data-x=q] .stage .act{background:none}
+[data-x=q] .stage .opt,[data-x=q] .stage .ig .in{border-color:transparent}
+[data-x=q] .stage .opt.ok{border-color:var(--ok)}[data-x=q] .stage .opt.ko{border-color:var(--ko)}
+.place{position:absolute;left:0;width:100%;overflow:visible;font-family:var(--disp);pointer-events:none}
+.place .hh,.place .mm{transform-origin:0 0}.place .cloche{transform-origin:284px 40px}.place .pedale{transform-origin:340px 208px}
+.place .rond2{transform-box:fill-box;transform-origin:center}.place .aile path{transform-origin:0 -7.5px}
+[data-theme=dark] .place{filter:brightness(.74)}
 [data-x=q] .intro .art{width:100vw;height:clamp(150px,24svh,230px);margin:6px 0 0 calc(50% - 50vw)}
 .qz{display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:clamp(170px,32svh,300px);padding:10px 0 34px;text-align:center}
 .q{margin:0;font:400 clamp(1.55rem,6.8vw,2.1rem)/1.38 var(--disp);overflow-wrap:break-word;text-wrap:balance}

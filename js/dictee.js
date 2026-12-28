@@ -38,19 +38,18 @@ function dCompare(expected,typed){
  return {res,extra,ok:res.every(r=>r.k==='ok')&&!extra.length};
 }
 
-// Affiche une dictée. La radio sert de bouton d’écoute ; le petit bouton à droite lit plus lentement.
+// Affiche une dictée. Rien ne se lit tout seul (voulu par Guy) : la radio sert de bouton d’écoute ; le petit bouton à droite lit plus lentement.
 // o : {title, back, ctrl (cadran de réglage), onNext}
 function dicteeView(item,o){
  if(!canSay){exoPage('d',{...o,stage:'<p class="big">Pas de voix ici</p><p class="xdef">La lecture audio n’est pas disponible sur cet appareil : la dictée ne peut pas fonctionner.</p>'});return}
  exoPage('d',{...o,stage:`<div class="radio"><button class="hp" id="dp" aria-label="Écouter la phrase"><span class="hpi">${ic('play')}</span></button>
    <div class="reglages"><div class="cadran">${o.ctrl}</div><button class="lent" id="ds"><span class="bouton"></span>Plus lentement</button></div></div>
-  <div class="papier"><textarea class="ta dt" id="dt" rows="3" placeholder="Écris ce que tu entends…" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta dictée"></textarea></div>
+  <div class="papier"><textarea class="ta dt" id="dt" rows="3" placeholder="Appuie sur lecture, puis écris ce que tu entends…" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta dictée"></textarea></div>
   <div class="acc" role="group" aria-label="Lettres accentuées">${['à','è','é','ì','ò','ù'].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
   <div id="dr"></div>${ART.mer}`,body:act('dv','Vérifier')});
  const ta=$('#dt'),hp=$('#dp'),lire=r=>{hp.classList.add('on');say(item.it,r,()=>hp.classList.remove('on'));clearTimeout(lire.t);lire.t=setTimeout(()=>hp.classList.remove('on'),1500+item.it.length*(r<.7?170:110))};
  hp.onclick=()=>lire(.85);$('#ds').onclick=()=>lire(.55);
  V.querySelectorAll('.acc .chip').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.c,s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+c+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+1}});
- setTimeout(()=>{if(hp.isConnected)lire(.85)},350);
  $('#dv').onclick=()=>{
   if(!ta.value.trim()){$('#dr').innerHTML='<p class="xnote">Écris d’abord ce que tu as entendu.</p>';return}
   const c=dCompare(item.it,ta.value);ta.disabled=true;V.querySelector('.acc').remove();

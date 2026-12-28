@@ -21,6 +21,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/table.js` | Table de café des cartes : objets qui s'animent au toucher, proverbes du carnet |
 | `js/donnees/images.js`, `js/donnees/dessins.js` | Mots illustrés sur les cartes, et leurs dessins (dessins maison et Fluent Emoji recolorés, licence MIT jointe) |
 | `js/revision.js` | Révision espacée des mots |
+| `js/place.js` | Place italienne des questions : objets qui s'animent au toucher, heure en toutes lettres |
 | `js/dictee.js` | Dictée |
 | `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |
 | `js/sauvegarde.js` | Télécharger et restaurer la progression |

@@ -1,5 +1,5 @@
 // Cadre commun des exercices : chaque exercice a son décor (attribut data-x sur <body>, couleurs dans css/exercices.css).
-//   q : le portique (questions)    c : la façade, puis le tableau (conjugaison)    v : les cartes (vocabulaire)
+//   q : le portique au choix du thème, puis la place (questions, js/place.js)    c : la façade, puis le tableau (conjugaison)    v : les cartes (vocabulaire)
 //   d : la radio (dictée)          r : la correspondance (rédaction)
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
@@ -51,14 +51,14 @@ function qPrompt(s,titre){
 // q : {q, o, a | t, ans ; e, x} · o : {title, back, write, idx, next}
 function questionView(q,o){
  const w=o.write,ans=q.ans||q.o[q.a],idx=o.idx||sh([0,1,2]);
- exoPage('q',{...o,stage:`<div class="qz">${qPrompt(q.q,o.title)}</div>`,
-  body:(w?`<div class="ig"><input class="in" id="wa" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="wk">Valider</button></div>`
+ exoPage('q',{...o,stage:`<div class="qz">${qPrompt(q.q,o.title)}</div>`+(w?`<div class="ig"><input class="in" id="wa" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="wk">Valider</button></div>`
    :`<div class="opts">${idx.map(k=>`<button class="opt" data-k="${k}"><span class="rond">${ic('check')}${ic('x')}</span><span lang="it">${q.o[k]}</span></button>`).join('')}</div>`)+'<div id="fb"></div>'});
+ placePose();
  const gp=$('#gp');
  const fin=(good,note='')=>{
   gp.textContent=ans;gp.className='gap '+(good?'ok':'ko');
   $('#fb').innerHTML=verdict(good,`<p>${good?note:`La réponse était <b lang="it">${ans}</b>. `}${nb(q.e)}</p><p class="x" lang="it">${phrase(q.x)}</p>`);
-  V.querySelector('.xbody').insertAdjacentHTML('beforeend',act('nx','Question suivante'));
+  $('#fb').insertAdjacentHTML('afterend',act('nx','Question suivante'));
   $('#nx').onclick=o.next;$('#nx').focus({preventScroll:true});montre();
  };
  if(w){

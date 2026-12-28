@@ -126,6 +126,26 @@ if sync_playwright:
                     if theme == 'mix' and not bon:
                         capture(f'question-{fmt}')
                     page.click('#nx')
+        # La place : chaque objet s’anime sans erreur, sans toucher à la réponse en cours ; le décor reste sous les réponses.
+        page.evaluate("QM='write';cat='prep';startQuiz()"); page.fill('#wa', 'zz')
+        for objet, effet in [('lanternes', "PLACE.lum&&o.querySelector('.feu').getAttribute('opacity')==='1'"), ('campanile', "PLACE.h!==null&&document.querySelector('.eit').textContent.length>5"),
+                             ('fontaine', 'true'), ('velo', 'true'), ('pigeons', "o.querySelector('.pig').getAnimations().length===0")]:
+            page.evaluate(f"document.querySelector('[data-o={objet}] > rect[fill-opacity=\"0\"]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))")
+            attendu(f'« {objet} » ne s’anime pas', page.evaluate("document.querySelector('.place').getAnimations({subtree:true}).length>0"))
+            page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=15000)
+            attendu(f'« {objet} » : état final inattendu', page.evaluate(f"(()=>{{const o=document.querySelector('[data-o={objet}]');return !!({effet})}})()"))
+        attendu('la place a changé la réponse en cours', page.input_value('#wa') == 'zz' and page.locator('.vd').count() == 0)
+        page.evaluate('ask()')
+        attendu('les lanternes doivent rester allumées à la question suivante', page.evaluate("document.querySelector('.feu').getAttribute('opacity')") == '1')
+        attendu('heure en toutes lettres incorrecte', page.evaluate("[heure(780),heure(570),heure(645),heure(0),heure(1435)].map(h=>h.join(' ')).join('|')")
+                == 'È l’una. Il est une heure.|Sono le nove e mezza. Il est neuf heures et demie.|Sono le undici meno un quarto. Il est onze heures moins le quart.|Sono le dodici. Il est minuit.|Sono le dodici meno cinque. Il est minuit moins cinq.')
+        for larg, haut in [(320, 568), (360, 640), (375, 547), (390, 844), (1180, 800)]:
+            page.set_viewport_size({'width': larg, 'height': haut})
+            for fmt in ['qcm', 'write']:
+                page.evaluate("(m)=>{QM=m;cat='passato';startQuiz()}", fmt)
+                attendu(f'la place passe derrière les réponses ({larg}×{haut}, {fmt})', page.evaluate("(()=>{const s=document.querySelector('.place');return s.style.visibility==='hidden'||s.getBoundingClientRect().top>=Math.max(...[...document.querySelectorAll('.opts,.ig')].map(e=>e.getBoundingClientRect().bottom))})()"))
+                attendu(f'question {larg}×{haut} : l’écran défile avant la réponse', page.evaluate('document.documentElement.scrollHeight<=innerHeight'))
+        page.set_viewport_size({'width': 390, 'height': 844})
         ouvrir('c'); capture('conjugaison-temps')
         page.click('[data-cj=all]')
         for bon in [True, False]:
@@ -189,7 +209,17 @@ if sync_playwright:
             page.click('#ck')
         page.click('#rt2'); attendu('« Retourner la carte » sans effet', page.locator('.flip.on').count() == 1)
         page.click('#wd2'); attendu('le sens ne change pas', page.evaluate('W.dir') == 'fr')
-        ouvrir('d')
+        # Dictée : rien ne se lit tout seul, seulement au toucher.
+        page.evaluate("()=>{window.LU=0;window.say=()=>{LU++}}")
+        ouvrir('d'); page.wait_for_timeout(700)
+        if page.evaluate('canSay'):
+            attendu('dictée : la phrase se lit toute seule', page.evaluate('LU') == 0)
+            page.click('#dp'); attendu('dictée : le bouton de lecture ne lit rien', page.evaluate('LU') == 1)
+            page.click('[data-l=long]'); page.wait_for_timeout(700); attendu('dictée : lecture seule après un réglage', page.evaluate('LU') == 1)
+            page.fill('#dt', 'zzz'); page.click('#dv'); page.click('#dn'); page.wait_for_timeout(700)
+            attendu('dictée : la phrase suivante se lit toute seule', page.evaluate('LU') == 1)
+        else:
+            problemes.append('dictée : lecture automatique non vérifiée')
         if page.evaluate('canSay'):
             for bon in [True, False]:
                 page.fill('#dt', page.evaluate('DI.it') if bon else 'zzz'); page.click('#dv'); verdict(bon, 'dictée')

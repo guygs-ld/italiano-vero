@@ -35,6 +35,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Cadre commun des exercices, vue question, vue carte, résultat | `js/exercice.js` |
 | Illustrations SVG (`ART`) | `js/illustrations.js` |
 | Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table`) |
+| Place des questions : dessin, gestes au toucher (lanternes, fontaine, campanile, vélo, pigeons), heure en toutes lettres | `js/place.js` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
 | Dictée | `js/dictee.js` |
@@ -49,9 +50,9 @@ Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` e
 ## Univers visuel des exercices
 Registre voulu par Guy : **sobre et adulte, pas enfantin**. Couleurs sourdes, aplats, filets fins, angles discrets ; illustrations
 façon affiche de voyage ou planche botanique ; ni confettis, ni rebonds, ni boutons en relief, ni points d’exclamation dans les résultats.
-Chaque exercice a son lieu et sa couleur : q portique (vert bouteille), c façade au choix du temps, puis tableau (brique), v table de café (bois sombre ; Guy n’aimait pas les citrons),
+Chaque exercice a son lieu et sa couleur : q portique au choix du thème, puis place italienne (vert bouteille), c façade au choix du temps, puis tableau (brique), v table de café (bois sombre ; Guy n’aimait pas les citrons),
 d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardoise).
-- `exoPage(x,{title,stage,body,back,prog})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
+- `exoPage(x,{title,right,stage,body,back})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
 - Affiches de S’entraîner : six, en deux colonnes égales (trois sur ordinateur) ; sous-titre court, sur une ligne.
 - Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
@@ -59,6 +60,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
   sens** : Guy apprend, l’image l’aide à découvrir un mot inconnu. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
 - Cartes sur téléphone : tout tient dans la fenêtre, **aucun défilement** (voulu par Guy). `#view` est fixe, la carte (`--fc`) s’adapte à la hauteur,
   la table prend le reste ; clavier ouvert, `cale()` (`js/exercice.js`) réduit l’écran à la hauteur visible. Une seule ligne en haut (retour, catégorie, sens).
+- Questions : la place occupe tout l’espace libre sous les réponses (`placeCale()`), jamais derrière elles ; le résultat se pose par-dessus.
+- Dictée : la phrase ne se lit jamais toute seule (voulu par Guy), seulement au toucher de la radio.
 - Le clavier du téléphone ne s’ouvre jamais tout seul (voulu par Guy) : pour placer le curseur dans un champ, passer par `curseur(e)`, pas `e.focus()`.
 - Conjugaison : la lisibilité d’abord (Guy trouvait les fenêtres illisibles). Une ligne par personne, trois formes à écrire, terminaison en gras,
   police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.

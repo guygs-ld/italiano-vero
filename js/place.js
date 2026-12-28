@@ -1,0 +1,125 @@
+// La place, décor des questions : un petit geste par objet, au toucher ou au clic (déclencheur commun : js/table.js).
+//   lanternes : s’allument sous les arcades, s’éteignent au toucher suivant   ·   pigeons : montent sur la corniche, puis reviennent
+//   fontaine : le jet s’élève et retombe   ·   campanile : la cloche sonne et une enseigne donne l’heure en italien
+//   vélo : la roue tourne, la sonnette tinte
+// Le dessin tient dans 390 × 240, le bas toujours en place ; il se prolonge de chaque côté et vers le bas (il dépasse du cadre SVG).
+// Les lanternes et l’horloge gardent leur état d’une question à l’autre ; rien n’est enregistré.
+const PLACE={lum:false,h:null,vu:false};   // h : heure affichée, en minutes (null : l’heure réelle)
+
+const SCENE=(()=>{
+ const C=ART.C,f=n=>+n.toFixed(2),p=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`,l=(d,c,w=1,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`,r=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`;
+ const zone=(x,y,w,h)=>r(x,y,w,h,'#000','fill-opacity="0"'),n=(a,b,s=1)=>Array.from({length:Math.ceil((b-a)/s)},(_,i)=>a+i*s);
+ const OMB='#75643c',SOL='#c9a765',NOIR='#22332c';
+ // Au loin : deux collines et des cyprès
+ const onde=(y,a,w)=>`M-1000 190V${y}q${w/2}-${a} ${w} 0${n(0,Math.ceil(2400/w)).map(()=>`t${w} 0`).join('')}V190z`;
+ const cypres=(x,y,h)=>p(`M${x} ${y-h}q${f(h*.13)} ${f(h*.5)} ${f(h*.1)} ${f(h*.82)}q-${f(h*.1)} ${f(h*.2)}-${f(h*.2)} 0q-${f(h*.03)}-${f(h*.32)} ${f(h*.1)}-${f(h*.82)}z`,'#1a3027');
+ const loin=p(onde(138,34,210),'#223f34')+p(onde(158,22,170),'#1d372d')+[[228,166,50],[241,168,38],[326,164,46],[338,166,58],[351,168,40],[470,166,54],[484,168,40],[590,164,46],[604,166,60],[700,166,44]].map(c=>cypres(...c)).join('');
+ // À gauche : un palais sur arcades, une lanterne sous chaque arche
+ const X=n(-10,14).map(i=>104-(13-i)*52),arche=(x,e=0)=>`M${x-18-e} 180V${136}a${18+e} ${18+e} 0 0 1 ${36+2*e} 0V180z`;
+ const palais=r(-600,58,730,122,C.sa)+r(-600,52,734,7,C.iv)+r(-600,59,731,2.5,C.sa2)+r(-600,104,730,4,C.iv)+r(-600,108,730,1.6,C.sa2)+r(122,61,8,119,C.sa2,'fill-opacity=".55"')
+  +X.map(x=>r(x-8,70,16,25,C.iv)+r(x-6,72,12,23,'#2a3a36')+r(x-17,71,9,24,C.ve)+r(x+8,71,9,24,C.ve)+l(n(0,6).map(k=>`M${x-16} ${75+k*3.6}h7M${x+9} ${75+k*3.6}h7`).join(''),'#2c3e33',.9)+r(x-11,95,22,2,C.sa2)).join('');
+ const arcades=X.map(x=>p(arche(x,2.6),C.iv)+p(arche(x),NOIR)+p(`M${x-18} 180V136a18 18 0 0 1 5-12.500V180z`,'#a98d62')).join('');
+ const lanternes=`<g class="obj" data-o="lanternes">${X.filter(x=>x>-560).map(x=>`<g class="lan">${p(arche(x),'#cf8a3c','class="lueur" opacity="0"')}${l(`M${x} 118v9`,C.sa2,.9)}<circle class="halo" cx="${x}" cy="134" r="15" fill="#ffe2a0" opacity="0"/>${p(`M${x-4.5} 129.500l1.500-3h6l1.500 3zM${x-3.2} 140h6.400l-1 2h-4.400z`,'#11201a')}${p(`M${x-4} 129.500h8l-1 10.500h-6z`,'#5c6a5c')}${p(`M${x-4} 129.500h8l-1 10.500h-6z`,'#fff1c4','class="feu" opacity="0"')}</g>`).join('')}${zone(-600,112,730,68)}</g>`;
+ // Le sol : dalles en perspective, ombres portées vers la gauche
+ const sol=r(-1000,180,2400,900,SOL)+l('M-1000 187H1400M-1000 197H1400M-1000 212H1400M-1000 234H1400'+n(-14,15).map(i=>`M${f(195+i*34)} 180L${f(195+i*150)} 260`).join(''),'#b7935a',.8)
+  +p('M130 180L98 194H-600V180z',OMB,'fill-opacity=".45"')+p('M264 180h40l-62 24h-62z',OMB,'fill-opacity=".4"');
+ // Le campanile : cloche, horloge
+ const T=284,tic=n(0,12).map(i=>{const a=i*Math.PI/6,q=i%3?11:10;return `M${f(T+q*Math.sin(a))} ${f(87-q*Math.cos(a))}L${f(T+12.4*Math.sin(a))} ${f(87-12.4*Math.cos(a))}`}).join('');
+ const campanile=`<g class="obj" data-o="campanile">${r(264,30,40,150,C.sa)+r(264,30,9,150,C.sa2,'fill-opacity=".75"')}${p('M260 28L284 3L308 28z',C.br2)+p('M260 28L284 3L277 28z',C.br)}${r(260,27,48,5,C.iv)+r(261,64,46,4,C.iv)+r(264,68,40,1.6,C.sa2)+r(261,107,46,3.6,C.iv)+r(264,110.6,40,1.6,C.sa2)}
+  ${p('M273 64V47a11 11 0 0 1 22 0V64z',NOIR)}<g class="cloche">${l('M284 39v5','#c7a866',1.6)+p('M284 42c5 0 5.500 5 6 9 .3 2.500 1.500 3.500 2.500 5h-17c1-1.500 2.200-2.500 2.500-5 .5-4 1-9 6-9z','#c7a866')}<circle cx="284" cy="57.500" r="1.800" fill="#8a6d35"/></g>
+  <g class="sons" fill="none" stroke="${C.iv}" stroke-width="1.500" stroke-linecap="round">${['M254 42q-5 8 0 16','M314 42q5 8 0 16','M247 38q-8 12 0 24','M321 38q8 12 0 24'].map(d=>`<path d="${d}" opacity="0"/>`).join('')}</g>
+  <circle cx="${T}" cy="87" r="15" fill="${C.br}"/><circle cx="${T}" cy="87" r="13.400" fill="#fbf6ea"/>${l(tic,C.ink,.9)}<g transform="translate(${T} 87)">${l('M0 1.500V-6.600',C.ink,2,'class="hh" stroke-linecap="round"')+l('M0 2V-10.200',C.ink,1.200,'class="mm" stroke-linecap="round"')}<circle r="1.300" fill="${C.br}"/></g>
+  ${p('M280 146v-14a4 4 0 0 1 8 0v14z',NOIR)}${zone(254,0,60,180)}</g>`;
+ // La fontaine
+ const jets=['M196 142C195 112 187 110 183 130C181 142 180 152 179 172','M196 142C197 112 205 110 209 130C211 142 212 152 213 172','M196 142C194 100 176 98 170 126C167 142 166 156 165 174','M196 142C198 100 216 98 222 126C225 142 226 156 227 174','M196 142V96'];
+ const fontaine=`<g class="obj" data-o="fontaine">${p('M150 201q-34 5-46 9h62z',OMB,'fill-opacity=".4"')}${p('M149 176c1 13 8 20 20 25h54c12-5 19-12 20-25z',C.sa)+p('M149 176c1 13 8 20 20 25h12c-12-6-18-13-19-25z',C.sa2)}${r(163,199,66,5,C.iv)+r(163,204,66,1.8,C.sa2)}<ellipse cx="196" cy="176" rx="48" ry="7.600" fill="${C.iv}"/><ellipse cx="196" cy="176.600" rx="43" ry="5.800" fill="#55807f"/>
+  <g fill="none" stroke="#a9c9c2" stroke-width="1">${[165,227,196].map(x=>`<ellipse class="rond2" cx="${x}" cy="177" rx="6" ry="1.500" opacity="0"/>`).join('')}</g>${p('M191 176l2-22h6l2 22q-5 2.500-10 0z',C.sa)+p('M191 176l2-22h2l-1 23z',C.sa2)}${p('M176 146c2 6 10 9 20 9s18-3 20-9z',C.sa)+p('M176 146c2 6 8 8.500 15 9-5-2.500-7-5-8-9z',C.sa2)}<ellipse cx="196" cy="146" rx="20" ry="3.400" fill="${C.iv}"/><ellipse cx="196" cy="146.300" rx="17" ry="2.300" fill="#55807f"/>${p('M194 146l1-6h2l1 6z',C.sa2)}
+  ${l('M178 148c-3 6-4 14-4 26M214 148c3 6 4 14 4 26','#cfe3dd',1.4,'stroke-opacity=".75" stroke-linecap="round"')}
+  <g fill="none" stroke="#e3f0ec" stroke-width="1.900" stroke-linecap="round">${jets.map(d=>`<path class="jet" d="${d}" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0"/>`).join('')}</g>${zone(146,96,100,112)}</g>`;
+ // Le vélo, sur sa béquille
+ const roue=(x,c)=>`<g transform="translate(${x} 208)"><circle r="14.500" fill="none" stroke="${C.ink}" stroke-width="2"/><circle r="12.600" fill="none" stroke="#e9dcc0" stroke-width=".7"/><g class="${c}">${l(n(0,6).map(i=>{const a=i*Math.PI/6;return `M${f(12.5*Math.cos(a))} ${f(12.5*Math.sin(a))}L${f(-12.5*Math.cos(a))} ${f(-12.5*Math.sin(a))}`}).join(''),C.ink,.55)}</g><circle r="1.800" fill="${C.ink}"/></g>`;
+ const velo=`<g class="obj" data-o="velo">${p('M314 222h54l-20 6h-60z',OMB,'fill-opacity=".45"')}${roue(320,'av2')+roue(360,'arr')}${l('M341 209l5 14',C.ink,1.5)}${l('M325 186L320 208M326.500 191L352 189M327 193L340 208L352 188M340 208H360L351.500 190',C.br2,2.300,'stroke-linejoin="round" stroke-linecap="round"')}${l('M352 189l1-6M325 186l-1-6c-3-1-6 0-7 3',C.ink,1.800,'stroke-linecap="round"')}${p('M346 183c3-3 9-3 14-1.500 1 .5.5 2-1 2-4 .3-8 1-11 .8z',C.ink)}<circle cx="324.500" cy="178.800" r="2.300" fill="#c7a866"/>
+  <g class="pedale">${l('M340 208l4.500 6.500M340 208l-4.500-6.500',C.ink,1.600)+l('M341.500 215h6M332.500 201h6',C.ink,2)}</g><circle cx="340" cy="208" r="3.600" fill="none" stroke="${C.ink}" stroke-width="1.300"/><g class="ding" fill="none" stroke="${C.iv}" stroke-width="1.200" stroke-linecap="round"><path d="M319 172q5-4 10 0" opacity="0"/><path d="M315.500 168q9-7 18 0" opacity="0"/></g>${zone(300,164,80,64)}</g>`;
+ // Les pigeons. data-x, data-y : place au sol ; data-t : place sur la corniche
+ const pigeon=(x,y,s,t)=>`<g class="pig" data-x="${x}" data-y="${y}" data-s="${s}" data-t="${t}" transform="translate(${x} ${y}) scale(${s} 1)"><g class="pattes">${l('M-1-1v3.500M2-1v3.500',C.br2,.9)}</g>${p('M9-13.500c2.200 0 3.400 1.500 3.300 3.200l2.200 1-2.400.6C11.500-3 6-.5 0-.8-4-1-9-1.500-15-4.500l5-1.800C-6-9.500 0-10 4-9.500 6-10.500 6-13.500 9-13.500z','#56666d')}${p('M6.300-11.500c1.600 1.800 3.600 2.400 5.600 2.300C11-6.500 8.500-5 5.500-5 4.500-7 5.500-9.500 6.300-11.500z','#4d7368')}<circle cx="9.600" cy="-11.400" r=".7" fill="${C.iv}"/>${p('M4-8.500C0-9.500-6-8-12.500-4.300-6-3 1-3 4-8.500z','#3d4b52','class="pliee"')}<g class="aile" opacity="0">${p('M4-7.500C2-15-5-20-13-20c3 4 2 8 5 12.500z','#3d4b52')}</g></g>`;
+ const pigeons=`<g class="obj" data-o="pigeons">${p('M40 217l40-1 34 1-10 2.500H48z',OMB,'class="omp" fill-opacity=".35"')}${zone(28,192,100,34)}${pigeon(52,214,1,34)+pigeon(80,221,-1,86)+pigeon(106,212,-1,112)}</g>`;
+ const enseigne=`<g class="ens" opacity="0" pointer-events="none"><path d="M-9-5L0 0-9 5z" fill="#fbf6ea"/><rect class="cadre" x="-150" y="-22" height="44" rx="4" fill="#fbf6ea"/><rect class="filet" x="-147" y="-19" height="38" rx="2.500" fill="none" stroke="#c9b88f" stroke-width=".8"/><text class="eit" lang="it" y="-2" text-anchor="middle" font-size="13.500" fill="${C.ink}" font-family="Gloock,Georgia,serif"></text><text class="efr" y="12.500" text-anchor="middle" font-size="10.400" fill="${C.br}" font-family="Inter,system-ui,sans-serif"></text></g>`;
+ return `<svg class="place" viewBox="0 0 390 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${loin}${palais}${arcades}${sol}${lanternes}${campanile}${fontaine}${velo}${pigeons}<g transform="translate(262 87)">${enseigne}</g></svg>`;
+})();
+
+// Donne au décor la place libre sous les réponses, puis remet lanternes et horloge comme elles étaient.
+function placeCale(){
+ const s=V.querySelector('.place');if(!s)return;
+ const bas=Math.max(...[...V.querySelectorAll('.opts,.ig')].map(e=>e.getBoundingClientRect().bottom)),haut=V.getBoundingClientRect().top;
+ const libre=Math.max(innerHeight,400)-(bas-haut)-14,h=Math.min(libre,240*Math.min(innerWidth,520)/390);
+ s.style.height=Math.round(h)+'px';s.style.top=Math.round(Math.max(innerHeight,bas-haut+14+h)-h)+'px';s.style.visibility=h<84?'hidden':'';
+}
+function placePose(){
+ V.querySelector('.stage').insertAdjacentHTML('beforeend',SCENE);placeCale();
+ if(PLACE.lum)V.querySelectorAll('.place .lueur,.place .feu,.place .halo').forEach(e=>e.setAttribute('opacity',e.matches('.feu')?1:e.matches('.halo')?.38:.42));
+ aiguilles(PLACE.h??maintenant());
+}
+addEventListener('resize',placeCale);
+
+// ---------- L’heure ----------
+const maintenant=()=>{const d=new Date();return d.getHours()*60+Math.round(d.getMinutes()/5)*5};
+function aiguilles(m){const g=V.querySelector('.place');g.querySelector('.hh').style.transform=`rotate(${m/2}deg)`;g.querySelector('.mm').style.transform=`rotate(${m*6}deg)`}
+// Heure en toutes lettres (minutes multiples de 5) : [italien, français]. Après la demie, on retranche à l’heure suivante.
+function heure(m){
+ m=(m+1440)%1440;const mn=m%60,moins=mn>30,h=(Math.floor(m/60)+(moins?1:0))%24,k=h%12;
+ const I=['dodici','una','due','tre','quattro','cinque','sei','sette','otto','nove','dieci','undici'],F=['','une heure','deux heures','trois heures','quatre heures','cinq heures','six heures','sept heures','huit heures','neuf heures','dix heures','onze heures'];
+ const i={0:'',5:' e cinque',10:' e dieci',15:' e un quarto',20:' e venti',25:' e venticinque',30:' e mezza',35:' meno venticinque',40:' meno venti',45:' meno un quarto',50:' meno dieci',55:' meno cinque'}[mn];
+ const fr={0:'',5:' cinq',10:' dix',15:' et quart',20:' vingt',25:' vingt-cinq',30:k?' et demie':' et demi',35:' moins vingt-cinq',40:' moins vingt',45:' moins le quart',50:' moins dix',55:' moins cinq'}[mn];
+ return [(k===1?'È l’una':'Sono le '+I[k])+i+'.','Il est '+(k?F[k]:h?'midi':'minuit')+fr+'.'];
+}
+
+// ---------- Gestes ----------
+Object.assign(GESTES,{
+ async lanternes(o){
+  const on=PLACE.lum=!PLACE.lum;
+  // La plus proche de la fontaine d’abord, puis les autres de proche en proche.
+  await Promise.all([...o.querySelectorAll('.lan')].reverse().map((g,i)=>Promise.all([['.lueur',.42],['.feu',1],['.halo',.38]].map(([s,v])=>{
+   const e=g.querySelector(s);return joue(e,[{opacity:on?0:v},{opacity:on?v:0}],on?420:260,{delay:i*(on?170:70),fill:'both'}).then(()=>{e.setAttribute('opacity',on?v:0);e.getAnimations().forEach(a=>a.cancel())})}))));
+ },
+ async fontaine(o){
+  o.querySelectorAll('.rond2').forEach((e,i)=>[0,1,2].forEach(k=>joue(e,[{transform:'translate(0,0) scale(.5)',opacity:.9},{transform:'translate(0,0) scale(2.200)',opacity:0}],1000,{delay:700+i*160+k*800,easing:'ease-out'})));
+  await Promise.all([...o.querySelectorAll('.jet')].map((e,i)=>{const d=i===4?0:i<2?120:260;
+   return joue(e,[{strokeDashoffset:1,opacity:1,offset:0},{strokeDashoffset:0,opacity:1,offset:.24},{strokeDashoffset:0,opacity:1,offset:.74},{strokeDashoffset:i===4?1:-1,opacity:1,offset:.99},{strokeDashoffset:i===4?1:-1,opacity:0,offset:1}],3400,{delay:d,easing:'linear'})}));
+ },
+ async campanile(o){
+  const e=V.querySelector('.place .ens'),avant=PLACE.h??maintenant();
+  // Premier toucher : l’heure qu’il est. Ensuite, une autre heure à chaque fois.
+  let m=avant;if(PLACE.vu)while(m%720===avant%720)m=5*Math.floor(Math.random()*288);
+  PLACE.vu=true;PLACE.h=m;
+  joue(o.querySelector('.cloche'),[0,17,-15,13,-11,8,-5,2,0].map(a=>({transform:`rotate(${a}deg)`})),2300);
+  o.querySelectorAll('.sons path').forEach((s,i)=>[0,1,2].forEach(k=>joue(s,[{opacity:0},{opacity:.8,offset:.3},{opacity:0}],620,{delay:120+k*560+(i>1?140:0)})));
+  const tour=((m-avant)%720+720)%720;if(tour)await glisse(500+tour*1.7,k=>aiguilles(avant+tour*k));aiguilles(m);
+  const [it,fr]=heure(m),a=e.querySelector('.eit'),b=e.querySelector('.efr');a.textContent=it;b.textContent=fr;
+  const w=Math.max(a.getComputedTextLength(),b.getComputedTextLength())+26;
+  e.querySelector('.cadre').setAttribute('width',w);e.querySelector('.cadre').setAttribute('x',-8-w);e.querySelector('.filet').setAttribute('width',w-6);e.querySelector('.filet').setAttribute('x',-5-w);[a,b].forEach(t=>t.setAttribute('x',-8-w/2));
+  // Petit décor : l’enseigne grandit pour rester lisible, sans sortir de l’écran.
+  const s=o.getScreenCTM().a,k=Math.max(1,Math.min(1/s,(254+(innerWidth/s-390)/2)/(w+8)));e.setAttribute('transform',`scale(${k.toFixed(3)})`);
+  await joue(e,[{opacity:0},{opacity:1}],260,{fill:'forwards'});
+  await new Promise(ok=>setTimeout(ok,3600));
+  await joue(e,[{opacity:1},{opacity:0}],320,{fill:'forwards'});
+ },
+ async velo(o){
+  o.querySelectorAll('.ding path').forEach((s,i)=>[0,1].forEach(k=>joue(s,[{opacity:0},{opacity:1,offset:.3},{opacity:0}],420,{delay:k*300+i*90})));
+  joue(o.querySelector('.pedale'),[{transform:'rotate(0)'},{transform:'rotate(-720deg)'}],2400,{easing:'cubic-bezier(.3,.1,.3,1)'});
+  await joue(o.querySelector('.arr'),[{transform:'rotate(0)'},{transform:'rotate(-1980deg)'}],3800,{easing:'cubic-bezier(.2,.2,.15,1)'});
+ },
+ async pigeons(o){
+  // Vol en courbe, échantillonné ; l’oiseau regarde du côté où il va.
+  const vol=(g,a,b,c,ms,d)=>{const t=[],n=26;for(let i=0;i<=n;i++){const k=i/n,q=1-k,x=q*q*a[0]+2*q*k*c[0]+k*k*b[0],y=q*q*a[1]+2*q*k*c[1]+k*k*b[1],s=b[0]>=c[0]?(k<.5&&c[0]<a[0]?-1:1):(k<.5&&c[0]>a[0]?1:-1);t.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s},1)`})}
+   const ail=g.querySelector('.aile'),pli=g.querySelector('.pliee'),pat=g.querySelector('.pattes'),bat=Math.round(ms/150);
+   joue(ail,[{opacity:1},{opacity:1}],ms,{delay:d});[pli,pat].forEach(e=>joue(e,[{opacity:0},{opacity:0}],ms,{delay:d}));
+   joue(ail.firstElementChild,[{transform:'scaleY(1)'},{transform:'scaleY(-.55)'},{transform:'scaleY(1)'}],ms/bat,{delay:d,iterations:bat});
+   return joue(g,t,ms,{delay:d,easing:'cubic-bezier(.35,.1,.45,1)',fill:'forwards'})};
+  const P=[...o.querySelectorAll('.pig')],sol=g=>[+g.dataset.x,+g.dataset.y],toit=g=>[+g.dataset.t,51];
+  const om=o.querySelector('.omp');joue(om,[{opacity:1},{opacity:0}],700,{delay:150,fill:'forwards'});
+  await Promise.all(P.map((g,i)=>vol(g,sol(g),toit(g),[sol(g)[0]+(i-.5)*46,78],1500+i*120,(2-i)*130)));
+  await new Promise(ok=>setTimeout(ok,calme.matches?600:1900));
+  joue(om,[{opacity:0},{opacity:1}],700,{delay:1250,fill:'forwards'});
+  await Promise.all(P.map((g,i)=>vol(g,toit(g),sol(g),[toit(g)[0]+(1-i)*40+20,120],1700+i*100,i*260).then(()=>g.getAnimations().forEach(a=>a.cancel()))));
+ }
+});
