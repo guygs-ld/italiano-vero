@@ -32,6 +32,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Affiches et déroulé de S’entraîner (questions, conjugaison, rédaction) | `js/entrainement.js` |
 | Cadre commun des exercices, vue question, vue carte, résultat | `js/exercice.js` |
 | Illustrations SVG (`ART`) | `js/illustrations.js` |
+| Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table`) |
 | Onglet Aujourd’hui + session du jour | `js/session.js` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |

@@ -18,6 +18,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/entrainement.js` | Onglet S'entraîner : affiches, questions, conjugaison, rédaction |
 | `js/exercice.js` | Cadre commun des exercices (décor, question, carte, résultat) |
 | `js/illustrations.js` | Illustrations des exercices dessinées en SVG |
+| `js/table.js` | Table de café des cartes : objets qui s'animent au toucher, proverbes du carnet |
 | `js/donnees/images.js`, `js/donnees/dessins.js` | Mots illustrés sur les cartes, et leurs dessins (dessins maison et Fluent Emoji recolorés, licence MIT jointe) |
 | `js/revision.js` | Révision espacée des mots |
 | `js/dictee.js` | Dictée |

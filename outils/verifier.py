@@ -148,6 +148,16 @@ if sync_playwright:
               return ['.av','.ar'].map(f=>document.querySelectorAll('.face'+f+' .dess svg').length)}""", [mot, sens, tirage])
             attendu(f'dessin de « {mot} » ({sens}, tirage {tirage}) : {vu}', vu == [recto, verso])
         page.evaluate("W.deck=null;W.dir='it';words()")
+        # Table de café : chaque objet s’anime sans erreur, sans toucher à la carte ni à la réponse en cours.
+        page.fill('#an', 'zz')
+        for objet, effet in [('cafe', "getAnimations.call(document).some(a=>a.effect.target.matches('.cuil'))"), ('biscuit', "o.querySelector('.gateau').getAttribute('clip-path')"),
+                             ('stylo', "getComputedStyle(document.querySelector('.mot')).opacity==='1'"), ('carnet', "o.dataset.on==='1'&&o.querySelectorAll('.page text').length>=3"), ('carnet', "!o.dataset.on")]:
+            page.evaluate(f"document.querySelector('[data-o={objet}] rect[fill-opacity=\"0\"]:last-child').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))")
+            if objet != 'cafe':
+                page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=9000)
+            attendu(f'« {objet} » ne s’anime pas', page.evaluate(f"(()=>{{const o=document.querySelector('[data-o={objet}]'),getAnimations=document.getAnimations;return !!({effet})}})()"))
+        attendu('la table a changé la carte ou la réponse', page.evaluate("[document.querySelector('#an').value,document.querySelectorAll('.flip.on').length].join()") == 'zz,0')
+        page.evaluate("words()")
         for bon in [True, False]:
             page.fill('#an', page.evaluate("W.deck[W.i][1].split(/[,/]/)[0]") if bon else 'zzz')
             page.keyboard.press('Enter'); verdict(bon, 'carte'); capture('carte-verso')
