@@ -141,9 +141,9 @@ if sync_playwright:
           l.slice(i+2).split('; ').forEach(m=>{if(!wordByKey(m))r.push('mot illustré absent du vocabulaire : '+m);if(vus[m])r.push('mot illustré deux fois : '+m);vus[m]=1})});return r})()"""):
             problemes.append(souci)
         ouvrir('v'); capture('cartes')
-        # Recto français → italien : dessin visible ; italien → français : seulement au verso (il donnerait la réponse).
+        # Dessin au recto et au verso, dans les deux sens (il aide à découvrir un mot inconnu).
         # Une carte illustrable reste parfois sans dessin, et un mot abstrait n’en a jamais.
-        for mot, sens, tirage, recto, verso in [('il gatto', 'fr', .1, 1, 1), ('il gatto', 'it', .1, 0, 1), ('il gatto', 'fr', .9, 0, 0), ('il dubbio', 'fr', .1, 0, 0)]:
+        for mot, sens, tirage, recto, verso in [('il gatto', 'fr', .1, 1, 1), ('il gatto', 'it', .1, 1, 1), ('il gatto', 'fr', .9, 0, 0), ('il dubbio', 'fr', .1, 0, 0)]:
             vu = page.evaluate("""([m,s,t])=>{const R=Math.random;Math.random=()=>t;W.dir=s;W.dc=W.cat||'';W.deck=[wordByKey(m)];W.i=0;words();Math.random=R;
               return ['.av','.ar'].map(f=>document.querySelectorAll('.face'+f+' .dess svg').length)}""", [mot, sens, tirage])
             attendu(f'dessin de « {mot} » ({sens}, tirage {tirage}) : {vu}', vu == [recto, verso])

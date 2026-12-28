@@ -53,8 +53,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), s collines du soir 
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
 - S’entraîner et la session du jour utilisent les mêmes vues (`questionView`, `carteView`, `dicteeView`) : une retouche vaut pour les deux.
 - Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
-  laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). De l’italien vers le français, le dessin
-  n’apparaît qu’au verso, sinon il donnerait la réponse. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
+  laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). Le dessin est au recto **dans les deux
+  sens** : Guy apprend, l’image l’aide à découvrir un mot inconnu. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.
 - Résultat : `verdict(ok,html,presque)` ; bouton du bas toujours au même endroit : `act(id,label)`.
 - Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement
   (sa barre oblique est trop fine : passer par `barre()` pour « stanco/a »).
