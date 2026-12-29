@@ -302,8 +302,8 @@ if sync_playwright:
             attendu(f'rédaction {i} : la page doit revenir à la normale, clavier fermé', not tel.evaluate("document.body.dataset.ecrit||V.style.cssText") and tel.is_visible('.xbar'))
         clav(340); tel.tap('#rv'); clav(None); tel.wait_for_timeout(100)
         attendu('rédaction : le résultat doit s’afficher après « Vérifier »', not tel.evaluate("document.body.dataset.ecrit") and tel.is_visible('#rr'))
-        # Mosaïque : on écrit dans le sable au doigt, la page ne bouge pas, le texte reste d’une carte à l’autre ; un simple toucher et la vague efface.
-        tel.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:0});habille();W.deck=[wordByKey('il gatto'),wordByKey('il pane')];W.i=0;QS='v';words()"); tel.wait_for_timeout(80)
+        # Plage : on écrit dans le sable au doigt, la page ne bouge pas, le texte reste d’une carte à l’autre ; un simple toucher et la vague efface.
+        tel.evaluate("Object.assign(S.bar,{a:['spiaggia'],t:'spiaggia',s:0});habille();W.deck=[wordByKey('il gatto'),wordByKey('il pane')];W.i=0;QS='v';words()"); tel.wait_for_timeout(80)
         x, y = tel.evaluate("(()=>{const m=document.querySelector('.stage>.fond').getScreenCTM();return [190*m.a+m.e,150*m.d+m.f]})()")
         doigt = ctx.new_cdp_session(tel)
         for n in range(2):
@@ -344,27 +344,32 @@ if sync_playwright:
         page.evaluate("S.bar.a=RAYONS.flatMap(r=>r.a.map(a=>a[0]));save()")
         clic = "o=>document.querySelector(`.stage [data-o=${o}] rect[fill-opacity=\"0\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
         for rayon, code in page.evaluate("RAYONS.flatMap(r=>r.a.map(a=>[r.k,a[0]]))"):
-            # La mosaïque a ses propres objets : boissons et douceurs se testent sur une autre table.
+            # La plage a ses propres objets : boissons et douceurs se testent sur une autre table.
             page.evaluate("([k,c])=>{if(k!=='t'){S.bar.t='legno';habille()}selectTab('bottega');installe(article(c))}", [rayon, code])
             attendu(f'bottega : « {code} » n’est pas en place', page.evaluate('k=>enPlace(k)', rayon) == code)
             page.evaluate("S.bar.s=3;W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()" if rayon != 'p' else "selectTab('quiz');QS='q';QM='write';cat='prep';startQuiz()")
             objet = {'b': 'cafe' if code in ('espresso', 'cappuccino') else code, 'd': 'biscuit', 'p': None if code == 'giorno' else 'ciel'}.get(rayon)
-            for objet in ['gelato', 'ballon', 'cartolina', 'cartolina', 'sable'] if code == 'mosaico' else [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
+            for objet in ['gelato', 'ballon', 'cartolina', 'cartolina', 'sable'] if code == 'spiaggia' else [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
                 avant = page.inner_html(f'.stage [data-o={objet}]'); page.evaluate(clic, objet); page.wait_for_timeout(60)
                 attendu(f'« {code} » ({objet}) ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0") or page.inner_html(f'.stage [data-o={objet}]') != avant)
                 page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=15000)
-        # Pièces rares : montrées en grand avec le chemin parcouru, et un éclat d’or quand la tasse est pleine sur la mosaïque.
+        # Pièces rares : montrées en grand avec le chemin parcouru, et des éclats de soleil quand la coupe est pleine à la plage.
         page.evaluate("Object.assign(S.bar,{g:150,a:[],t:'legno'});selectTab('bottega')")
-        attendu('bottega : deux pièces rares, avec leur filet de progression', page.locator('.rare .chemin').count() == 2 and page.evaluate("document.querySelector('[data-c=mosaico] .chemin i').style.width") == '25%')
-        page.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:0});habille();W.deck=['il gatto','la casa','il pane','la porta'].map(wordByKey);W.i=0;selectTab('quiz');QS='v';words()")
+        attendu('bottega : deux pièces rares, avec leur filet de progression', page.locator('.rare .chemin').count() == 2 and page.evaluate("document.querySelector('[data-c=spiaggia] .chemin i').style.width") == '25%')
+        attendu('plage : l’achat de l’ancienne mosaïque doit suivre', page.evaluate("(()=>{const r=normState({bar:{g:5,a:['marmo','mosaico'],t:'mosaico'}}).bar;return r.t==='spiaggia'&&r.a.join()==='marmo,spiaggia'})()"))
+        attendu('plage : l’eau de la vignette ne doit pas déborder', page.evaluate("['::before','::after'].every(q=>getComputedStyle(document.querySelector('.vig[data-table=spiaggia]'),q).position==='absolute')"))
+        page.evaluate("Object.assign(S.bar,{a:['spiaggia'],t:'spiaggia',s:0});habille();W.deck=['il gatto','la casa','il pane','la porta'].map(wordByKey);W.i=0;selectTab('quiz');QS='v';words()")
         boules = lambda: page.evaluate("[...document.querySelectorAll('.stage .boule')].filter(b=>!b.style.transform).length")
+        eau = lambda: page.evaluate("['::before','::after'].map(q=>getComputedStyle(document.body,q).translate).join()+getComputedStyle(document.querySelector('.stage .houle')).transform")
+        t0 = eau(); page.wait_for_timeout(400); attendu('plage : l’eau ne bouge pas', eau() != t0)
+        attendu('plage : la mer passe devant la carte', page.evaluate("['.fc','#an','#ck'].every(q=>{const e=document.querySelector(q),r=e.getBoundingClientRect(),v=document.elementFromPoint(r.x+r.width/2,r.y+r.height*.8);return e.contains(v)})"))
         vues = [boules()]
         for bon in (True, True, False):
             carte(bon); vues.append(boules()); page.click('#ck')
         attendu(f'glace : une boule par bonne réponse, coupe vide après une erreur {vues}', vues == [0, 1, 2, 0])
-        page.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:4});habille();W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()")
-        carte(True); attendu('mosaïque : pas d’éclat quand la tasse est pleine', page.locator('.tess').count() > 10)
-        page.wait_for_timeout(4200); attendu('mosaïque : les éclats doivent disparaître', page.locator('.tess').count() == 0)
+        page.evaluate("Object.assign(S.bar,{a:['spiaggia'],t:'spiaggia',s:4});habille();W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()")
+        carte(True); attendu('plage : pas d’éclat quand la tasse est pleine', page.locator('.luce').count() > 10)
+        page.wait_for_timeout(4200); attendu('plage : les éclats doivent disparaître', page.locator('.luce').count() == 0)
         page.evaluate("S.bar=normState({}).bar;save();habille()")
         stats = page.evaluate('({mots:allWords().length,motsJeu:wotdList().length,essais:wotdOk().size})')
         print(f'Appli : {stats["mots"]} mots chargés, {stats["motsJeu"]} mots possibles pour le mot du jour')

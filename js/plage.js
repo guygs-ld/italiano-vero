@@ -1,24 +1,28 @@
-// La plage : les objets de la table en mosaïque (pièce rare de la bottega). Un petit geste par objet, au toucher :
+// La plage (pièce rare de la bottega) : la mer au bord du sable, et les objets posés dessus. Le large est dans css/bottega.css. Un petit geste par objet, au toucher :
 //   glace : une boule par bonne réponse, elle fond à la première erreur ; la cuillère y goûte   ·   ballon : rebondit et change de place
 //   carte postale : se retourne sur un proverbe, puis revient avec une autre image   ·   sable : on y écrit au doigt, un simple toucher et une vague efface
 // Ce qu’on écrit, la place du ballon et l’image de la carte restent d’une carte de vocabulaire à l’autre ; rien n’est enregistré.
 const PLAGE={traits:[],ciao:true,ecrit:false,balle:0,vue:0};
-const BALLE=[[208,38],[244,152],[150,150]];          // places du ballon, à tour de rôle
+const BALLE=[[205,13],[244,152],[150,150]];          // places du ballon, à tour de rôle ; à la première, il flotte
 
 (()=>{
  const f=x=>+x.toFixed(1),p=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`,l=(d,c,w=1,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`,r=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`,o=(x,y,R,c,a='')=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${c}" ${a}/>`;
  const zone=(x,y,w,h)=>r(x,y,w,h,'#000','fill-opacity="0"'),n=k=>Array.from({length:k},(_,i)=>i),hasard=(i,k)=>Math.abs(Math.sin(i*12.9898+k*78.233)*43758.5453)%1;
  const OMB='#0b1526',IV='#f6efe0',BR='#b5503c',OC='#dba94a',NU='#2f4f74';
 
- // ---------- Le sable : une langue de plage au bas de la table ----------
- const bord='M-700 118C-420 104-200 132-60 122 20 116 62 134 108 124 146 116 158 82 200 82 246 82 258 112 304 122 350 132 400 114 470 120 640 130 900 104 1200 116';
- const sable=`<clipPath id="riva"><path d="${bord}V900H-700z"/></clipPath><g class="obj" data-o="sable">${p(bord+'V900H-700z',OMB,'fill-opacity=".34" transform="translate(0 -4)"')}${p(bord+'V900H-700z','#e2c795')}${l(bord,'#f1dfb8',3,'transform="translate(0 2.500)"')}
-  ${l('M-300 176q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-260 204q80-9 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-320 234q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-280 268q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0','#d6b881',1.400)}
-  <g fill="#c5a269">${n(90).map(i=>o(f(hasard(i,1)*800-200),f(138+hasard(i,2)*170),f(.6+hasard(i,3)*.7),'#c5a269')).join('')}</g><g>${n(50).map(i=>o(f(hasard(i,4)*800-200),f(138+hasard(i,5)*170),.8,'#f6e9c8')).join('')}</g>
-  <g>${n(46).map(i=>{const x=hasard(i,6)*560-80;return o(f(x),f((x>160&&x<244?76:112)-hasard(i,7)**2*26),f(.7+hasard(i,8)*.8),'#e2c795')}).join('')}</g>
+ // ---------- La mer et le sable ----------
+ // bord : limite du sable sec. Au-dessus, le sable mouillé, puis l’eau qui avance et se retire (.houle, css/bottega.css) ; le large est le fond de page.
+ const bord='M-700 6C-420-10-200 20-60 10 10 4 62 2 104 18 144 32 160 64 204 64 248 64 262 28 300 14 340 2 400 14 470 8 640-2 900 22 1200 8',plage=bord+'V900H-700z',haut=y=>`transform="translate(0 ${y})"`;
+ // Rubans parallèles au rivage, du sable mouillé vers le large ; les derniers laissent voir les reflets.
+ const ECUME='#fbf7ea',ruban=(y,c,e,a=1,o='')=>l(bord,c,e,`${haut(y)} stroke-opacity="${a}" ${o}`);
+ const mare=`${ruban(-12,'#c7a26a',50)}<g class="houle b">${ruban(-17,'#a9d6cb',14,.55)}</g><g class="houle">${ruban(-66,'#5fa9a9',60,.3)}${ruban(-50,'#5fa9a9',50,.45)}${ruban(-36,'#5fa9a9',36)}${ruban(-25,'#83c0b8',16)}${ruban(-17,ECUME,3.600)}${ruban(-29,ECUME,1.300,.6,'stroke-dasharray="46 24 7 33" stroke-linecap="round"')}${ruban(-46,ECUME,1.200,.4,'stroke-dasharray="22 38" stroke-linecap="round"')}</g>`;
+ const crete=n(24).map(()=>'q20 13 40 0t40 0').join('');
+ const sable=`<clipPath id="riva"><path d="${plage}"/></clipPath><clipPath id="riva2"><path d="${plage}" ${haut(-30)}/></clipPath>${mare}<g class="obj" data-o="sable">${p(plage,'#e2c795')}${l(bord,'#f1dfb8',2.600,haut(1.500))}
+  <g clip-path="url(#riva)">${l('M-300 92q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-280 146q80-9 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-300 184q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-260 212q80-9 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-320 242q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0M-280 276q80-10 160 0t160 0 160 0 160 0 160 0 160 0 160 0','#d6b881',1.400)}
+  <g>${n(120).map(i=>o(f(hasard(i,1)*800-200),f(28+hasard(i,2)*280),f(.6+hasard(i,3)*.7),'#c5a269')).join('')}</g><g>${n(66).map(i=>o(f(hasard(i,4)*800-200),f(28+hasard(i,5)*280),.8,'#f6e9c8')).join('')}</g></g>
   <g transform="translate(30 164) rotate(-18)">${p('M0 10C-12 8-14-6-8-11-5-14-3-12 0-14 3-12 5-14 8-11 14-6 12 8 0 10z','#a98655','transform="translate(1.500 2.500)" fill-opacity=".6"')}${p('M0 10C-12 8-14-6-8-11-5-14-3-12 0-14 3-12 5-14 8-11 14-6 12 8 0 10z','#efd3c0')}${l('M0 9V-12M-1 9L-7-9M1 9L7-9M-2 9L-11-3M2 9L11-3','#cf9f8c',1)}</g>
-  ${p(bord+'V900H-700z','#a67c47','class="mouille" opacity="0"')}<g class="sillons" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>${zone(-700,80,1900,820)}
-  <g clip-path="url(#riva)"><g class="vague" opacity="0" pointer-events="none"><path d="M-720 0${n(24).map(()=>'q20-13 40 0t40 0').join('')}V700H-720z" fill="#4c8d97"/><path d="M-720 14${n(24).map(()=>'q20-13 40 0t40 0').join('')}V700H-720z" fill="#3b7985"/>${l('M-720 0'+n(24).map(()=>'q20-13 40 0t40 0').join(''),'#f6f3ea',5,'stroke-linecap="round"')}${l('M-700 9'+n(24).map(()=>'q20-11 40 0t40 0').join(''),'#cfe3e1',1.600,'stroke-dasharray="26 14"')}</g></g></g>`;
+  ${p(plage,'#a67c47','class="mouille" opacity="0"')}<g clip-path="url(#riva)"><g class="sillons" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></g>${p(plage,'#000','fill-opacity="0"')}${zone(-700,80,1900,820)}
+  <g clip-path="url(#riva2)" pointer-events="none"><g class="vague" opacity="0">${p(`M-720 0${crete}V-900H-720z`,'#a9d6cb')}${p(`M-720-9${crete}V-900H-720z`,'#83c0b8')}${p(`M-720-26${crete}V-900H-720z`,'#5fa9a9')}${l('M-720 0'+crete,ECUME,5,'stroke-linecap="round"')}${l('M-700-11'+crete,ECUME,1.600,'stroke-opacity=".8" stroke-dasharray="26 14"')}</g></g></g>`;
 
  // ---------- La glace : un pot en papier rayé, cinq boules ----------
  const boule=(x,y,R,c,clair,fonce,grains,i,k)=>`<g transform="translate(${x} ${y})"><g class="boule"${i<k?'':' style="transform:scale(0)"'}>${n(11).map(j=>{const a=j*2*Math.PI/11;return o(f(R*.86*Math.cos(a)),f(R*.86*Math.sin(a)),f(R*(.24+.07*(j%3))),fonce)}).join('')}${o(0,0,f(R*.98),c)}${p(`M${f(-R*.72)} ${f(R*.05)}C${f(-R*.66)} ${f(-R*.62)} ${f(-R*.05)} ${f(-R*.86)} ${f(R*.44)} ${f(-R*.6)}C${f(R*.02)} ${f(-R*.58)} ${f(-R*.42)} ${f(-R*.36)} ${f(-R*.72)} ${f(R*.05)}z`,clair)}${l(`M${f(R*.72)} ${f(-R*.1)}Q${f(R*.76)} ${f(R*.42)} ${f(R*.26)} ${f(R*.7)}M${f(R*.44)} ${f(R*.02)}Q${f(R*.42)} ${f(R*.3)} ${f(R*.14)} ${f(R*.42)}`,fonce,1.300,'stroke-linecap="round"')}${grains}</g></g>`;
@@ -29,7 +33,7 @@ const BALLE=[[208,38],[244,152],[150,150]];          // places du ballon, à tou
 
  // ---------- Le ballon ----------
  const quartiers=[BR,IV,NU,IV,OC,IV].map((c,i)=>{const a=i*Math.PI/3-.3,b=a+Math.PI/3,x=t=>f(25*Math.cos(t)),y=t=>f(25*Math.sin(t)),m=(t,s)=>`${f(13*Math.cos(t)-5+s*3*Math.sin(t))} ${f(13*Math.sin(t)-6-s*3*Math.cos(t))}`;return p(`M-6-7Q${m(a,1)} ${x(a)} ${y(a)}A25 25 0 0 1 ${x(b)} ${y(b)}Q${m(b,1)} -6-7z`,c)}).join('');
- const ballon=()=>`<g class="traces" fill="none" stroke="#b9925a" stroke-width="1.800"></g><g class="obj" data-o="ballon"><g class="lieu" transform="translate(${BALLE[PLAGE.balle]})"><ellipse class="omb" cx="0" cy="0" rx="25" ry="24" fill="${OMB}" fill-opacity=".36" transform="translate(5 8)"/><g class="bal"><g class="tour">${quartiers}${o(-6,-7,4.200,IV)}${o(-6,-7,1.300,'#c9b993')}</g>${p('M18-17A25 25 0 0 1-17 18 25 25 0 0 0 18-17z','#0b1526','fill-opacity=".16"')}<ellipse cx="-11" cy="-13" rx="5.500" ry="3" fill="#fff" fill-opacity=".6" transform="rotate(-38 -11 -13)"/></g>${zone(-30,-30,60,62)}</g></g>`;
+ const ballon=()=>`<g class="traces" fill="none" stroke="#b9925a" stroke-width="1.800"></g><g class="obj" data-o="ballon"><g class="lieu${PLAGE.balle?'':' flotte'}" transform="translate(${BALLE[PLAGE.balle]})"><g class="sillage">${l('M-29 5A29.500 29.500 0 0 0 28 9M-35 4A35 35 0 0 0-17 30.500M19 29.500A35 35 0 0 0 35 3','#fbf7ea',1.500,'stroke-opacity=".6" stroke-linecap="round"')}</g><g class="bal2"><ellipse class="omb" cx="0" cy="0" rx="25" ry="24" fill="${OMB}" fill-opacity=".36" transform="translate(5 8)"/><g class="bal"><g class="tour">${quartiers}${o(-6,-7,4.200,IV)}${o(-6,-7,1.300,'#c9b993')}</g>${p('M18-17A25 25 0 0 1-17 18 25 25 0 0 0 18-17z','#0b1526','fill-opacity=".16"')}<ellipse cx="-11" cy="-13" rx="5.500" ry="3" fill="#fff" fill-opacity=".6" transform="rotate(-38 -11 -13)"/></g></g>${zone(-30,-30,60,62)}</g></g>`;
 
  // ---------- La carte postale : trois images, un proverbe au dos ----------
  const titre=(t,y,c,s=13)=>`<text x="0" y="${y}" text-anchor="middle" font-size="${s}" fill="${c}" font-family="Gloock,Georgia,serif" lang="it">${t}</text>`;
@@ -46,7 +50,7 @@ const BALLE=[[208,38],[244,152],[150,150]];          // places du ballon, à tou
  const pose=(q,e=1)=>`translate(${f(q.x)} ${f(q.y)}) rotate(${f(q.a)}) scale(${(q.s*e).toFixed(3)} ${q.s.toFixed(3)})`;
  const carte=()=>`<g class="obj" data-o="cartolina"><g class="ombc" transform="${pose({...REPOS,x:REPOS.x+4,y:REPOS.y+6})}">${r(-66,-45,132,90,OMB,'rx="2" fill-opacity=".36"')}</g><g class="cp" transform="${pose(REPOS)}"><g class="recto">${recto(PLAGE.vue)}</g><g class="verso" display="none">${verso}</g>${zone(-68,-47,136,94)}</g></g>`;
 
- ART.COUVERTS.mosaico=k=>`${sable}${glace(k)}${ballon()}${carte()}`;
+ ART.COUVERTS.spiaggia=k=>`${sable}${glace(k)}${ballon()}${carte()}`;
 
  // ---------- Écrire dans le sable ----------
  const sillon=(d,e=1)=>`<path d="${d}" stroke="#f5e6c2" stroke-width="${7/e}" transform="translate(${.7/e} ${1.500/e})"/><path d="${d}" stroke="#bd9760" stroke-width="${5.600/e}"/><path d="${d}" stroke="#a37d48" stroke-width="${2.800/e}" transform="translate(${-.5/e} ${-.9/e})"/>`;
@@ -61,7 +65,7 @@ const BALLE=[[208,38],[244,152],[150,150]];          // places du ballon, à tou
  });
  document.addEventListener('pointermove',e=>{
   if(!trait||e.pointerId!==trait.id)return;
-  (e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(v=>{const c=point(v),a=trait.q[trait.q.length-1],d=Math.hypot(c[0]-a[0],c[1]-a[1]);if(d>1.500){c[1]=Math.max(c[1],90);trait.q.push(c);trait.L+=d}});
+  (e.getCoalescedEvents?e.getCoalescedEvents():[e]).forEach(v=>{const c=point(v),a=trait.q[trait.q.length-1],d=Math.hypot(c[0]-a[0],c[1]-a[1]);if(d>1.500){trait.q.push(c);trait.L+=d}});
   if(trait.L<5)return;
   if(!trait.g){PLAGE.ecrit=true;if(PLAGE.ciao){PLAGE.ciao=false;sableEcrit()}trait.g=document.createElementNS('http://www.w3.org/2000/svg','g');V.querySelector('.stage .sillons').appendChild(trait.g);haptic(6)}
   trait.g.innerHTML=sillon(courbe(trait.q));
@@ -74,12 +78,13 @@ const BALLE=[[208,38],[244,152],[150,150]];          // places du ballon, à tou
  const temps=(ms,g)=>new Promise(ok=>{const t0=performance.now(),d=calme.matches?1:ms,pas=t=>{const k=Math.min(1,Math.max(0,(t-t0)/d));g(k);k<1?requestAnimationFrame(pas):ok()};requestAnimationFrame(pas)});
  const doux=k=>k<.5?2*k*k:1-2*(1-k)*(1-k);
  Object.assign(GESTES,{
-  // Un simple toucher (sans tracer) : une vague monte, efface tout et se retire.
+  // Un simple toucher (sans tracer) : une vague arrive du large, efface tout et se retire.
   async sable(g){
    if(PLAGE.ecrit){PLAGE.ecrit=false;return}
    const v=g.querySelector('.vague'),s=g.querySelector('.sillons');
-   v.setAttribute('opacity',1);setTimeout(()=>{PLAGE.traits=[];PLAGE.ciao=false;s.innerHTML='';joue(g.querySelector('.mouille'),[{opacity:.42},{opacity:.42,offset:.25},{opacity:0}],4200)},calme.matches?0:1250);
-   await joue(v,[{transform:'translate(0,330px)'},{transform:'translate(-14px,76px)',offset:.46,easing:'ease-in-out'},{transform:'translate(-18px,76px)',offset:.54},{transform:'translate(-34px,330px)'}],2700,{easing:'cubic-bezier(.3,.1,.4,1)'});
+   v.setAttribute('opacity',1);setTimeout(()=>{PLAGE.traits=[];PLAGE.ciao=false;s.innerHTML='';joue(g.querySelector('.mouille'),[{opacity:.42},{opacity:.42,offset:.25},{opacity:0}],4200)},calme.matches?0:1420);
+   const m=V.querySelector('.stage>.fond').getScreenCTM(),bas=Math.min(340,(innerHeight-m.f)/m.d+16);   // jusqu’au bas de l’écran
+   await joue(v,[{transform:'translate(0,-44px)'},{transform:`translate(-14px,${bas}px)`,offset:.44,easing:'ease-in-out'},{transform:`translate(-18px,${bas}px)`,offset:.52},{transform:'translate(-34px,-44px)'}],3000,{easing:'cubic-bezier(.3,.1,.4,1)'});
    v.setAttribute('opacity',0);
   },
   // La petite cuillère plonge dans la glace et revient ; les boules cèdent un peu.
@@ -91,14 +96,16 @@ const BALLE=[[208,38],[244,152],[150,150]];          // places du ballon, à tou
   async ballon(g){
    if(!V.querySelector('.stage [data-o=cartolina][data-on="1"]'))g.parentNode.appendChild(g);   // il passe au-dessus du reste
    const a=BALLE[PLAGE.balle],i=PLAGE.balle=(PLAGE.balle+1)%BALLE.length,b=BALLE[i],lieu=g.querySelector('.lieu'),bal=g.querySelector('.bal'),tour=g.querySelector('.tour'),omb=g.querySelector('.omb'),R=[[0,.4,1],[.4,.68,.5],[.68,.87,.24],[.87,1,.09]];let der=-1;
+   lieu.classList.remove('flotte');
    await temps(2300,k=>{
     const m=R.findIndex(q=>k<=q[1]),q=R[m],u=(k-q[0])/(q[1]-q[0]),h=q[2]*4*u*(1-u),e=1-(1-k)**1.700,x=a[0]+(b[0]-a[0])*e,y=a[1]+(b[1]-a[1])*e;
     lieu.setAttribute('transform',`translate(${f(x)} ${f(y)})`);bal.setAttribute('transform',`translate(0 ${f(-14*h)}) scale(${(1+.55*h).toFixed(3)})`);tour.setAttribute('transform',`rotate(${f(e*300)})`);
     omb.setAttribute('transform',`translate(${f(5+22*h)} ${f(8+30*h)}) scale(${(1-.12*h).toFixed(3)})`);omb.setAttribute('fill-opacity',(.36-.18*h).toFixed(3));
     // Une marque dans le sable là où il retombe.
-    if(m>der){if(m>0&&y>118){haptic(6);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y+3);c.setAttribute('r',15);V.querySelector('.stage .traces').appendChild(c);joue(c,[{opacity:.9},{opacity:0}],2400).then(()=>c.remove())}der=m}
+    if(m>der){if(m>0){haptic(6);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y+3);c.setAttribute('r',15);if(y<58)c.setAttribute('stroke','#fbf7ea');   // sur l’eau, un rond ; dans le sable, une marque
+     V.querySelector('.stage .traces').appendChild(c);joue(c,[{opacity:.9},{opacity:0}],2400).then(()=>c.remove())}der=m}
    });
-   tour.setAttribute('transform','');
+   tour.setAttribute('transform','');lieu.classList.toggle('flotte',!i);
   },
   // La carte postale vient plus près en se retournant ; au toucher suivant elle repart avec une autre image.
   async cartolina(g){

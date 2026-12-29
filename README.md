@@ -21,7 +21,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/table.js` | Table de café des cartes : objets qui s'animent au toucher, proverbes du carnet |
 | `js/donnees/images.js`, `js/donnees/dessins.js` | Mots illustrés sur les cartes, et leurs dessins (dessins maison et Fluent Emoji recolorés, licence MIT jointe) |
 | `js/revision.js` | Révision espacée des mots |
-| `js/plage.js` | Objets de la table en mosaïque : glace, ballon, carte postale, sable où écrire |
+| `js/plage.js` | La plage, table des cartes (pièce rare) : mer, glace, ballon, carte postale, sable où écrire |
 | `js/bottega.js` | Bottega : grains de café, série des cartes, articles et boutique (styles : `css/bottega.css`) |
 | `js/place.js` | Place italienne des questions : objets qui s'animent au toucher, heure en toutes lettres |
 | `js/venezia.js` | Venise au crépuscule, pièce rare de la bottega |

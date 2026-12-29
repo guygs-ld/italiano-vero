@@ -10,7 +10,8 @@ const STORE="parliamo";
 function normState(o){
  o=o&&typeof o==="object"?o:{};
  const b=o.bar&&typeof o.bar==="object"?o.bar:{g:40},n=x=>Math.max(0,Math.floor(+x)||0);   // 40 grains de bienvenue
- return {bar:{...b,g:n(b.g),s:n(b.s),a:Array.isArray(b.a)?b.a:[]},fav:{w:Array.isArray(o.fav&&o.fav.w)?o.fav.w:[]},srs:o.srs&&typeof o.srs==="object"?o.srs:{},
+ const m=c=>c==='mosaico'?'spiaggia':c;   // la mosaïque est devenue la plage (30/12) : l’achat suit
+ return {bar:{...b,t:m(b.t),g:n(b.g),s:n(b.s),a:Array.isArray(b.a)?b.a.map(m):[]},fav:{w:Array.isArray(o.fav&&o.fav.w)?o.fav.w:[]},srs:o.srs&&typeof o.srs==="object"?o.srs:{},
   wotd:o.wotd||null,bk:o.bk||null,wrong:o.wrong||{}};
 }
 let S={};

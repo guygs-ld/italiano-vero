@@ -56,11 +56,11 @@ const GESTES={
  async biscuit(o){
   const {x,y,a}=o.dataset,ici=pos(x,y,a),g=o.querySelector('.gateau'),n=+(o.dataset.n||0);
   const miettes=()=>{const m=o.querySelector('.miettes');joue(m,[{opacity:1},{opacity:1,offset:.7},{opacity:0}],1900);[...m.children].forEach((c,i)=>joue(c,[{transform:'translate(0,0)'},{transform:`translate(${-5-i*2}px,${(i-2)*3}px)`}],320,{easing:'ease-out',fill:'forwards'}))};
-  const cafe=V.querySelector('[data-o=cafe]'),trempe=cafe&&rempli()&&o.dataset.g!=='cannolo';
+  const cafe=V.querySelector('[data-o=cafe]'),trempe=cafe&&rempli()&&!o.dataset.g;
   if(!n&&!trempe){
    // Pas de café où le tremper : on croque directement.
    await joue(o,[{transform:ici},{transform:pos(x,y-7,a-5,1.05)},{transform:pos(x,y-7,a-5,1.05)}],420);
-   o.querySelector('.trempe').setAttribute('opacity',o.dataset.g==='cannolo'?1:0);
+   o.querySelector('.trempe').setAttribute('opacity',o.dataset.g?1:0);
    g.setAttribute('clip-path','url(#mordu)');miettes();o.dataset.n=1;haptic(8);await joue(o,[{transform:pos(x,y-7,a-5,1.05)},{transform:ici}],420);
   }else if(!n){
    setTimeout(()=>{if(o.isConnected)onde(cafe)},calme.matches?0:760);

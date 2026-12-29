@@ -40,7 +40,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table(boisson,douceur,niveau)`) |
 | Place des questions : dessin, gestes au toucher (lanternes, fontaine, campanile, vélo, pigeons), heure en toutes lettres | `js/place.js` |
 | Venise (pièce rare) : dessin et gestes (feu d’artifice, gondole, eau) | `js/venezia.js` |
-| Plage (objets de la mosaïque, pièce rare) : glace, ballon, carte postale, sable où écrire au doigt | `js/plage.js` |
+| Plage (table des cartes, pièce rare) : rivage, glace, ballon, carte postale, sable où écrire au doigt | `js/plage.js`, eau du large dans `css/bottega.css` |
 | Bottega : grains, série, articles et prix (`RAYONS`), gestes de la moka et du spritz | `js/bottega.js`, couleurs et fonds dans `css/bottega.css` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
@@ -77,9 +77,11 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
 - Nouvel article de la bottega : une ligne dans `RAYONS`, puis son dessin : table → fond dans `css/bottega.css` (`data-table`) ; place → `MOMENTS` dans
   `js/place.js` et ciel dans `css/bottega.css` (`data-place`) ; boisson → `BOIRE` (avec un groupe `.niveau`) et douceur → `MANGER` dans `js/illustrations.js`.
   Lieu entièrement différent (Venise) : une fonction dans `LIEUX` (`js/venezia.js`), avec les outils `TRAITS` de `js/place.js`, dessinée seulement à l’affichage.
-  Table avec ses propres objets (mosaïque : glace, ballon, carte postale, sable) : une fonction dans `ART.COUVERTS` (`js/plage.js`), à la place de la boisson,
-  des douceurs, du carnet et du stylo. Guy veut des objets italiens simples et familiers ; il a refusé calice, raisin, codex et plume (« trop loin »).
-  Pièces rares (`rare()`, 500 grains et plus : mosaïque 600, Venise 1000) : très chères, voulu par Guy. Ne pas les brader.
+  Table avec ses propres objets (plage : glace, ballon, carte postale, sable) : une fonction dans `ART.COUVERTS` (`js/plage.js`), à la place de la boisson,
+  des douceurs, du carnet et du stylo. Guy veut des objets italiens simples et familiers ; il a refusé calice, raisin, codex et plume (« trop loin »),
+  puis la mosaïque elle-même (30/12), devenue la plage : `normState` transforme l’ancien achat `mosaico` en `spiaggia`.
+  L’eau bouge **lentement** (voulu par Guy) par `translate` / `transform` seulement : aucun redessin, à préserver.
+  Pièces rares (`rare()`, 500 grains et plus : plage 600, Venise 1000) : très chères, voulu par Guy. Ne pas les brader.
   Les vignettes de la boutique utilisent les vrais dessins. Table claire : le texte posé dessus passe sur une étiquette.
 - Résultat : `verdict(ok,html,presque,plus)` (plus : `gagne(n)`, les grains) ; bouton du bas toujours au même endroit : `act(id,label)`.
 - Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement

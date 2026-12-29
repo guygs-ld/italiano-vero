@@ -7,10 +7,10 @@ const SERIE=5;                       // bonnes réponses pour remplir la tasse
 
 // Rayons. Le premier article de chacun est offert. [clé, nom italien, nom français, prix, précision]
 const RAYONS=[
- {k:'t',nom:'Tables des cartes',a:[['legno','Legno','Table en bois',0],['marmo','Marmo','Table en marbre',40],['tovaglia','Tovaglia','Nappe à carreaux',40],['maiolica','Maiolica','Carreaux de faïence',60],['mosaico','Mosaico','Mosaïque d’or de Ravenne',600,'Au bord de la plage, avec ses objets : une glace, un ballon, une carte postale et du sable où écrire au doigt.']]},
+ {k:'t',nom:'Tables des cartes',a:[['legno','Legno','Table en bois',0],['marmo','Marmo','Table en marbre',40],['tovaglia','Tovaglia','Nappe à carreaux',40],['maiolica','Maiolica','Carreaux de faïence',60],['spiaggia','La spiaggia','La plage et la mer',600,'L’eau bouge doucement. Avec ses propres objets : une glace, un ballon, une carte postale et du sable où écrire au doigt.']]},
  {k:'p',nom:'Places des questions',a:[['giorno','Di giorno','La place en journée',0],['tramonto','Al tramonto','Au coucher du soleil',50],['notte','Di notte','La nuit',70],['neve','Sotto la neve','Sous la neige',70],['venezia','Venezia','Venise au crépuscule',1000]]},
  {k:'b',nom:'Boissons',a:[['espresso','Espresso','Une tasse de café',0],['cappuccino','Cappuccino','Café et mousse de lait',40],['moka','Moka','La cafetière italienne',60],['spritz','Spritz','L’apéritif vénitien',80]]},
- {k:'d',nom:'Douceurs',a:[['cantuccini','Cantuccini','Biscuits aux amandes',0],['cannoli','Cannoli','Rouleaux à la ricotta',50]]}];
+ {k:'d',nom:'Douceurs',a:[['cantuccini','Cantuccini','Biscuits aux amandes',0],['cannoli','Cannoli','Rouleaux à la ricotta',50],['sfogliatelle','Sfogliatelle','Feuilletés napolitains',80]]}];
 const article=c=>{for(const r of RAYONS)for(const a of r.a)if(a[0]===c)return {r:r.k,c,it:a[1],fr:a[2],prix:a[3],plus:a[4]||''}};
 // Pièces rares : très chères, montrées en grand, avec le chemin parcouru.
 const rare=x=>x.prix>=500;
@@ -37,16 +37,18 @@ function carteJouee(ok){
  const avant=niveau();S.bar.s=ok?S.bar.s+1:0;
  const plein=ok&&S.bar.s%SERIE===0,gain=ok?gagne(GAINS.juste+(plein?GAINS.serie:0),S.bar.s):'';
  save();verse(avant,plein?SERIE:niveau());
- if(plein&&enPlace('t')==='mosaico')scintille();
+ if(plein&&enPlace('t')==='spiaggia')scintille();
  return {gain,plein};
 }
-// Table en mosaïque : des tesselles d’or s’allument çà et là autour de la carte.
+// La plage : des éclats de soleil s’allument çà et là sur l’eau.
 function scintille(){
  const s=V.querySelector('.stage');if(!s)return;
- for(let i=0;i<26;i++){const e=document.createElement('i');e.className='tess';e.style.cssText=`left:${(Math.random()*98).toFixed(1)}%;top:${(i%3?52+Math.random()*46:Math.random()*98).toFixed(1)}%;animation-delay:${Math.round(i*70+Math.random()*200)}ms`;e.onanimationend=()=>e.remove();s.prepend(e)}   // en premier : la carte et les objets passent devant
+ // Là où l’eau se voit : sur téléphone, le haut, les bords et l’anse du ballon.
+ const h=(a,b)=>a+Math.random()*(b-a),large=innerWidth>600;
+ for(let i=0;i<27;i++){const [x,y]=large?[h(0,98),h(0,62)]:[[h(0,96),h(0,8)],[i%2?h(-1,2):h(95,97),h(8,60)],[h(40,60),h(64,71)]][i%3],e=document.createElement('i');e.className='luce';e.style.cssText=`left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;animation-delay:${Math.round(i*60+Math.random()*200)}ms`;e.onanimationend=()=>e.remove();s.append(e)}
 }
 const PLEIN={espresso:'Tasse pleine',cappuccino:'Tasse pleine',moka:'Moka pleine',spritz:'Verre plein',gelato:'Coupe pleine'};
-// La mosaïque a ses propres objets : la boisson choisie attend les autres tables.
+// La plage a ses propres objets : la boisson choisie attend les autres tables.
 const couvert=()=>!!ART.COUVERTS[enPlace('t')],boisson=()=>couvert()?'gelato':enPlace('b');
 function verse(a,b){
  const B=V.querySelectorAll('.stage .boule');
@@ -84,7 +86,7 @@ Object.assign(GESTES,{
 function vignette(x,grand){
  const b=enPlace('b'),d=enPlace('d'),cadre=(s,v)=>s.replace('viewBox="0 0 390 330"',`viewBox="${v}"`).replace('xMidYMin slice','xMidYMid slice');
  if(x.r==='p')return `<span class="vig" data-place="${x.c}">${scene(x.c)}</span>`;
- return `<span class="vig" data-table="${x.r==='t'?x.c:couvert()?'legno':enPlace('t')}">${x.r==='t'?cadre(ART.table(b,d,SERIE,x.c),grand?'0 0 390 224':'0 0 390 230'):x.r==='b'?cadre(ART.table(x.c,d,SERIE),grand?'-45 6 270 192':'-34 10 240 184'):cadre(ART.table(b,x.c,SERIE),grand?'108 -10 184 144':'116 -6 168 136')}</span>`;
+ return `<span class="vig" data-table="${x.r==='t'?x.c:couvert()?'legno':enPlace('t')}">${x.r==='t'?cadre(ART.table(b,d,SERIE,x.c),x.c==='spiaggia'?'0 -72 390 230':grand?'0 0 390 224':'0 0 390 230'):x.r==='b'?cadre(ART.table(x.c,d,SERIE),grand?'-45 6 270 192':'-34 10 240 184'):cadre(ART.table(b,x.c,SERIE),grand?'108 -10 184 144':'116 -6 168 136')}</span>`;
 }
 const etat=x=>enPlace(x.r)===x.c?`<span class="ett la">${ic('check')}En place</span>`:aMoi(x.c)?'<span class="ett">À toi</span>':`<span class="ett">${x.prix}${GRAIN}</span>`;
 // Pièce rare pas encore achetée : filet qui montre où en sont les grains.
@@ -92,7 +94,7 @@ const chemin=x=>`<span class="chemin" role="img" aria-label="${S.bar.g} sur ${gr
 function bottega(){
  V.innerHTML=`<div class="bot"><div class="caisse"><h2 lang="it">La bottega</h2><span class="solde" aria-label="${grains(S.bar.g)}">${S.bar.g}${GRAIN}</span></div>
   <p class="def">Une bonne réponse, un grain de café. Échange-les contre de nouveaux décors.</p>
-  ${RAYONS.map(r=>`<h3>${r.nom}</h3>${r.k==='b'&&couvert()?'<p class="def note-r">La mosaïque a ses propres objets : tes boissons et douceurs reviennent avec les autres tables.</p>':''}<div class="rayon">${r.a.map(a=>{const x=article(a[0]);return `<button class="art-b${rare(x)?' rare':''}" data-c="${x.c}">${vignette(x)}<span class="lib">${rare(x)?'<em>Pièce rare</em>':''}<strong lang="it">${x.it}</strong><span>${x.fr}</span>${etat(x)}${rare(x)&&!aMoi(x.c)?chemin(x):''}</span></button>`}).join('')}</div>`).join('')}
+  ${RAYONS.map(r=>`<h3>${r.nom}</h3>${r.k==='b'&&couvert()?'<p class="def note-r">La plage a ses propres objets : tes boissons et douceurs reviennent avec les autres tables.</p>':''}<div class="rayon">${r.a.map(a=>{const x=article(a[0]);return `<button class="art-b${rare(x)?' rare':''}" data-c="${x.c}">${vignette(x)}<span class="lib">${rare(x)?'<em>Pièce rare</em>':''}<strong lang="it">${x.it}</strong><span>${x.fr}</span>${etat(x)}${rare(x)&&!aMoi(x.c)?chemin(x):''}</span></button>`}).join('')}</div>`).join('')}
   <details class="card compte"><summary>Comment gagner des grains&nbsp;?</summary><ul>
    <li><span>Carte ou question juste</span><b>${GAINS.juste}</b></li><li><span>${SERIE} cartes justes de suite</span><b>+ ${GAINS.serie}</b></li><li><span>Forme conjuguée juste</span><b>${GAINS.forme}</b></li><li><span>Dictée sans faute</span><b>${GAINS.dictee}</b></li><li><span>Rédaction réussie</span><b>${GAINS.redaction}</b></li><li><span>Mot du jour trouvé</span><b>${GAINS.mot}</b></li></ul>
    <p class="def">Une erreur vide la tasse, mais ne retire jamais de grains.</p></details></div>`;
