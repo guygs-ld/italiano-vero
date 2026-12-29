@@ -7,8 +7,11 @@ function exo(x){if(x){document.body.dataset.x=x;V.classList.remove('enter')}else
 // Cartes sur téléphone : tout tient dans la fenêtre, sans défilement (css/exercices.css). Quand le clavier s’ouvre,
 // l’écran prend la hauteur restante : la carte et le champ restent visibles au-dessus du clavier.
 function cale(){
- const v=window.visualViewport,k=v&&document.body.dataset.x==='v'&&innerWidth<=600&&Math.abs(v.scale-1)<.01&&document.documentElement.clientHeight-v.height>100;
- V.style.cssText=k?`height:${Math.round(v.height)}px;transform:translateY(${Math.round(v.offsetTop)}px)`:'';
+ const v=window.visualViewport,B=document.body.dataset,k=v&&B.x==='v'&&innerWidth<=600&&Math.abs(v.scale-1)<.01&&document.documentElement.clientHeight-v.height>100;
+ // Rédaction : pendant qu’on écrit, le texte à traduire et la feuille se partagent la hauteur restante (data-ecrit, css/exercices.css).
+ const e=!!v&&B.x==='r'&&coarse&&(document.activeElement||0).id==='rt'&&clavier();
+ if(e!==!!B.ecrit){if(e){cale.y=scrollY;B.ecrit=1;suitPhrase()}else{delete B.ecrit;if(B.x==='r')scrollTo(0,cale.y)}}
+ V.style.cssText=k||e?`height:${Math.round(v.height)}px;transform:translateY(${Math.round(v.offsetTop)}px)`:'';
 }
 if(window.visualViewport)['resize','scroll'].forEach(e=>visualViewport.addEventListener(e,cale));
 // Clavier du téléphone ouvert ? La hauteur visible est alors bien plus petite que la plus grande déjà vue à cette largeur.
@@ -105,7 +108,7 @@ function carteView(w,o){
    <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,d)}</div></div></div>
   <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
   <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.table(enPlace('b'),enPlace('d'),niveau(),enPlace('t'))}`});
- const an=$('#an'),ck=$('#ck'),fl=$('#fl');let done=false;
+ sableEcrit();const an=$('#an'),ck=$('#ck'),fl=$('#fl');let done=false;
  const flip=on=>{fl.classList.toggle('on',on);fl.querySelector('.av').setAttribute('aria-hidden',on);fl.querySelector('.ar').setAttribute('aria-hidden',!on)};
  fl.onclick=e=>{if(!e.target.closest('.spk,.star'))flip(!fl.classList.contains('on'))};
  if($('#rt2'))$('#rt2').onclick=()=>flip(!fl.classList.contains('on'));

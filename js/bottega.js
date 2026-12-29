@@ -7,7 +7,7 @@ const SERIE=5;                       // bonnes réponses pour remplir la tasse
 
 // Rayons. Le premier article de chacun est offert. [clé, nom italien, nom français, prix, précision]
 const RAYONS=[
- {k:'t',nom:'Tables des cartes',a:[['legno','Legno','Table en bois',0],['marmo','Marmo','Table en marbre',40],['tovaglia','Tovaglia','Nappe à carreaux',40],['maiolica','Maiolica','Carreaux de faïence',60],['mosaico','Mosaico','Mosaïque d’or de Ravenne',600,'Avec ses propres objets : calice, raisin, codex et plume d’oie.']]},
+ {k:'t',nom:'Tables des cartes',a:[['legno','Legno','Table en bois',0],['marmo','Marmo','Table en marbre',40],['tovaglia','Tovaglia','Nappe à carreaux',40],['maiolica','Maiolica','Carreaux de faïence',60],['mosaico','Mosaico','Mosaïque d’or de Ravenne',600,'Au bord de la plage, avec ses objets : une glace, un ballon, une carte postale et du sable où écrire au doigt.']]},
  {k:'p',nom:'Places des questions',a:[['giorno','Di giorno','La place en journée',0],['tramonto','Al tramonto','Au coucher du soleil',50],['notte','Di notte','La nuit',70],['neve','Sotto la neve','Sous la neige',70],['venezia','Venezia','Venise au crépuscule',1000]]},
  {k:'b',nom:'Boissons',a:[['espresso','Espresso','Une tasse de café',0],['cappuccino','Cappuccino','Café et mousse de lait',40],['moka','Moka','La cafetière italienne',60],['spritz','Spritz','L’apéritif vénitien',80]]},
  {k:'d',nom:'Douceurs',a:[['cantuccini','Cantuccini','Biscuits aux amandes',0],['cannoli','Cannoli','Rouleaux à la ricotta',50]]}];
@@ -45,20 +45,22 @@ function scintille(){
  const s=V.querySelector('.stage');if(!s)return;
  for(let i=0;i<26;i++){const e=document.createElement('i');e.className='tess';e.style.cssText=`left:${(Math.random()*98).toFixed(1)}%;top:${(i%3?52+Math.random()*46:Math.random()*98).toFixed(1)}%;animation-delay:${Math.round(i*70+Math.random()*200)}ms`;e.onanimationend=()=>e.remove();s.prepend(e)}   // en premier : la carte et les objets passent devant
 }
-const PLEIN={espresso:'Tasse pleine',cappuccino:'Tasse pleine',moka:'Moka pleine',spritz:'Verre plein',calice:'Calice plein'};
+const PLEIN={espresso:'Tasse pleine',cappuccino:'Tasse pleine',moka:'Moka pleine',spritz:'Verre plein',gelato:'Coupe pleine'};
 // La mosaïque a ses propres objets : la boisson choisie attend les autres tables.
-const couvert=()=>!!ART.COUVERTS[enPlace('t')],boisson=()=>couvert()?'calice':enPlace('b');
+const couvert=()=>!!ART.COUVERTS[enPlace('t')],boisson=()=>couvert()?'gelato':enPlace('b');
 function verse(a,b){
+ const B=V.querySelectorAll('.stage .boule');
+ // La glace : une boule de plus à chaque bonne réponse ; elles fondent l’une après l’autre à la première erreur.
+ if(B.length){B.forEach((e,i)=>{const on=i<b,av=i<a;e.style.transform=on?'':'scale(0)';if(on!==av)joue(e,on?[{transform:'translate(0,-16px) scale(.6)',opacity:0},{transform:'translate(0,0) scale(1.080)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}]:[{transform:'scale(1)',opacity:1},{transform:'scale(1.120,.9)',opacity:.9,offset:.4},{transform:'scale(0)',opacity:0}],on?620:900,{delay:on?120:(B.length-1-i)*90,fill:'backwards'})});return}
  const n=V.querySelector('.niveau');if(!n||a===b)return;
  const L=ART.CRANS,t=k=>`scale(${L[k]})`;
  n.style.transform=t(b);
  joue(n,[{transform:t(a)},{transform:t(b)}],b>a?1100:700,{easing:b>a?'cubic-bezier(.3,.1,.2,1)':'ease-in'});
- if(b===SERIE){const o=n.closest('.obj');({spritz:petille,calice:brille}[o.dataset.o]||fume)(o,900)}
+ if(b===SERIE){const o=n.closest('.obj');(o.dataset.o==='spritz'?petille:fume)(o,900)}
 }
 const fume=(o,d=0)=>o.querySelectorAll('.vapeur').forEach((v,i)=>joue(v,[{transform:'translate(0,8px)',opacity:0},{opacity:.5,offset:.35},{transform:'translate(0,-34px)',opacity:0}],2100,{delay:d+i*260,easing:'ease-out'}));
 const petille=(o,d=0)=>o.querySelectorAll('.bulles circle').forEach((c,i)=>[0,1].forEach(k=>joue(c,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:.95,offset:.55},{transform:'scale(1.500)',opacity:0}],900,{delay:d+i*110+k*700,easing:'ease-out'})));
 
-const brille=(o,d=0)=>o.querySelectorAll('.eclat').forEach((e,i)=>{const t=e.getAttribute('transform').replace(/(-?[\d.]+) (-?[\d.]+)/,'$1px,$2px');joue(e,[{transform:t+' scale(.2) rotate(0deg)',opacity:0},{transform:t+' scale(1.250) rotate(45deg)',opacity:1,offset:.45},{transform:t+' scale(.2) rotate(90deg)',opacity:0}],820,{delay:d+i*230})});
 
 // ---------- Gestes des nouveaux objets (déclencheur commun : js/table.js) ----------
 Object.assign(GESTES,{
@@ -67,19 +69,6 @@ Object.assign(GESTES,{
   fume(o,300);if(niveau()||V.querySelector('.vd'))onde(o);
   o.querySelectorAll('.gouttes circle').forEach((c,i)=>[0,1].forEach(k=>joue(c,[{transform:'translate(0,0) scale(.4)',opacity:0,transformOrigin:'0 0'},{opacity:1,offset:.25},{transform:`translate(${[9,-10,3,-7,11][i]}px,${[-6,5,11,-10,7][i]}px) scale(1)`,opacity:0}],620,{delay:i*120+k*760,easing:'ease-out'})));
   await joue(o.querySelector('.couvercle'),[0,1.200,-1,1.200,-.8,.8,-.5,0].map(x=>({transform:`rotate(-54deg) translate(${x}px,0)`})),1900);
- },
- // Le calice : le vin tourne, les pierres et l’or accrochent la lumière.
- async calice(o){
-  brille(o,250);if(rempli())onde(o);
-  await joue(o.querySelector('.creme'),[{transform:'rotate(0)'},{transform:'rotate(360deg)'}],2600,{easing:'cubic-bezier(.3,.1,.2,1)'});
- },
- // Le raisin : trois grains à la fois, du bas vers le haut ; la grappe finie, une autre arrive.
- async uva(o){
-  const T=[...o.querySelectorAll('.raisin')],ombre=g=>o.querySelector('.ombres').children[T.indexOf(g)].style,R=T.filter(g=>!g.dataset.n).reverse().slice(0,3),place=g=>`translate(${g.dataset.x}px,${g.dataset.y}px)`;
-  await Promise.all(R.map((g,i)=>{g.dataset.n=1;ombre(g).opacity=0;return joue(g,[{transform:place(g)+' scale(1)',opacity:1},{transform:`translate(${+g.dataset.x-10}px,${+g.dataset.y+9}px) scale(1.120)`,opacity:1,offset:.45},{transform:`translate(${+g.dataset.x-26}px,${+g.dataset.y+22}px) scale(.3)`,opacity:0}],460,{delay:i*130,fill:'forwards'})}));
-  if(o.querySelector('.raisin:not([data-n])'))return;
-  await joue(o,[{opacity:1},{opacity:1}],700);
-  await Promise.all(T.map((g,i)=>{delete g.dataset.n;ombre(g).opacity='';g.getAnimations().forEach(a=>a.cancel());return joue(g,[{transform:place(g)+' scale(.4)',opacity:0},{transform:place(g)+' scale(1)',opacity:1}],360,{delay:i*45,fill:'backwards'})}));
  },
  // Le spritz : la paille tourne, les glaçons suivent, ça pétille.
  async spritz(o){

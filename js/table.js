@@ -101,17 +101,17 @@ const GESTES={
   await livre(o,ouvre);
  }
 };
-// Écrit un proverbe sur la page, en un bloc centré entre les deux filets.
-function ecritProverbe(page,p){
- const [it,fr]=p.map(s=>s.split('|')),h=it.length*17,y=2.5-(h+6+fr.length*13)/2;
- page.innerHTML=it.map((l,i)=>`<text lang="it" x="4" y="${y+13+i*17}" font-size="13.500" font-family="Gloock,Georgia,serif">${l}</text>`).join('')+fr.map((l,i)=>`<text x="4" y="${y+h+15.5+i*13}" font-size="10.300" fill="#7d3b2c" font-family="Inter,system-ui,sans-serif">${l}</text>`).join('');
+// Écrit un proverbe sur la page, en un bloc centré. x, c : centre · it, fr : tailles · li, lf : interlignes (par défaut, ceux du carnet)
+function ecritProverbe(page,p,{x=4,c=2.5,it:ti=13.5,li=17,fr:tf=10.3,lf=13}={}){
+ const [it,fr]=p.map(s=>s.split('|')),h=it.length*li,y=c-(h+li*.35+fr.length*lf)/2;
+ page.innerHTML=it.map((l,i)=>`<text lang="it" x="${x}" y="${(y+li*.765+i*li).toFixed(2)}" font-size="${ti}" font-family="Gloock,Georgia,serif">${l}</text>`).join('')+fr.map((l,i)=>`<text x="${x}" y="${(y+h+li*.35+lf*.73+i*lf).toFixed(2)}" font-size="${tf}" fill="#7d3b2c" font-family="Inter,system-ui,sans-serif">${l}</text>`).join('');
 }
 // Ouvre ou referme le carnet : l’élastique, la couverture, puis un premier feuillet qui la suit.
 async function livre(o,ouvre){
- const q=s=>o.querySelector(s),plat=q('.plat'),feuillet=q('.feuillet'),titre=q('.titre'),elas=q('.elas'),FIN=1.76,[dehors,dedans,tranche]=(o.dataset.c||'#4a6353 #cdbd98 #3b5044').split(' ');
+ const q=s=>o.querySelector(s),plat=q('.plat'),feuillet=q('.feuillet'),titre=q('.titre'),elas=q('.elas'),FIN=1.76;
  const angle=t=>{
   const u=Math.max(0,t-.35)*FIN/(FIN-.35)*.94,c=Math.cos(t);
-  plat.setAttribute('d',ART.plat(t));plat.setAttribute('fill',c>0?dehors:dedans);plat.setAttribute('stroke',c>0?dehors:tranche);plat.setAttribute('stroke-width',c>0?4:2.5);
+  plat.setAttribute('d',ART.plat(t));plat.setAttribute('fill',c>0?'#4a6353':'#cdbd98');plat.setAttribute('stroke',c>0?'#4a6353':'#3b5044');plat.setAttribute('stroke-width',c>0?4:2.5);
   feuillet.setAttribute('d',ART.plat(u,108));
   titre.setAttribute('transform',`translate(-58 0) scale(${Math.max(.001,c).toFixed(3)} 1) translate(58 0)`);titre.style.display=c>.02?'':'none';
   q('.voile').setAttribute('fill-opacity',(.3*(1-t/FIN)).toFixed(3));

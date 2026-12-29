@@ -255,7 +255,7 @@ if sync_playwright:
         if captures:
             page.screenshot(path='/tmp/promemoria-motdujour.png')
         # ---- Au doigt : le clavier ne s’ouvre jamais tout seul, et la question à écrire reste visible au-dessus de lui ----
-        tel = nav.new_context(viewport={'width': 360, 'height': 640}, has_touch=True, is_mobile=True).new_page()
+        ctx = nav.new_context(viewport={'width': 360, 'height': 640}, has_touch=True, is_mobile=True); tel = ctx.new_page()
         tel.on('pageerror', lambda e: erreurs.append(str(e)))
         tel.goto((racine / 'index.html').as_uri())
         attendu('écran tactile non simulé', tel.evaluate('coarse'))
@@ -287,7 +287,34 @@ if sync_playwright:
             tel.tap('#nx'); sans_clavier('questions, question suivante')
         for ecran in ["QS='c';CT='all';conj()", "QS='d';dictee()", "QS='r';RS.i=null;rMenu()"]:
             tel.evaluate(ecran); sans_clavier(ecran)
-        tel.close()
+        # Rédaction, clavier ouvert : le texte à traduire, la feuille et le bouton tiennent au-dessus du clavier.
+        clav = lambda h: tel.evaluate("h=>{h?Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>h}):delete visualViewport.height;visualViewport.dispatchEvent(new Event('resize'))}", h)
+        place = lambda q: tel.evaluate("q=>{const r=document.querySelector(q).getBoundingClientRect();return [r.top,r.bottom,r.height]}", q)
+        for i in range(tel.evaluate('RED.length')):
+            tel.evaluate(f'redac({i})'); sans_clavier('rédaction')
+            tel.tap('#rt'); clav(340); tel.wait_for_timeout(60)
+            t, f, b = place('.post'), place('.papier'), place('#rv')
+            attendu(f'rédaction {i}, clavier ouvert : texte {t}, feuille {f}, bouton {b}', t[0] >= 0 and t[2] >= 90 and t[1] <= f[0] and f[2] >= 76 and f[1] <= b[0] and b[1] <= 340)
+            for phrase in tel.evaluate("[...document.querySelectorAll('.rtx span')].map(p=>p.textContent)"):
+                tel.wait_for_function("t=>{const p=document.querySelector('.post').getBoundingClientRect(),l=document.querySelector('.rtx .la'),r=l.getBoundingClientRect();return l.textContent===t&&r.top>=p.top-1&&r.bottom<=p.bottom+1}", arg=phrase, timeout=4000)
+                tel.keyboard.type('Va bene.' + ' Ecco.' * (len(re.findall(r'[.!?…]+(?=\s|$)', phrase)) - 1) + ' ')
+            clav(None); tel.wait_for_timeout(40)
+            attendu(f'rédaction {i} : la page doit revenir à la normale, clavier fermé', not tel.evaluate("document.body.dataset.ecrit||V.style.cssText") and tel.is_visible('.xbar'))
+        clav(340); tel.tap('#rv'); clav(None); tel.wait_for_timeout(100)
+        attendu('rédaction : le résultat doit s’afficher après « Vérifier »', not tel.evaluate("document.body.dataset.ecrit") and tel.is_visible('#rr'))
+        # Mosaïque : on écrit dans le sable au doigt, la page ne bouge pas, le texte reste d’une carte à l’autre ; un simple toucher et la vague efface.
+        tel.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:0});habille();W.deck=[wordByKey('il gatto'),wordByKey('il pane')];W.i=0;QS='v';words()"); tel.wait_for_timeout(80)
+        x, y = tel.evaluate("(()=>{const m=document.querySelector('.stage>.fond').getScreenCTM();return [190*m.a+m.e,150*m.d+m.f]})()")
+        doigt = ctx.new_cdp_session(tel)
+        for n in range(2):
+            for genre, pts in [('touchStart', [(x + 30 * n, y)])] + [('touchMove', [(x + 30 * n + d, y - d)]) for d in range(2, 26, 2)] + [('touchEnd', [])]:
+                doigt.send('Input.dispatchTouchEvent', {'type': genre, 'touchPoints': [{'x': a, 'y': c} for a, c in pts]})
+        tel.wait_for_timeout(80)
+        attendu('sable : deux traits attendus, sans vague', tel.evaluate("PLAGE.traits.length===2&&!document.querySelector('.obj[data-bouge]')&&scrollY===0"))
+        tel.evaluate('W.i=1;words()'); attendu('sable : les traits doivent rester à la carte suivante', tel.locator('.stage .sillons>g').count() == 2)
+        tel.touchscreen.tap(x, y); tel.wait_for_timeout(1700)
+        attendu('sable : la vague doit effacer', tel.locator('.stage .sillons>g').count() == 0)
+        tel.evaluate("S.bar=normState({}).bar;save();habille()"); tel.close()
         # ---- Série des cartes, grains et bottega ----
         bar = lambda: page.evaluate('JSON.parse(JSON.stringify(S.bar))')
         page.evaluate("S.bar=normState({}).bar;save();habille();selectTab('quiz');QS='v';W.dir='it';W.cat=null;W.dc='';W.deck=['il gatto','la casa','il pane','la porta','il treno','la notte','il cane'].map(wordByKey);W.i=0;words()")
@@ -315,20 +342,26 @@ if sync_playwright:
         attendu('bottega : sauvegarde abîmée mal gérée', page.evaluate("(()=>{const o=S.bar;S.bar=normState({bar:{g:'x',a:7,t:'neve',p:'rien',b:'spritz'}}).bar;const r=S.bar.g===0&&S.bar.s===0&&enPlace('t')==='legno'&&enPlace('p')==='giorno'&&enPlace('b')==='espresso';S.bar=o;return r})()"))
         # Chaque article s’affiche et s’anime sans erreur ; les grains gagnés ailleurs ne changent pas la mise en page.
         page.evaluate("S.bar.a=RAYONS.flatMap(r=>r.a.map(a=>a[0]));save()")
-        clic = "o=>document.querySelector(`.stage [data-o=${o}] > rect[fill-opacity=\"0\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
+        clic = "o=>document.querySelector(`.stage [data-o=${o}] rect[fill-opacity=\"0\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
         for rayon, code in page.evaluate("RAYONS.flatMap(r=>r.a.map(a=>[r.k,a[0]]))"):
             # La mosaïque a ses propres objets : boissons et douceurs se testent sur une autre table.
             page.evaluate("([k,c])=>{if(k!=='t'){S.bar.t='legno';habille()}selectTab('bottega');installe(article(c))}", [rayon, code])
             attendu(f'bottega : « {code} » n’est pas en place', page.evaluate('k=>enPlace(k)', rayon) == code)
             page.evaluate("S.bar.s=3;W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()" if rayon != 'p' else "selectTab('quiz');QS='q';QM='write';cat='prep';startQuiz()")
             objet = {'b': 'cafe' if code in ('espresso', 'cappuccino') else code, 'd': 'biscuit', 'p': None if code == 'giorno' else 'ciel'}.get(rayon)
-            for objet in ['calice', 'uva', 'carnet', 'stylo'] if code == 'mosaico' else [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
-                page.evaluate(clic, objet)
-                attendu(f'« {code} » ({objet}) ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0"))
+            for objet in ['gelato', 'ballon', 'cartolina', 'cartolina', 'sable'] if code == 'mosaico' else [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
+                avant = page.inner_html(f'.stage [data-o={objet}]'); page.evaluate(clic, objet); page.wait_for_timeout(60)
+                attendu(f'« {code} » ({objet}) ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0") or page.inner_html(f'.stage [data-o={objet}]') != avant)
                 page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=15000)
         # Pièces rares : montrées en grand avec le chemin parcouru, et un éclat d’or quand la tasse est pleine sur la mosaïque.
         page.evaluate("Object.assign(S.bar,{g:150,a:[],t:'legno'});selectTab('bottega')")
         attendu('bottega : deux pièces rares, avec leur filet de progression', page.locator('.rare .chemin').count() == 2 and page.evaluate("document.querySelector('[data-c=mosaico] .chemin i').style.width") == '25%')
+        page.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:0});habille();W.deck=['il gatto','la casa','il pane','la porta'].map(wordByKey);W.i=0;selectTab('quiz');QS='v';words()")
+        boules = lambda: page.evaluate("[...document.querySelectorAll('.stage .boule')].filter(b=>!b.style.transform).length")
+        vues = [boules()]
+        for bon in (True, True, False):
+            carte(bon); vues.append(boules()); page.click('#ck')
+        attendu(f'glace : une boule par bonne réponse, coupe vide après une erreur {vues}', vues == [0, 1, 2, 0])
         page.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:4});habille();W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()")
         carte(True); attendu('mosaïque : pas d’éclat quand la tasse est pleine', page.locator('.tess').count() > 10)
         page.wait_for_timeout(4200); attendu('mosaïque : les éclats doivent disparaître', page.locator('.tess').count() == 0)

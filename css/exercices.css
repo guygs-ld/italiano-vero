@@ -235,7 +235,7 @@ body[data-x=q]:has(.place) #view{min-height:100dvh}
  .stage:not(:has(#an:focus))>.fc{transition:height .15s .25s}
  [data-x=v] .stage>.ig{flex:none}
  [data-x=v] #fb{flex:none}
- [data-x=v] .stage>.fond{min-height:0;width:clamp(290px,(100cqh - 210px - var(--sur) - var(--fc))*2.05,100vw);margin:22px auto 0}
+ [data-x=v] .stage>.fond{min-height:0;--lf:clamp(290px,(100cqh - 210px - var(--sur) - var(--fc))*2.05,100vw);width:var(--lf);margin:22px 0 0 calc(50% - var(--lf)/2)}
  [data-x=v] .vd{padding:12px 16px}
 }
 /* Clavier ouvert sur un petit écran : la carte se resserre. */
@@ -292,6 +292,18 @@ body[data-x=q]:has(.place) #view{min-height:100dvh}
 .ph2{float:right;position:relative;width:104px;height:58px;margin:0 -4px 2px 8px}
 .ph2 .timbre{top:0;right:0}.ph2 .cachet{top:12px;right:30px}
 .rtx{margin:0;font-size:1.04rem;line-height:1.6}
+/* Clavier ouvert (data-ecrit, cale() dans js/exercice.js) : le texte à traduire en haut, la feuille en dessous, rien d’autre. */
+html:has(body[data-ecrit]){overflow:hidden;overscroll-behavior:none}
+body[data-ecrit] #view{position:fixed;inset:0 0 auto;min-height:0;overflow:hidden}
+body[data-ecrit] .stage{flex:none;height:100%;display:flex;flex-direction:column;margin:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+body[data-ecrit] :is(.xbar,.ph2,.vb,#rr){display:none}
+body[data-ecrit] .post{flex:0 1 auto;max-height:48%;margin:0 0 8px;padding:12px 14px;overflow-y:auto;overscroll-behavior:contain}
+body[data-ecrit] .post::before{display:none}
+body[data-ecrit] .rtx{font-size:1rem;line-height:1.5}
+body[data-ecrit] .rtx span{opacity:.68;transition:opacity .2s}body[data-ecrit] .rtx .la{opacity:1}
+body[data-ecrit] .papier{flex:1 1 0;min-height:76px;padding:4px 14px}
+body[data-ecrit] .ta{height:100%;resize:none}
+body[data-ecrit] .row{flex:none;margin-top:8px}body[data-ecrit] .row :is(.go,.ghost){min-height:42px}
 [data-x=r] details.vb{margin:0 0 12px;border:0;border-radius:var(--rx);background:var(--surface);color:var(--ink)}
 [data-x=r] details.vb>summary{min-height:48px;padding:0 16px;font-size:.95rem}
 [data-x=r] .gl{padding:0 12px 14px}[data-x=r] .gl .kw{font-size:.88rem;padding:5px 10px}

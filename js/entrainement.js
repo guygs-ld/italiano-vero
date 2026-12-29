@@ -119,15 +119,25 @@ function rMenu(){
   <div class="tiles">${RED.map((t,i)=>`<button class="tile" data-r="${i}">${cachet}${timbre(i)}<strong>${t.t}</strong><span>${t.m}</span></button>`).join('')}</div>`});
  V.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{haptic(8);RS.i=+b.dataset.r;quizHome()});
 }
+// Pendant l’écriture : la phrase à traduire maintenant ressort, et le texte défile jusqu’à elle (elle avance avec les points tapés).
+function suitPhrase(){
+ const ta=$('#rt'),P=V.querySelectorAll('.rtx span');if(!ta||!P.length)return;
+ const points=t=>(t.match(/[.!?…]+(?=\s|$)/g)||[]).length,fait=points(ta.value.slice(0,ta.selectionStart));
+ let n=0;for(let c=points(P[0].textContent);n<P.length-1&&fait>=c;c+=points(P[n].textContent))n++;
+ P.forEach((p,k)=>p.classList.toggle('la',k===n));
+ if(document.body.dataset.ecrit){const b=V.querySelector('.post');b.scrollTo({top:Math.max(0,P[n].offsetTop-14),behavior:'smooth'})}
+}
 function redac(i){
  const t=RED[i];
- exoPage('r',{title:t.t,back:()=>{RS.i=null;quizHome()},stage:`<div class="post"><div class="ph2">${cachet}${timbre(i)}</div><p class="rtx">${nb(t.s.map(x=>x[0]).join(' '))}</p></div>
+ exoPage('r',{title:t.t,back:()=>{RS.i=null;quizHome()},stage:`<div class="post"><div class="ph2">${cachet}${timbre(i)}</div><p class="rtx">${t.s.map(x=>`<span>${nb(x[0])}</span>`).join(' ')}</p></div>
   <details class="vb"><summary>Vocabulaire utile</summary><div class="gl">${t.g.map(g=>`<span class="kw">${g[0]} → <b lang="it">${g[1]}</b></span>`).join('')}</div></details>
   <div class="papier"><textarea class="ta" id="rt" rows="8" placeholder="Ta traduction en italien…" spellcheck="false" autocapitalize="none" autocorrect="off" aria-label="Ta traduction en italien"></textarea></div>
   <div class="row end"><button class="ghost" id="rx">Effacer</button><button class="go" id="rv">Vérifier</button></div><div id="rr"></div>`});
- const ta=$('#rt');ta.value=RS.d[i]||'';ta.oninput=()=>{RS.d[i]=ta.value};
+ const ta=$('#rt');ta.value=RS.d[i]||'';ta.oninput=()=>{RS.d[i]=ta.value;suitPhrase()};ta.onclick=ta.onkeyup=suitPhrase;
  $('#rx').onclick=()=>{ta.value='';RS.d[i]='';$('#rr').innerHTML='';curseur(ta)};
+ $('#rv').onmousedown=e=>e.preventDefault();   // le bouton ne bouge pas avant le clic (le clavier se fermerait)
  $('#rv').onclick=()=>{
+  ta.blur();delete document.body.dataset.ecrit;cale();
   if(!ta.value.trim()){$('#rr').innerHTML='<p class="xnote">Écris d’abord ta traduction.</p>';return}
   const nt=' '+norm(ta.value)+' ';let n=0,ok=0;
   const h=t.s.map(x=>`<div class="rs"><div class="it" lang="it">${phrase(x[1])}</div><div>${x[2].map(k=>{const alts=k.split('|'),y=alts.some(a=>nt.includes(norm(a)));n++;if(y)ok++;return `<span class="kw ${y?'ok':'ko'}">${ic(y?'check':'x')}${alts[0]}</span>`}).join('')}</div></div>`).join('');

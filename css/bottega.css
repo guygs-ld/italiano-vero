@@ -37,7 +37,10 @@ body[data-place=tramonto] .stage:has(.place) :is(.gap,.gap.ok){color:#ffe2a8;bor
 body[data-place=tramonto] .stage:has(.place) .gap.ko{color:#fff;border-color:#fff}
 
 /* Petits gestes */
-.eclat{transform-box:fill-box}
+.boule{transform-box:fill-box;transform-origin:center}.pala{transform-origin:44px 34px}
+/* On écrit dans le sable au doigt : la page ne doit pas défiler. */
+body[data-table=mosaico] .stage>.fond{touch-action:none}
+body[data-x=v][data-table=mosaico] .stage{overflow:clip}
 .bulles circle{transform-box:fill-box;transform-origin:center}
 
 /* ---------- Gain dans un résultat ---------- */

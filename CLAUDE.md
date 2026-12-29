@@ -40,6 +40,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table(boisson,douceur,niveau)`) |
 | Place des questions : dessin, gestes au toucher (lanternes, fontaine, campanile, vélo, pigeons), heure en toutes lettres | `js/place.js` |
 | Venise (pièce rare) : dessin et gestes (feu d’artifice, gondole, eau) | `js/venezia.js` |
+| Plage (objets de la mosaïque, pièce rare) : glace, ballon, carte postale, sable où écrire au doigt | `js/plage.js` |
 | Bottega : grains, série, articles et prix (`RAYONS`), gestes de la moka et du spritz | `js/bottega.js`, couleurs et fonds dans `css/bottega.css` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
@@ -69,13 +70,15 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
 - Dictée : la phrase ne se lit jamais toute seule (voulu par Guy), seulement au toucher de la radio.
 - Le clavier du téléphone ne s’ouvre jamais tout seul (voulu par Guy) : pour placer le curseur dans un champ, passer par `curseur(e)`, pas `e.focus()`.
   Au toucher du décor, un champ encore actif perd le curseur si le clavier est refermé (`clavier()`), sinon Android le rouvre.
+- Rédaction, clavier ouvert : le texte à traduire reste visible au-dessus de la feuille (voulu par Guy). `cale()` pose `data-ecrit` sur `<body>`,
+  `suitPhrase()` fait ressortir la phrase à traduire et défile jusqu’à elle.
 - Conjugaison : la lisibilité d’abord (Guy trouvait les fenêtres illisibles). Une ligne par personne, trois formes à écrire, terminaison en gras,
   police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.
 - Nouvel article de la bottega : une ligne dans `RAYONS`, puis son dessin : table → fond dans `css/bottega.css` (`data-table`) ; place → `MOMENTS` dans
   `js/place.js` et ciel dans `css/bottega.css` (`data-place`) ; boisson → `BOIRE` (avec un groupe `.niveau`) et douceur → `MANGER` dans `js/illustrations.js`.
   Lieu entièrement différent (Venise) : une fonction dans `LIEUX` (`js/venezia.js`), avec les outils `TRAITS` de `js/place.js`, dessinée seulement à l’affichage.
-  Table avec ses propres objets (mosaïque : calice, raisin, codex, plume) : `COUVERTS` dans `js/illustrations.js`, à la place de la boisson, des douceurs,
-  du carnet et du stylo ; gestes dans `js/bottega.js`.
+  Table avec ses propres objets (mosaïque : glace, ballon, carte postale, sable) : une fonction dans `ART.COUVERTS` (`js/plage.js`), à la place de la boisson,
+  des douceurs, du carnet et du stylo. Guy veut des objets italiens simples et familiers ; il a refusé calice, raisin, codex et plume (« trop loin »).
   Pièces rares (`rare()`, 500 grains et plus : mosaïque 600, Venise 1000) : très chères, voulu par Guy. Ne pas les brader.
   Les vignettes de la boutique utilisent les vrais dessins. Table claire : le texte posé dessus passe sur une étiquette.
 - Résultat : `verdict(ok,html,presque,plus)` (plus : `gagne(n)`, les grains) ; bouton du bas toujours au même endroit : `act(id,label)`.
