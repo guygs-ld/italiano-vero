@@ -64,7 +64,7 @@ if sync_playwright:
         page.wait_for_timeout(400)
 
         # L’appli s’ouvre sur S’entraîner, premier des trois onglets.
-        if page.eval_on_selector_all('#tabs button', 'b=>b.map(x=>x.dataset.t+":"+x.ariaSelected).join()') != 'quiz:true,gram:false,vocab:false' or not page.locator('.hub').count():
+        if page.eval_on_selector_all('#tabs button', 'b=>b.map(x=>x.dataset.t+":"+x.ariaSelected).join()') != 'quiz:true,gram:false,vocab:false,bottega:false' or not page.locator('.hub').count():
             problemes.append('onglets : S’entraîner doit être le premier et s’ouvrir au démarrage')
         if page.evaluate("typeof DESSINS!=='undefined'"):
             problemes.append('démarrage : dessins.js (400 Ko) ne doit être chargé qu’à l’ouverture des cartes')
@@ -275,6 +275,44 @@ if sync_playwright:
         for ecran in ["QS='c';CT='all';conj()", "QS='d';dictee()", "QS='r';RS.i=null;rMenu()"]:
             tel.evaluate(ecran); sans_clavier(ecran)
         tel.close()
+        # ---- Série des cartes, grains et bottega ----
+        bar = lambda: page.evaluate('JSON.parse(JSON.stringify(S.bar))')
+        page.evaluate("S.bar=normState({}).bar;save();habille();selectTab('quiz');QS='v';W.dir='it';W.cat=null;W.dc='';W.deck=['il gatto','la casa','il pane','la porta','il treno','la notte','il cane'].map(wordByKey);W.i=0;words()")
+        def carte(bon):
+            page.fill('#an', page.evaluate("wordByKey(document.querySelector('.face.av .w').textContent)[1]") if bon else 'zzz')
+            page.click('#ck'); page.wait_for_timeout(60)
+        cran = lambda: page.evaluate("+document.querySelector('.niveau').style.transform.slice(6,-1)")
+        attendu('bottega : 40 grains de bienvenue', bar()['g'] == 40)
+        attendu('série : la tasse doit être vide au départ', cran() < .01)
+        hauteurs = []
+        for n in range(5):
+            carte(True); hauteurs.append(cran()); page.click('#ck')
+        attendu(f'série : la tasse doit monter à chaque bonne réponse et être pleine à cinq {hauteurs}', hauteurs == sorted(set(hauteurs)) and hauteurs[-1] == 1)
+        attendu('série : cinq bonnes réponses doivent rapporter 5 + 5 grains', bar()['g'] == 50 and bar()['s'] == 5)
+        attendu('série : tasse resservie vide après la cinquième', cran() < .01)
+        carte(True); page.click('#ck'); carte(False)
+        attendu('série : une erreur vide la tasse sans toucher aux grains', cran() < .01 and bar()['g'] == 51 and bar()['s'] == 0)
+        page.evaluate("QS='q';QM='qcm';cat='prep';startQuiz()"); page.evaluate("document.querySelectorAll('.opt').forEach(b=>{if(+b.dataset.k===G.qs[0].a)b.click()})")
+        attendu('grains : une question juste rapporte un grain', bar()['g'] == 52)
+        page.evaluate("selectTab('bottega')"); capture('bottega')
+        attendu('bottega : un article trop cher ne doit pas s’acheter', (page.click('[data-c=neve]'), page.is_disabled('#fa'), page.click('#fx'))[1] and 'neve' not in bar()['a'])
+        page.click('[data-c=marmo]'); page.click('#fa')
+        attendu('bottega : achat du marbre', bar()['g'] == 12 and bar()['a'] == ['marmo'] and page.evaluate('document.body.dataset.table') == 'marmo' and page.locator('dialog').count() == 0)
+        page.reload(); attendu('bottega : l’achat doit rester après rechargement', page.evaluate("document.body.dataset.table==='marmo'&&S.bar.g===12"))
+        attendu('bottega : sauvegarde abîmée mal gérée', page.evaluate("(()=>{const o=S.bar;S.bar=normState({bar:{g:'x',a:7,t:'neve',p:'rien',b:'spritz'}}).bar;const r=S.bar.g===0&&S.bar.s===0&&enPlace('t')==='legno'&&enPlace('p')==='giorno'&&enPlace('b')==='espresso';S.bar=o;return r})()"))
+        # Chaque article s’affiche et s’anime sans erreur ; les grains gagnés ailleurs ne changent pas la mise en page.
+        page.evaluate("S.bar.a=RAYONS.flatMap(r=>r.a.map(a=>a[0]));save()")
+        clic = "o=>document.querySelector(`.stage [data-o=${o}] rect[fill-opacity=\"0\"]:last-child`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
+        for rayon, code in page.evaluate("RAYONS.flatMap(r=>r.a.map(a=>[r.k,a[0]]))"):
+            page.evaluate("([k,c])=>{selectTab('bottega');installe(article(c))}", [rayon, code])
+            attendu(f'bottega : « {code} » n’est pas en place', page.evaluate('k=>enPlace(k)', rayon) == code)
+            page.evaluate("S.bar.s=3;W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()" if rayon != 'p' else "selectTab('quiz');QS='q';QM='write';cat='prep';startQuiz()")
+            objet = {'b': 'cafe' if code in ('espresso', 'cappuccino') else code, 'd': 'biscuit', 'p': None if code == 'giorno' else 'ciel'}.get(rayon)
+            if objet:
+                page.evaluate(clic, objet)
+                attendu(f'« {code} » ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0"))
+                page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=15000)
+        page.evaluate("S.bar=normState({}).bar;save();habille()")
         stats = page.evaluate('({mots:allWords().length,motsJeu:wotdList().length,essais:wotdOk().size})')
         print(f'Appli : {stats["mots"]} mots chargés, {stats["motsJeu"]} mots possibles pour le mot du jour')
         problemes += [f'erreur JavaScript : {e}' for e in erreurs]

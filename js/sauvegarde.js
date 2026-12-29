@@ -1,9 +1,9 @@
 // Sauvegarde de la progression : télécharger un fichier, ou restaurer un fichier téléchargé avant.
-// Le fichier contient les favoris, la révision espacée, le mot du jour et le thème.
+// Le fichier contient les favoris, la révision espacée, le mot du jour, les grains et décors de la bottega, et le thème.
 
 function backupSummary(d){
  const nf=d.fav.w.length,nr=Object.keys(d.srs).length;
- return `${nf} favori${nf>1?'s':''} · ${nr} mot${nr>1?'s':''} en révision`;
+ return `${nf} favori${nf>1?'s':''} · ${nr} mot${nr>1?'s':''} en révision · ${grains(d.bar.g)}`;
 }
 
 function showBackup(){
@@ -44,7 +44,8 @@ function backupRead(file){
   $('#bm').innerHTML=`<div class="fb"><p><strong>Sauvegarde du ${when}</strong> : ${backupSummary(d)}.</p><p class="def">Elle remplacera ta progression actuelle (${backupSummary(S)}).</p><div class="row"><button class="go" id="by">Restaurer</button><button class="ghost" id="bn">Annuler</button></div></div>`;
   $('#bn').onclick=()=>{$('#bm').innerHTML=''};
   $('#by').onclick=()=>{
-   S=normState(o.data);srsMigrate();save();
+   const bar=S.bar;S=normState(o.data);if(!o.data.bar)S.bar=bar;   // sauvegarde d’avant la bottega : on garde grains et achats
+   habille();srsMigrate();save();
    if(o.theme==='dark'||o.theme==='light'){try{localStorage.setItem('theme',o.theme)}catch(e){}setTheme(o.theme)}
    showBackup();$('#bm').innerHTML=`<p class="def note">${ic('check')} Progression restaurée.</p>`;
   };

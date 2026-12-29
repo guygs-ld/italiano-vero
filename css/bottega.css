@@ -1,0 +1,70 @@
+/* ---------- Tables des cartes (data-table, js/bottega.js) : le bois est dans exercices.css ---------- */
+.vig{--pg:#5e3f2b}
+:is(body[data-x=v],.vig)[data-table=marmo]{background:linear-gradient(var(--nuit,transparent) 0 0),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='700'%3E%3Cpath fill='%23e6e2da' d='M0 0h600v700H0z'/%3E%3Cg fill='none' stroke='%23aaa59b' stroke-linecap='round'%3E%3Cpath stroke-width='7' opacity='.16' d='M-20 90C80 120 120 60 210 130S330 260 420 230 560 300 620 280'/%3E%3Cpath stroke-width='2' opacity='.6' d='M-20 90C80 120 120 60 210 130S330 260 420 230 560 300 620 280'/%3E%3Cpath stroke-width='1' opacity='.8' d='M120 90C160 170 130 230 210 300S260 420 340 470 380 600 460 640'/%3E%3Cpath stroke-width='6' opacity='.14' d='M-20 430C60 400 110 470 190 450S330 560 430 520 540 590 620 560'/%3E%3Cpath stroke-width='1.6' opacity='.55' d='M-20 430C60 400 110 470 190 450S330 560 430 520 540 590 620 560'/%3E%3Cpath stroke-width='.9' opacity='.8' d='M420 230C440 300 400 350 460 420S520 480 620 470M60 420C90 500 60 560 120 620S140 690 170 710M330 210C340 150 400 110 390 40'/%3E%3C/g%3E%3C/svg%3E") center top #e6e2da}
+:is(body[data-x=v],.vig)[data-table=tovaglia]{background:linear-gradient(var(--nuit,transparent) 0 0),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath fill='%23f3eadb' d='M0 0h56v56H0z'/%3E%3Cg fill='%239c4a3a' fill-opacity='.4'%3E%3Cpath d='M0 0h28v56H0z'/%3E%3Cpath d='M0 0h56v28H0z'/%3E%3C/g%3E%3C/svg%3E") center top #dcbcae}
+:is(body[data-x=v],.vig)[data-table=maiolica]{background:linear-gradient(var(--nuit,transparent) 0 0),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='78' height='78'%3E%3Cpath fill='%23efe9da' d='M0 0h78v78H0z'/%3E%3Cg opacity='.7'%3E%3Cg fill='%232f5a80'%3E%3Cpath d='M39 6c8 10 8 18 0 27-8-9-8-17 0-27zM39 72c8-10 8-18 0-27-8 9-8 17 0 27zM6 39c10-8 18-8 27 0-9 8-17 8-27 0zM72 39c-10-8-18-8-27 0 9 8 17 8 27 0z'/%3E%3C/g%3E%3Cg fill='none' stroke='%232f5a80' stroke-width='2.4'%3E%3Cpath d='M0 22A22 22 0 0 0 22 0M56 0A22 22 0 0 0 78 22M0 56A22 22 0 0 1 22 78M56 78A22 22 0 0 1 78 56'/%3E%3C/g%3E%3Cg fill='%23c99a3f'%3E%3Ccircle cx='39' cy='39' r='4.5'/%3E%3Ccircle r='9'/%3E%3Ccircle cx='78' r='9'/%3E%3Ccircle cy='78' r='9'/%3E%3Ccircle cx='78' cy='78' r='9'/%3E%3C/g%3E%3C/g%3E%3Cpath fill='none' stroke='%23c9c0ab' stroke-width='1.4' d='M0 0h78v78H0z'/%3E%3C/svg%3E") center top #dfdccf}
+body[data-x=v][data-table]{background-size:64px 64px,auto}
+body[data-x=v][data-table=marmo]{--top:#e6e2da;--pg:#e6e2da}body[data-x=v][data-table=tovaglia]{--top:#dcbcae;--pg:#dcbcae}body[data-x=v][data-table=maiolica]{--top:#dfdccf;--pg:#dfdccf}
+[data-theme=dark] body[data-x=v][data-table=marmo]{--top:#8b8781}[data-theme=dark] body[data-x=v][data-table=tovaglia]{--top:#84706a}[data-theme=dark] body[data-x=v][data-table=maiolica]{--top:#86847b}
+/* Tables claires : ce qui était écrit à même le bois passe sur une étiquette. */
+body[data-x=v]:not([data-table=legno]) :is(.xb,.retourne,.xnote){background:var(--surface);color:var(--ink);border-radius:var(--rx)}
+body[data-x=v]:not([data-table=legno]) .xb{margin-left:0}
+body[data-x=v]:not([data-table=legno]) .xnote{padding:8px 14px}
+body[data-x=v]:not([data-table=legno]) #ck{box-shadow:0 0 0 1px rgba(58,36,24,.16)}
+body[data-x=v]:not([data-table=legno]) #view :focus-visible{outline-color:#24395a}
+
+/* ---------- Places des questions (data-place) ---------- */
+body[data-x=q][data-place=tramonto]:has(.place){--top:#a04f39;--gt:#6a2f24}
+body[data-x=q][data-place=notte]:has(.place){--top:#182640;--gt:#182640}
+body[data-x=q][data-place=neve]:has(.place){--top:#4f6775;--gt:#33474f}
+[data-theme=dark] body[data-x=q][data-place=tramonto]:has(.place){--top:#6c3528}
+[data-theme=dark] body[data-x=q][data-place=notte]:has(.place){--top:#111b2f}
+[data-theme=dark] body[data-x=q][data-place=neve]:has(.place){--top:#35474f}
+[data-theme=dark] body[data-place=notte] #view>.stage .place{filter:none}
+body[data-place=tramonto] .stage:has(.place) :is(.gap,.gap.ok){color:#ffe2a8;border-color:#ffe2a8}
+body[data-place=tramonto] .stage:has(.place) .gap.ko{color:#fff;border-color:#fff}
+
+/* Petits gestes */
+.bulles circle{transform-box:fill-box;transform-origin:center}
+
+/* ---------- Gain dans un résultat ---------- */
+.grain{width:.78em;height:1.04em;vertical-align:-.14em;margin-left:.28em;fill:#6b4028;stroke:#e2c598;stroke-width:1.7;stroke-linecap:round}
+.grain path{fill:none}
+[data-theme=dark] .grain{fill:#b98a5e;stroke:#2c1c12}
+.gain{float:right;display:inline-flex;align-items:baseline;gap:10px;margin:5px 0 0 12px;font-size:.96rem;font-weight:650;white-space:nowrap}
+.gain b{font-weight:500;color:var(--ink-2)}
+
+/* ---------- Boutique ---------- */
+.caisse{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.caisse h2{margin:0;font:400 1.85rem/1.15 var(--disp)}
+.solde{font-size:1.3rem;font-weight:650;white-space:nowrap}
+.bot>.def{margin:6px 0 0}
+.bot h3{margin:26px 0 10px;font-size:1.02rem;font-weight:650}
+.rayon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.art-b{display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.art-b:active{opacity:.88}
+.vig{position:relative;display:block;height:112px;overflow:hidden}
+.vig svg{position:absolute;inset:0;width:100%;height:100%;margin:0;min-height:0}
+.vig .obj{pointer-events:none}
+.vig[data-place]{background:#29483c}.vig[data-place=tramonto]{background:#a04f39}.vig[data-place=notte]{background:#182640}.vig[data-place=neve]{background:#4f6775}
+[data-theme=dark] .vig svg{filter:brightness(.85)}[data-theme=dark] .vig{--nuit:rgba(20,14,10,.3)}
+.vig .place{top:auto;bottom:0;height:106px}
+.lib{display:flex;flex-direction:column;gap:2px;flex:1;padding:10px 12px 12px}
+.lib strong{font:400 1.16rem/1.2 var(--disp)}
+.lib>span{font-size:.86rem;line-height:1.35;color:var(--ink-2)}
+.lib .ett{display:inline-flex;align-items:center;margin-top:auto;padding-top:7px;font-size:.92rem;font-weight:650;color:var(--ink)}
+.ett.la{color:var(--pri)}.ett svg.i{width:16px;height:16px;margin-right:5px}
+.compte{margin-top:26px}
+.compte ul{list-style:none;margin:6px 0 10px;padding:0}
+.compte li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fiche{width:min(480px,100%);max-width:none;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;overflow:hidden;background:var(--surface);color:var(--ink);animation:fiche .24s ease-out}
+.fiche::backdrop{background:rgba(20,16,12,.5)}
+@media (min-width:600px){.fiche{margin:auto;border-radius:16px}}
+.fiche .vig{height:min(230px,36svh)}.fiche .vig .place{height:94%}
+.fi{padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.fi strong{font:400 1.6rem/1.2 var(--disp)}
+.fi p{margin:4px 0 0;color:var(--ink-2)}
+.fi button{display:block;width:100%;min-height:50px;margin-top:10px;border-radius:var(--rx)}.fi .go.big{margin-top:18px}
+.fi .go:disabled{opacity:.5}
+@keyframes fiche{from{transform:translateY(24px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fiche{animation:none}}

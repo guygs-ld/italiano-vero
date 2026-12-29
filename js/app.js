@@ -4,11 +4,13 @@
 // fav.w : mots favoris
 // srs   : révision espacée, { mot : { s : étape, d : prochaine date AAAA-MM-JJ } } (voir revision.js)
 // wotd  : mot du jour en cours, { d : date, w : mot, g : essais } (voir motdujour.js)
+// bar   : grains de café, achats et décors choisis (voir bottega.js)
 // bk    : date de la dernière sauvegarde téléchargée (voir sauvegarde.js)
 const STORE="parliamo";
 function normState(o){
  o=o&&typeof o==="object"?o:{};
- return {fav:{w:Array.isArray(o.fav&&o.fav.w)?o.fav.w:[]},srs:o.srs&&typeof o.srs==="object"?o.srs:{},
+ const b=o.bar&&typeof o.bar==="object"?o.bar:{g:40},n=x=>Math.max(0,Math.floor(+x)||0);   // 40 grains de bienvenue
+ return {bar:{...b,g:n(b.g),s:n(b.s),a:Array.isArray(b.a)?b.a:[]},fav:{w:Array.isArray(o.fav&&o.fav.w)?o.fav.w:[]},srs:o.srs&&typeof o.srs==="object"?o.srs:{},
   wotd:o.wotd||null,bk:o.bk||null,wrong:o.wrong||{}};
 }
 let S={};
@@ -62,7 +64,7 @@ function haptic(p){
  if(HAP){const n=Array.isArray(p)?Math.ceil(p.length/2):1;for(let i=0;i<n;i++)setTimeout(()=>HAP.click(),i*90)}
 }
 
-function render(){jeu(false);({quiz:quizHome,gram:grammar,vocab:vocab})[tab]()}
+function render(){jeu(false);({quiz:quizHome,gram:grammar,vocab:vocab,bottega:bottega})[tab]()}
 
 // ---------- Mises à jour ----------
 const UPD_RE=/APP_BUILD\s*=\s*"([^"]+)"/;

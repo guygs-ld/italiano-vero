@@ -7,7 +7,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | La page : en-tête, 3 onglets (S'entraîner, Grammaire, Vocabulaire), numéro de version |
+| `index.html` | La page : en-tête, 4 onglets (S'entraîner, Grammaire, Vocabulaire, Bottega), numéro de version |
 | `css/style.css` | Mise en forme générale (thème clair et sombre) |
 | `css/exercices.css` | Affiches et décors des exercices |
 | `fonts/gloock.woff2` | Police des titres d'exercices (Gloock, licence OFL jointe) |
@@ -21,6 +21,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/table.js` | Table de café des cartes : objets qui s'animent au toucher, proverbes du carnet |
 | `js/donnees/images.js`, `js/donnees/dessins.js` | Mots illustrés sur les cartes, et leurs dessins (dessins maison et Fluent Emoji recolorés, licence MIT jointe) |
 | `js/revision.js` | Révision espacée des mots |
+| `js/bottega.js` | Bottega : grains de café, série des cartes, articles et boutique (styles : `css/bottega.css`) |
 | `js/place.js` | Place italienne des questions : objets qui s'animent au toucher, heure en toutes lettres |
 | `js/dictee.js` | Dictée |
 | `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |

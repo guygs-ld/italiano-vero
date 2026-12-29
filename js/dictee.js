@@ -55,7 +55,7 @@ function dicteeView(item,o){
   const c=dCompare(item.it,ta.value);ta.disabled=true;V.querySelector('.acc').remove();
   $('#dr').innerHTML=verdict(c.ok,`<p class="dw" lang="it">${c.res.map(r=>`<span class="${r.k}">${esc(r.w)}</span>`).join(' ')}</p>
    ${c.extra.length?`<p>En trop : ${c.extra.map(x=>`<span class="dx">${esc(x)}</span>`).join(' ')}</p>`:''}<p>${nb(esc(item.fr))}</p>
-   ${c.ok?'':'<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>'}`,c.res.filter(r=>r.k!=='ko').length>=c.res.length/2);
+   ${c.ok?'':'<p class="leg"><span class="kw ok">juste</span><span class="kw acc">accent</span><span class="kw ko">manquant ou faux</span></p>'}`,c.res.filter(r=>r.k!=='ko').length>=c.res.length/2,c.ok?gagne(GAINS.dictee):'');
   $('#dv').parentNode.outerHTML=act('dn','Phrase suivante');
   $('#dn').onclick=()=>o.onNext(c.ok);$('#dn').focus({preventScroll:true});montre();
  };

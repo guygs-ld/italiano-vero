@@ -5,7 +5,9 @@ installable sur téléphone, sans outil de compilation : on modifie directement 
 Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à Guy en français.
 
 ## Règles voulues par Guy
-- Pas de système de progression façon Duolingo : ni points, ni séries de jours, ni records.
+- Pas de système de progression façon Duolingo : ni séries de jours, ni records, ni rien qui se perde. Seule exception, voulue par Guy (29/12) :
+  la série de bonnes réponses aux cartes (la tasse se remplit, cinq crans) et les grains de café, à échanger dans la bottega. Une erreur vide la tasse,
+  jamais les grains. Une bonne réponse rapporte des grains dans tous les exercices (`GAINS` dans `js/bottega.js`).
 - Pas de traduction libre.
 - Vocabulaire toujours trié par ordre alphabétique (fait automatiquement à l’affichage).
 - Colonne « Singulier » : chaque mot est écrit au singulier avec son article (il, lo, la, l’), traduction française au singulier.
@@ -15,7 +17,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 - Français de Belgique pour l’heure : « dix heures moins quart », pas « moins le quart ». Proverbes : l’équivalent français attesté, pas un mot à mot.
 - Ponctuation : pas d’espace avant `! ? : ;` en italien (« Dove abiti? »), une espace en français (« Où habites-tu ? »).
 - Un QCM n’a qu’une seule bonne réponse : pas de proposition fausse qui serait juste dans une autre lecture (« siamo a casa / in casa »).
-- Trois onglets : S’entraîner (le premier, affiché à l’ouverture), Grammaire, Vocabulaire. L’onglet Aujourd’hui et sa session du jour
+- Quatre onglets : S’entraîner (le premier, affiché à l’ouverture), Grammaire, Vocabulaire, Bottega. L’onglet Aujourd’hui et sa session du jour
   ont été retirés à la demande de Guy (28/12) : ne pas les remettre. Le mot du jour est la première affiche de S’entraîner.
 - Mot du jour : 5 lettres, 5 essais, seuls les mots du vocabulaire sont acceptés ; pour l’instant sans limite
   d’un mot par jour (`WOTD_ILLIMITE` dans `js/motdujour.js`).
@@ -35,8 +37,9 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Affiches et déroulé de S’entraîner (questions, conjugaison, rédaction) | `js/entrainement.js` |
 | Cadre commun des exercices, vue question, vue carte, résultat | `js/exercice.js` |
 | Illustrations SVG (`ART`) | `js/illustrations.js` |
-| Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table`) |
+| Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table(boisson,douceur,niveau)`) |
 | Place des questions : dessin, gestes au toucher (lanternes, fontaine, campanile, vélo, pigeons), heure en toutes lettres | `js/place.js` |
+| Bottega : grains, série, articles et prix (`RAYONS`), gestes de la moka et du spritz | `js/bottega.js`, couleurs et fonds dans `css/bottega.css` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
 | Dictée | `js/dictee.js` |
@@ -66,7 +69,10 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
 - Le clavier du téléphone ne s’ouvre jamais tout seul (voulu par Guy) : pour placer le curseur dans un champ, passer par `curseur(e)`, pas `e.focus()`.
 - Conjugaison : la lisibilité d’abord (Guy trouvait les fenêtres illisibles). Une ligne par personne, trois formes à écrire, terminaison en gras,
   police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.
-- Résultat : `verdict(ok,html,presque)` ; bouton du bas toujours au même endroit : `act(id,label)`.
+- Nouvel article de la bottega : une ligne dans `RAYONS`, puis son dessin : table → fond dans `css/bottega.css` (`data-table`) ; place → `MOMENTS` dans
+  `js/place.js` et ciel dans `css/bottega.css` (`data-place`) ; boisson → `BOIRE` (avec un groupe `.niveau`) et douceur → `MANGER` dans `js/illustrations.js`.
+  Les vignettes de la boutique utilisent les vrais dessins. Table claire : le texte posé dessus passe sur une étiquette.
+- Résultat : `verdict(ok,html,presque,plus)` (plus : `gagne(n)`, les grains) ; bouton du bas toujours au même endroit : `act(id,label)`.
 - Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement
   (sa barre oblique est trop fine : passer par `barre()` pour « stanco/a »).
 

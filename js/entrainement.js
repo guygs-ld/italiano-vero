@@ -1,7 +1,7 @@
 // Onglet S’entraîner (le premier, affiché à l’ouverture) : l’affiche de chaque exercice, puis questions, conjugaison et rédaction.
 // (Mot du jour : motdujour.js · Cartes : vocabulaire.js · Dictée : dictee.js · cadre commun et vues partagées : exercice.js)
 let QS=null;                 // exercice ouvert (q, c, v, d, r) ou null : les affiches
-let QM='mix',CT='all',RS={i:null,d:{}};
+let QM='mix',CT='all',RS={i:null,d:{},g:[]};
 const wr=q=>q.t||/\(.+\)/.test(q.q)||q.c==='pronomi';
 
 function quizHub(){QS=null;RS.i=null;quizHome()}
@@ -102,7 +102,7 @@ function conj(){
    if(!ok)ko++;x.closest('.lg').classList.add(ok?'ok':'ko');
    x.parentNode.innerHTML=`<span class="mq">${ic(ok?'check':'x')}</span><span>${forme(v,t,i)}${ok?(accent?'<small>Attention à l’accent.</small>':''):`<small>${r?`Ta réponse : <s lang="it">${esc(r)}</s>`:'Pas de réponse'}</small>`}</span>`;
   });
-  $('#fb').innerHTML=verdict(!ko,`<p>${ko?`${ko===1?'Une forme est corrigée':ko+' formes sont corrigées'} dans le tableau.`:'Les trois formes sont justes.'}</p>`,ko===1);
+  $('#fb').innerHTML=verdict(!ko,`<p>${ko?`${ko===1?'Une forme est corrigée':ko+' formes sont corrigées'} dans le tableau.`:'Les trois formes sont justes.'}</p>`,ko===1,gagne((ins.length-ko)*GAINS.forme));
   if(ko)V.querySelector('.aide').open=true;
   $('#cv').textContent='Nouveau verbe';$('#cv').focus({preventScroll:true});montre()};
  $('#cv').onclick=go;
@@ -131,6 +131,8 @@ function redac(i){
   if(!ta.value.trim()){$('#rr').innerHTML='<p class="xnote">Écris d’abord ta traduction.</p>';return}
   const nt=' '+norm(ta.value)+' ';let n=0,ok=0;
   const h=t.s.map(x=>`<div class="rs"><div class="it" lang="it">${phrase(x[1])}</div><div>${x[2].map(k=>{const alts=k.split('|'),y=alts.some(a=>nt.includes(norm(a)));n++;if(y)ok++;return `<span class="kw ${y?'ok':'ko'}">${ic(y?'check':'x')}${alts[0]}</span>`}).join('')}</div></div>`).join('');
-  $('#rr').innerHTML=verdict(ok>=n*.8,`<p>${ok===n?'Toutes les expressions attendues y sont.':`${ok} expression${ok>1?'s':''} attendue${ok>1?'s':''} sur ${n}. Un synonyme correct est possible.`}</p>`,ok>=n/2)+`<div class="corr">${h}</div>`;
+  // Un texte ne rapporte des grains qu’une fois.
+  const bon=ok>=n*.8,neuf=bon&&!RS.g.includes(i);if(neuf)RS.g.push(i);
+  $('#rr').innerHTML=verdict(bon,`<p>${ok===n?'Toutes les expressions attendues y sont.':`${ok} expression${ok>1?'s':''} attendue${ok>1?'s':''} sur ${n}. Un synonyme correct est possible.`}</p>`,ok>=n/2,neuf?gagne(GAINS.redaction):'')+`<div class="corr">${h}</div>`;
   $('#rr').scrollIntoView({block:'start',behavior:'smooth'})};
 }

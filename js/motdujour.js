@@ -110,7 +110,7 @@ function motDuJour(){
   :`<button data-l="${k}" class="key${tap===k?' tap':''} ${ks[k]||''}${ks[k]!==ksPrev[k]?' late':''}${hints.has(k)?' hint':''}" data-k="${k}"${hints.has(k)?' aria-label="'+k+', indice : cette lettre est dans le mot"':''}>${k}</button>`;
  const kb=done?'':`<div class="kb">${KB.map(r=>`<div class="kr">${r.split('').map(key).join('')}</div>`).join('')}</div>`;
  const hint=e?`<span class="whint" aria-label="Indice : catégorie ${WC[e[3]].n}">${ic(IC[e[3]]||'help')}${WC[e[3]].n}</span>`:'';
- const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p><strong>${wotdWon(st)?`Trovato! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}${WOTD_ILLIMITE?`<div class="row end"><button class="go" id="wn">${ic('refresh')}Mot suivant</button></div>`:'<p class="def note">Un nouveau mot t’attend demain.</p>'}</div>`:'';
+ const end=done&&e?`<div class="fb wend${rev>=0?' late':''}"><p>${wotdWon(st)?`<span class="gain"><span>+${GAINS.mot}${GRAIN}</span></span>`:''}<strong>${wotdWon(st)?`Trovato! En ${st.g.length} essai${st.g.length>1?'s':''}.`:'Pas cette fois.'}</strong> Le mot était <b>${e[0]}</b> ${spk(e[0])} : ${e[1]}.</p><p class="x">${e[2]}</p>${TR[e[0]]?`<p class="def">${TR[e[0]]}</p>`:''}${WOTD_ILLIMITE?`<div class="row end"><button class="go" id="wn">${ic('refresh')}Mot suivant</button></div>`:'<p class="def note">Un nouveau mot t’attend demain.</p>'}</div>`:'';
  V.innerHTML=`<div class="card wcard" id="wd"><div class="wtop"><button class="ghost icon" id="wb" aria-label="Retour">${ic('left')}</button><h2>Mot du jour</h2>${hint}</div><div class="wg" aria-label="Grille">${rows.map((r,i)=>`<div class="wr${i===st.g.length&&!done?' cur':''}">${r}</div>`).join('')}<p class="wtoast" id="wm" role="status"></p></div>${end}${kb}</div>`;
  $('#wb').onclick=()=>{render();scrollTo(0,0)};
  const nextWord=()=>{wotdNext();motDuJour()};
@@ -131,7 +131,7 @@ function motDuJour(){
    if(WCUR.length<free.length){refuse('Il manque des lettres');return}
    const g=cur.join('');
    if(!wotdOk().has(g)){refuse(`« ${g} » n’est pas dans le vocabulaire`);return}
-   haptic(12);st.g.push(g);WCUR=[];WREV=st.g.length-1;save();motDuJour();return}
+   haptic(12);st.g.push(g);if(g===ans)gagne(GAINS.mot);WCUR=[];WREV=st.g.length-1;save();motDuJour();return}
   if(/^[a-z]$/.test(k)&&WCUR.length<free.length){haptic(8);WCUR.push(k);WPOP=free[WCUR.length-1];WTAP=k;motDuJour()}
  };
  V.querySelectorAll('.key').forEach(b=>b.onclick=()=>press(b.dataset.k));

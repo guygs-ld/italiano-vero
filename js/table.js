@@ -1,7 +1,8 @@
 // Table de café des cartes : un petit geste par objet, au toucher ou au clic. Dessin : ART.table (illustrations.js).
+// Autres boissons (moka, spritz) : js/bottega.js. Le café monte dans la tasse avec la série de bonnes réponses.
 //   café : la cuillère remue, la crème tourne, un peu de vapeur   ·   biscuit : trempé, croqué, puis fini
 //   stylo : écrit « ciao » sur l’étiquette du carnet              ·   carnet : s’ouvre sur un proverbe, se referme au clic suivant
-// Mouvements calmes, sans rebond. Un objet déjà en mouvement ignore le clic. Rien n’est enregistré : la table est neuve à chaque carte.
+// Mouvements calmes, sans rebond. Un objet déjà en mouvement ignore le clic. Ces gestes n’enregistrent rien.
 
 // [proverbe, son équivalent en français (ou son sens, s’il n’y en a pas)], une barre par ligne : 3 lignes au plus de chaque côté
 const PROVERBES=[
@@ -38,6 +39,9 @@ const glisse=(ms,f)=>new Promise(ok=>{const t0=performance.now(),d=calme.matches
 
 const onde=c=>[0,350].forEach(d=>joue(c.querySelector('.onde'),[{r:'8px',opacity:.8},{r:'40px',opacity:0}],900,{delay:d,easing:'ease-out',composite:'replace'}));
 
+// Vrai s’il y a quelque chose à boire.
+const rempli=()=>{const n=V.querySelector('.niveau');return !!n&&!/scale\(0?\.001\)/.test(n.style.transform)};
+
 const GESTES={
  async cafe(o){
   // Le creux de la cuillère va au centre de la tasse, fait deux tours, puis la cuillère revient sur la soucoupe.
@@ -46,14 +50,20 @@ const GESTES={
   t.push({transform:'translate(0,0)',offset:1});
   joue(o.querySelector('.bol'),[{opacity:1,offset:0},{opacity:1,offset:.16},{opacity:.5,offset:.22},{opacity:.5,offset:.76},{opacity:1,offset:.82},{opacity:1,offset:1}],2600);
   joue(o.querySelector('.creme'),[{transform:'rotate(0)'},{transform:'rotate(720deg)'}],3200,{delay:450,easing:'cubic-bezier(.3,.1,.2,1)'});
-  o.querySelectorAll('.vapeur').forEach((v,i)=>joue(v,[{transform:'translate(0,8px)',opacity:0},{opacity:.5,offset:.35},{transform:'translate(0,-34px)',opacity:0}],2100,{delay:900+i*260,easing:'ease-out'}));
+  if(rempli())fume(o,900);
   await joue(o.querySelector('.cuil'),t,2600);
  },
  async biscuit(o){
   const {x,y,a}=o.dataset,ici=pos(x,y,a),g=o.querySelector('.gateau'),n=+(o.dataset.n||0);
   const miettes=()=>{const m=o.querySelector('.miettes');joue(m,[{opacity:1},{opacity:1,offset:.7},{opacity:0}],1900);[...m.children].forEach((c,i)=>joue(c,[{transform:'translate(0,0)'},{transform:`translate(${-5-i*2}px,${(i-2)*3}px)`}],320,{easing:'ease-out',fill:'forwards'}))};
-  if(!n){
-   setTimeout(()=>{const c=V.querySelector('[data-o=cafe]');if(c&&o.isConnected)onde(c)},calme.matches?0:760);
+  const cafe=V.querySelector('[data-o=cafe]'),trempe=cafe&&rempli()&&o.dataset.g!=='cannolo';
+  if(!n&&!trempe){
+   // Pas de café où le tremper : on croque directement.
+   await joue(o,[{transform:ici},{transform:pos(x,y-7,a-5,1.05)},{transform:pos(x,y-7,a-5,1.05)}],420);
+   o.querySelector('.trempe').setAttribute('opacity',o.dataset.g==='cannolo'?1:0);
+   g.setAttribute('clip-path','url(#mordu)');miettes();o.dataset.n=1;haptic(8);await joue(o,[{transform:pos(x,y-7,a-5,1.05)},{transform:ici}],420);
+  }else if(!n){
+   setTimeout(()=>{if(o.isConnected)onde(cafe)},calme.matches?0:760);
    joue(o.querySelector('.omb'),[{transform:'translate(3px,5px)'},{transform:'translate(9px,15px)',offset:.25},{transform:'translate(9px,15px)',offset:.75},{transform:'translate(3px,5px)'}],1900);
    joue(o.querySelector('.trempe'),[{opacity:0},{opacity:0,offset:.4},{opacity:.72,offset:.5},{opacity:.72}],1900,{fill:'forwards'});
    await joue(o,[{transform:ici},{transform:pos(133,72,-26,1.08),offset:.32},{transform:pos(121,83,-30,1.02),offset:.44},{transform:pos(121,83,-30,1.02),offset:.58},{transform:pos(133,72,-26,1.08),offset:.7},{transform:ici}],1900);
@@ -62,7 +72,7 @@ const GESTES={
   }else{
    miettes();await joue(g,[{opacity:1},{opacity:0}],260,{fill:'forwards'});
    await joue(o,[{transform:ici},{transform:ici}],1500);   // l’assiette se remplit à nouveau
-   g.removeAttribute('clip-path');g.getAnimations({subtree:true}).forEach(z=>z.cancel());o.dataset.n=0;
+   g.removeAttribute('clip-path');if(o.dataset.g)o.querySelector('.trempe').setAttribute('opacity',0);g.getAnimations({subtree:true}).forEach(z=>z.cancel());o.dataset.n=0;
    await joue(o,[{transform:pos(x,y-14,a),opacity:0},{transform:ici,opacity:1}],500);
   }
  },
