@@ -11,6 +11,10 @@ function cale(){
  V.style.cssText=k?`height:${Math.round(v.height)}px;transform:translateY(${Math.round(v.offsetTop)}px)`:'';
 }
 if(window.visualViewport)['resize','scroll'].forEach(e=>visualViewport.addEventListener(e,cale));
+// Clavier du téléphone ouvert ? La hauteur visible est alors bien plus petite que la plus grande déjà vue à cette largeur.
+const HMAX={};
+function clavier(){const v=window.visualViewport,h=v?v.height*v.scale:innerHeight,w=innerWidth;HMAX[w]=Math.max(HMAX[w]||0,h);return HMAX[w]-h>140}
+clavier();addEventListener('resize',clavier);if(window.visualViewport)visualViewport.addEventListener('resize',clavier);
 
 // Page d’exercice. o : {title, right, back, stage (zone colorée), body (suite)}
 function exoPage(x,o){
@@ -100,7 +104,7 @@ function carteView(w,o){
    <div class="face av">${carteCoin(w)}<span class="tools">${star(w[0])}${o.itf?spk(w[0]):''}</span>${dessin(d)}<span class="w"${o.itf?' lang="it"':''}>${barre(front)}</span><small>${o.itf?'Que veut dire ce mot ?':'Comment dit-on en italien ?'}</small></div>
    <div class="face ar" aria-hidden="true">${carteCoin(w)}<span class="tools">${star(w[0])}${spk(w[0])}${w[2]?spk(w[2],'msg'):''}</span>${carteDos(w,d)}</div></div></div>
   <div class="ig"><input class="in" id="an" placeholder="Ta réponse" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Ta réponse"><button class="go" id="ck">${o.empty}</button></div>
-  <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.table(enPlace('b'),enPlace('d'),niveau())}`});
+  <div id="fb">${o.note?`<p class="xnote">${o.note}</p>`:`<button class="retourne" id="rt2">${ic('refresh')}Retourner la carte</button>`}</div>${ART.table(enPlace('b'),enPlace('d'),niveau(),enPlace('t'))}`});
  const an=$('#an'),ck=$('#ck'),fl=$('#fl');let done=false;
  const flip=on=>{fl.classList.toggle('on',on);fl.querySelector('.av').setAttribute('aria-hidden',on);fl.querySelector('.ar').setAttribute('aria-hidden',!on)};
  fl.onclick=e=>{if(!e.target.closest('.spk,.star'))flip(!fl.classList.contains('on'))};
@@ -112,7 +116,7 @@ function carteView(w,o){
   done=true;an.disabled=true;const ok=!!an.value.trim()&&same(an.value,back),msg=ok?o.ok(w):o.ko(w);
   an.classList.add(ok?'ok':'ko');flip(true);
   const {gain,plein}=carteJouee(ok);
-  $('#fb').innerHTML=verdict(ok,`<p>${plein?`${PLEIN[enPlace('b')]} : ${grains(GAINS.serie)} en plus.`:msg}</p>`,false,gain);
+  $('#fb').innerHTML=verdict(ok,`<p>${plein?`${PLEIN[boisson()]} : ${grains(GAINS.serie)} en plus.`:msg}</p>`,false,gain);
   ck.textContent='Carte suivante';ck.focus({preventScroll:true});montre();
  };
  ck.onclick=go;an.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};

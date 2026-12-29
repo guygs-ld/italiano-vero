@@ -126,7 +126,7 @@ function redac(i){
   <div class="papier"><textarea class="ta" id="rt" rows="8" placeholder="Ta traduction en italien…" spellcheck="false" autocapitalize="none" autocorrect="off" aria-label="Ta traduction en italien"></textarea></div>
   <div class="row end"><button class="ghost" id="rx">Effacer</button><button class="go" id="rv">Vérifier</button></div><div id="rr"></div>`});
  const ta=$('#rt');ta.value=RS.d[i]||'';ta.oninput=()=>{RS.d[i]=ta.value};
- $('#rx').onclick=()=>{ta.value='';RS.d[i]='';$('#rr').innerHTML='';ta.focus()};
+ $('#rx').onclick=()=>{ta.value='';RS.d[i]='';$('#rr').innerHTML='';curseur(ta)};
  $('#rv').onclick=()=>{
   if(!ta.value.trim()){$('#rr').innerHTML='<p class="xnote">Écris d’abord ta traduction.</p>';return}
   const nt=' '+norm(ta.value)+' ';let n=0,ok=0;

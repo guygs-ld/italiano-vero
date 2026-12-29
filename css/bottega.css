@@ -37,6 +37,7 @@ body[data-place=tramonto] .stage:has(.place) :is(.gap,.gap.ok){color:#ffe2a8;bor
 body[data-place=tramonto] .stage:has(.place) .gap.ko{color:#fff;border-color:#fff}
 
 /* Petits gestes */
+.eclat{transform-box:fill-box}
 .bulles circle{transform-box:fill-box;transform-origin:center}
 
 /* ---------- Gain dans un résultat ---------- */
@@ -52,6 +53,7 @@ body[data-place=tramonto] .stage:has(.place) .gap.ko{color:#fff;border-color:#ff
 .solde{font-size:1.3rem;font-weight:650;white-space:nowrap}
 .bot>.def{margin:6px 0 0}
 .bot h3{margin:26px 0 10px;font-size:1.02rem;font-weight:650}
+.bot>.note-r{margin:-2px 0 12px}
 .rayon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .art-b{display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
 .art-b:active{opacity:.88}

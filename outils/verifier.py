@@ -267,6 +267,19 @@ if sync_playwright:
         for _ in range(2):
             tel.tap('#an'); tel.keyboard.type('zz'); tel.keyboard.press('Enter'); sans_clavier('cartes, résultat')
             tel.tap('#ck'); sans_clavier('cartes, carte suivante')
+        # Clavier refermé par le téléphone (le champ garde le curseur), puis toucher du décor : il ne doit pas se rouvrir.
+        for ecran, objet in [("S.bar.s=0;W.deck=[wordByKey('il gatto')];W.i=0;QS='v';words()", 'stylo'), ("QS='q';QM='write';cat='prep';startQuiz()", 'velo')]:
+            tel.evaluate(ecran); champ = '#an' if objet == 'stylo' else '#wa'
+            tel.tap(champ); attendu(f'décor ({objet}) : le champ doit prendre le curseur', tel.evaluate(ouvert))
+            tel.tap(f'.stage [data-o={objet}]', force=True); tel.wait_for_timeout(60)
+            attendu(f'décor ({objet}) : le clavier se rouvre', not tel.evaluate(ouvert))
+            attendu(f'décor ({objet}) : l’objet doit s’animer', tel.evaluate(f"document.querySelector('.stage [data-o={objet}]').dataset.bouge==='1'"))
+        # Clavier encore ouvert : on continue d’écrire.
+        tel.evaluate("QS='q';QM='write';startQuiz()"); tel.tap('#wa')
+        tel.evaluate("Object.defineProperty(visualViewport,'height',{configurable:true,get:()=>340});visualViewport.dispatchEvent(new Event('resize'))")
+        tel.tap('.stage [data-o=velo]', force=True); tel.wait_for_timeout(60)
+        attendu('décor : le clavier ouvert doit le rester', tel.evaluate(ouvert))
+        tel.evaluate("delete visualViewport.height;visualViewport.dispatchEvent(new Event('resize'));document.activeElement.blur()")
         tel.evaluate("QS='q';QM='write';cat='mix';startQuiz()"); sans_clavier('questions')
         for _ in range(2):
             attendu('questions : le clavier masquerait le champ', tel.evaluate("document.querySelector('.ig').getBoundingClientRect().bottom") <= 340)
@@ -304,11 +317,12 @@ if sync_playwright:
         page.evaluate("S.bar.a=RAYONS.flatMap(r=>r.a.map(a=>a[0]));save()")
         clic = "o=>document.querySelector(`.stage [data-o=${o}] > rect[fill-opacity=\"0\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
         for rayon, code in page.evaluate("RAYONS.flatMap(r=>r.a.map(a=>[r.k,a[0]]))"):
-            page.evaluate("([k,c])=>{selectTab('bottega');installe(article(c))}", [rayon, code])
+            # La mosaïque a ses propres objets : boissons et douceurs se testent sur une autre table.
+            page.evaluate("([k,c])=>{if(k!=='t'){S.bar.t='legno';habille()}selectTab('bottega');installe(article(c))}", [rayon, code])
             attendu(f'bottega : « {code} » n’est pas en place', page.evaluate('k=>enPlace(k)', rayon) == code)
             page.evaluate("S.bar.s=3;W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()" if rayon != 'p' else "selectTab('quiz');QS='q';QM='write';cat='prep';startQuiz()")
             objet = {'b': 'cafe' if code in ('espresso', 'cappuccino') else code, 'd': 'biscuit', 'p': None if code == 'giorno' else 'ciel'}.get(rayon)
-            for objet in [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
+            for objet in ['calice', 'uva', 'carnet', 'stylo'] if code == 'mosaico' else [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
                 page.evaluate(clic, objet)
                 attendu(f'« {code} » ({objet}) ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0"))
                 page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=15000)

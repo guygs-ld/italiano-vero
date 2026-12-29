@@ -49,7 +49,7 @@ function dicteeView(item,o){
   <div id="dr"></div>${ART.mer}`,body:act('dv','Vérifier')});
  const ta=$('#dt'),hp=$('#dp'),lire=r=>{hp.classList.add('on');say(item.it,r,()=>hp.classList.remove('on'));clearTimeout(lire.t);lire.t=setTimeout(()=>hp.classList.remove('on'),1500+item.it.length*(r<.7?170:110))};
  hp.onclick=()=>lire(.85);$('#ds').onclick=()=>lire(.55);
- V.querySelectorAll('.acc .chip').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const c=b.dataset.c,s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+c+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+1}});
+ V.querySelectorAll('.acc .chip').forEach(b=>{b.onmousedown=e=>{if(!coarse||clavier())e.preventDefault()};b.onclick=()=>{const c=b.dataset.c,s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;ta.value=ta.value.slice(0,s)+c+ta.value.slice(e);if(!coarse||clavier())ta.focus();ta.selectionStart=ta.selectionEnd=s+1}});
  $('#dv').onclick=()=>{
   if(!ta.value.trim()){$('#dr').innerHTML='<p class="xnote">Écris d’abord ce que tu as entendu.</p>';return}
   const c=dCompare(item.it,ta.value);ta.disabled=true;V.querySelector('.acc').remove();

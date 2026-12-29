@@ -108,10 +108,10 @@ function ecritProverbe(page,p){
 }
 // Ouvre ou referme le carnet : l’élastique, la couverture, puis un premier feuillet qui la suit.
 async function livre(o,ouvre){
- const q=s=>o.querySelector(s),plat=q('.plat'),feuillet=q('.feuillet'),titre=q('.titre'),elas=q('.elas'),FIN=1.76;
+ const q=s=>o.querySelector(s),plat=q('.plat'),feuillet=q('.feuillet'),titre=q('.titre'),elas=q('.elas'),FIN=1.76,[dehors,dedans,tranche]=(o.dataset.c||'#4a6353 #cdbd98 #3b5044').split(' ');
  const angle=t=>{
   const u=Math.max(0,t-.35)*FIN/(FIN-.35)*.94,c=Math.cos(t);
-  plat.setAttribute('d',ART.plat(t));plat.setAttribute('fill',c>0?'#4a6353':'#cdbd98');plat.setAttribute('stroke',c>0?'#4a6353':'#3b5044');plat.setAttribute('stroke-width',c>0?4:2.5);
+  plat.setAttribute('d',ART.plat(t));plat.setAttribute('fill',c>0?dehors:dedans);plat.setAttribute('stroke',c>0?dehors:tranche);plat.setAttribute('stroke-width',c>0?4:2.5);
   feuillet.setAttribute('d',ART.plat(u,108));
   titre.setAttribute('transform',`translate(-58 0) scale(${Math.max(.001,c).toFixed(3)} 1) translate(58 0)`);titre.style.display=c>.02?'':'none';
   q('.voile').setAttribute('fill-opacity',(.3*(1-t/FIN)).toFixed(3));
@@ -119,8 +119,11 @@ async function livre(o,ouvre){
  if(ouvre){await joue(elas,[{transform:'translate(0,0)',opacity:1},{transform:'translate(22px,0)',opacity:0}],260,{fill:'forwards'});await glisse(950,k=>angle(FIN*k))}
  else{await glisse(700,k=>angle(FIN*(1-k)));q('.voile').setAttribute('fill-opacity',0);await joue(elas,[{transform:'translate(22px,0)',opacity:0},{transform:'translate(0,0)',opacity:1}],240,{fill:'forwards'})}
 }
-// Le champ de réponse garde le curseur : le clavier du téléphone ne se ferme pas.
-document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.obj'))e.preventDefault()});
+// Toucher le décor pendant qu’on écrit : le champ garde le curseur, le clavier reste ouvert.
+// Clavier déjà refermé : le champ perd le curseur avant le toucher, sinon le téléphone rouvrirait le clavier.
+const decor=e=>e.target.closest&&e.target.closest('.obj'),ecrit=()=>{const a=document.activeElement;return a&&a.matches('input,textarea')?a:null};
+document.addEventListener('pointerdown',e=>{const a=ecrit();if(coarse&&a&&decor(e)&&!clavier())a.blur()});
+document.addEventListener('mousedown',e=>{if(decor(e)&&(!coarse||clavier()))e.preventDefault()});
 document.addEventListener('click',e=>{
  const o=e.target.closest&&e.target.closest('.obj');if(!o||o.dataset.bouge)return;
  o.dataset.bouge=1;haptic(8);GESTES[o.dataset.o](o).finally(()=>{delete o.dataset.bouge});
