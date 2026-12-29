@@ -302,16 +302,22 @@ if sync_playwright:
         attendu('bottega : sauvegarde abîmée mal gérée', page.evaluate("(()=>{const o=S.bar;S.bar=normState({bar:{g:'x',a:7,t:'neve',p:'rien',b:'spritz'}}).bar;const r=S.bar.g===0&&S.bar.s===0&&enPlace('t')==='legno'&&enPlace('p')==='giorno'&&enPlace('b')==='espresso';S.bar=o;return r})()"))
         # Chaque article s’affiche et s’anime sans erreur ; les grains gagnés ailleurs ne changent pas la mise en page.
         page.evaluate("S.bar.a=RAYONS.flatMap(r=>r.a.map(a=>a[0]));save()")
-        clic = "o=>document.querySelector(`.stage [data-o=${o}] rect[fill-opacity=\"0\"]:last-child`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
+        clic = "o=>document.querySelector(`.stage [data-o=${o}] > rect[fill-opacity=\"0\"]`).dispatchEvent(new MouseEvent('click',{bubbles:true}))"
         for rayon, code in page.evaluate("RAYONS.flatMap(r=>r.a.map(a=>[r.k,a[0]]))"):
             page.evaluate("([k,c])=>{selectTab('bottega');installe(article(c))}", [rayon, code])
             attendu(f'bottega : « {code} » n’est pas en place', page.evaluate('k=>enPlace(k)', rayon) == code)
             page.evaluate("S.bar.s=3;W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()" if rayon != 'p' else "selectTab('quiz');QS='q';QM='write';cat='prep';startQuiz()")
             objet = {'b': 'cafe' if code in ('espresso', 'cappuccino') else code, 'd': 'biscuit', 'p': None if code == 'giorno' else 'ciel'}.get(rayon)
-            if objet:
+            for objet in [] if not objet else ['artifice', 'gondole', 'eau', 'lanternes', 'campanile', 'pigeons'] if code == 'venezia' else [objet]:
                 page.evaluate(clic, objet)
-                attendu(f'« {code} » ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0"))
+                attendu(f'« {code} » ({objet}) ne s’anime pas', page.evaluate("document.querySelector('.stage svg.fond,.stage svg.place').getAnimations({subtree:true}).length>0"))
                 page.wait_for_function("!document.querySelector('.obj[data-bouge]')", timeout=15000)
+        # Pièces rares : montrées en grand avec le chemin parcouru, et un éclat d’or quand la tasse est pleine sur la mosaïque.
+        page.evaluate("Object.assign(S.bar,{g:150,a:[],t:'legno'});selectTab('bottega')")
+        attendu('bottega : deux pièces rares, avec leur filet de progression', page.locator('.rare .chemin').count() == 2 and page.evaluate("document.querySelector('[data-c=mosaico] .chemin i').style.width") == '25%')
+        page.evaluate("Object.assign(S.bar,{a:['mosaico'],t:'mosaico',s:4});habille();W.deck=[wordByKey('il gatto')];W.i=0;selectTab('quiz');QS='v';words()")
+        carte(True); attendu('mosaïque : pas d’éclat quand la tasse est pleine', page.locator('.tess').count() > 10)
+        page.wait_for_timeout(4200); attendu('mosaïque : les éclats doivent disparaître', page.locator('.tess').count() == 0)
         page.evaluate("S.bar=normState({}).bar;save();habille()")
         stats = page.evaluate('({mots:allWords().length,motsJeu:wotdList().length,essais:wotdOk().size})')
         print(f'Appli : {stats["mots"]} mots chargés, {stats["motsJeu"]} mots possibles pour le mot du jour')

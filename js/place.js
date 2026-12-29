@@ -6,7 +6,8 @@
 // Les lanternes et l’horloge gardent leur état d’une question à l’autre ; rien n’est enregistré.
 const PLACE={lum:null,h:null,vu:false};   // lum : lanternes (null : allumées seulement la nuit) · h : heure affichée, en minutes (null : l’heure réelle)
 
-const SCENE=(()=>{
+// SCENE : la place en journée · TRAITS : outils et morceaux de dessin réutilisés par les autres lieux (js/venezia.js)
+const {SCENE,TRAITS}=(()=>{
  const C=ART.C,f=n=>+n.toFixed(2),p=(d,c,o='')=>`<path d="${d}" fill="${c}" ${o}/>`,l=(d,c,w=1,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" ${o}/>`,r=(x,y,w,h,c,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`;
  const zone=(x,y,w,h)=>r(x,y,w,h,'#000','fill-opacity="0"'),n=(a,b,s=1)=>Array.from({length:Math.ceil((b-a)/s)},(_,i)=>a+i*s);
  const OMB='#75643c',SOL='#c9a765',NOIR='#22332c';
@@ -44,7 +45,7 @@ const SCENE=(()=>{
  const pigeon=(x,y,s,t)=>`<g class="pig" data-x="${x}" data-y="${y}" data-s="${s}" data-t="${t}" transform="translate(${x} ${y}) scale(${s} 1)"><g class="pattes">${l('M-1-1v3.500M2-1v3.500',C.br2,.9)}</g>${p('M9-13.500c2.200 0 3.400 1.500 3.300 3.200l2.200 1-2.400.6C11.500-3 6-.5 0-.8-4-1-9-1.500-15-4.500l5-1.800C-6-9.500 0-10 4-9.500 6-10.500 6-13.500 9-13.500z','#56666d')}${p('M6.300-11.500c1.600 1.800 3.600 2.400 5.600 2.300C11-6.500 8.500-5 5.500-5 4.500-7 5.500-9.500 6.300-11.500z','#4d7368')}<circle cx="9.600" cy="-11.400" r=".7" fill="${C.iv}"/>${p('M4-8.500C0-9.500-6-8-12.500-4.300-6-3 1-3 4-8.500z','#3d4b52','class="pliee"')}<g class="aile" opacity="0">${p('M4-7.500C2-15-5-20-13-20c3 4 2 8 5 12.500z','#3d4b52')}</g></g>`;
  const pigeons=`<g class="obj" data-o="pigeons">${p('M40 217l40-1 34 1-10 2.500H48z',OMB,'class="omp" fill-opacity=".35"')}${zone(28,192,100,34)}${pigeon(52,214,1,34)+pigeon(80,221,-1,86)+pigeon(106,212,-1,112)}</g>`;
  const enseigne=`<g class="ens" opacity="0" pointer-events="none"><path d="M-9-5L0 0-9 5z" fill="#fbf6ea"/><rect class="cadre" x="-150" y="-22" height="44" rx="4" fill="#fbf6ea"/><rect class="filet" x="-147" y="-19" height="38" rx="2.500" fill="none" stroke="#c9b88f" stroke-width=".8"/><text class="eit" lang="it" y="-2" text-anchor="middle" font-size="13.500" fill="${C.ink}" font-family="Gloock,Georgia,serif"></text><text class="efr" y="12.500" text-anchor="middle" font-size="10.400" fill="${C.br}" font-family="Inter,system-ui,sans-serif"></text></g>`;
- return `<svg class="place" viewBox="0 0 390 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${loin}${palais}${arcades}${sol}${lanternes}${campanile}${fontaine}${velo}${pigeons}<g transform="translate(262 87)">${enseigne}</g></svg>`;
+ return {TRAITS:{f,p,l,r,zone,n,tic,pigeon,enseigne},SCENE:`<svg class="place" viewBox="0 0 390 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${loin}${palais}${arcades}${sol}${lanternes}${campanile}${fontaine}${velo}${pigeons}<g transform="translate(262 87)">${enseigne}</g></svg>`};
 })();
 
 // La même place à d’autres moments (articles de la bottega) : couleurs remplacées, puis un ciel et parfois quelque chose par-dessus.
@@ -60,8 +61,11 @@ const MOMENTS={
   dessus:`<g pointer-events="none"><path d="M-600 52h734v-5q-12-4-26-2t-30-1-34 2-36-2-40 2-60-2-80 1-90-2-120 2-218 0zM258 29q2-5 6-6L284 2l20 21q5 1 6 6-6 3-13 0t-13 1-13 0-13-1zM151 175q45-9 90 0-45 7-90 0zM178 146q18-5 36 0-18 4-36 0z" fill="#fbfcfb"/><g class="flocons" fill="#fff" fill-opacity=".85">${astres(3,k=>astres(44,i=>`<circle cx="${(i*61)%660-135}" cy="${(i*97)%240-240+k*240}" r="${f1(1+(i%3)*.55)}"/>`))}</g></g>`}
 };
 function f1(x){return +x.toFixed(1)}
+// Autres lieux, dessinés en entier : clé de l’article → fonction qui renvoie le SVG (js/venezia.js).
+const LIEUX={};
 const SCENES={};
 function scene(p){
+ if(LIEUX[p])return SCENES[p]||(SCENES[p]=LIEUX[p]());
  const m=MOMENTS[p];if(!m)return SCENE;
  return SCENES[p]||(SCENES[p]=SCENE.replace(/#[0-9a-f]{6}/g,c=>m.c[c]||c).replace(/(<svg[^>]*>)/,'$1'+m.ciel).replace('</svg>',(m.dessus||'')+'</svg>'));
 }
@@ -169,7 +173,7 @@ Object.assign(GESTES,{
    joue(ail,[{opacity:1},{opacity:1}],ms,{delay:d});[pli,pat].forEach(e=>joue(e,[{opacity:0},{opacity:0}],ms,{delay:d}));
    joue(ail.firstElementChild,[{transform:'scaleY(1)'},{transform:'scaleY(-.55)'},{transform:'scaleY(1)'}],ms/bat,{delay:d,iterations:bat});
    return joue(g,t,ms,{delay:d,easing:'cubic-bezier(.35,.1,.45,1)',fill:'forwards'})};
-  const P=[...o.querySelectorAll('.pig')],sol=g=>[+g.dataset.x,+g.dataset.y],toit=g=>[+g.dataset.t,51];
+  const P=[...o.querySelectorAll('.pig')],sol=g=>[+g.dataset.x,+g.dataset.y],toit=g=>[+g.dataset.t,+(g.dataset.h||51)];
   const om=o.querySelector('.omp');joue(om,[{opacity:1},{opacity:0}],700,{delay:150,fill:'forwards'});
   await Promise.all(P.map((g,i)=>vol(g,sol(g),toit(g),[sol(g)[0]+(i-.5)*46,78],1500+i*120,(2-i)*130)));
   await new Promise(ok=>setTimeout(ok,calme.matches?600:1900));

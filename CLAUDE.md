@@ -39,6 +39,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Illustrations SVG (`ART`) | `js/illustrations.js` |
 | Table de café des cartes : gestes au toucher (café, biscuits, stylo, carnet) et proverbes | `js/table.js` (dessin : `ART.table(boisson,douceur,niveau)`) |
 | Place des questions : dessin, gestes au toucher (lanternes, fontaine, campanile, vélo, pigeons), heure en toutes lettres | `js/place.js` |
+| Venise (pièce rare) : dessin et gestes (feu d’artifice, gondole, eau) | `js/venezia.js` |
 | Bottega : grains, série, articles et prix (`RAYONS`), gestes de la moka et du spritz | `js/bottega.js`, couleurs et fonds dans `css/bottega.css` |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
@@ -71,6 +72,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
   police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.
 - Nouvel article de la bottega : une ligne dans `RAYONS`, puis son dessin : table → fond dans `css/bottega.css` (`data-table`) ; place → `MOMENTS` dans
   `js/place.js` et ciel dans `css/bottega.css` (`data-place`) ; boisson → `BOIRE` (avec un groupe `.niveau`) et douceur → `MANGER` dans `js/illustrations.js`.
+  Lieu entièrement différent (Venise) : une fonction dans `LIEUX` (`js/venezia.js`), avec les outils `TRAITS` de `js/place.js`, dessinée seulement à l’affichage.
+  Pièces rares (`rare()`, 500 grains et plus : mosaïque 600, Venise 1000) : très chères, voulu par Guy. Ne pas les brader.
   Les vignettes de la boutique utilisent les vrais dessins. Table claire : le texte posé dessus passe sur une étiquette.
 - Résultat : `verdict(ok,html,presque,plus)` (plus : `gagne(n)`, les grains) ; bouton du bas toujours au même endroit : `act(id,label)`.
 - Police d’affiche : Gloock (`fonts/`, licence OFL), par `var(--disp)`, pour les titres et l’italien en grand seulement

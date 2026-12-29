@@ -23,6 +23,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/revision.js` | Révision espacée des mots |
 | `js/bottega.js` | Bottega : grains de café, série des cartes, articles et boutique (styles : `css/bottega.css`) |
 | `js/place.js` | Place italienne des questions : objets qui s'animent au toucher, heure en toutes lettres |
+| `js/venezia.js` | Venise au crépuscule, pièce rare de la bottega |
 | `js/dictee.js` | Dictée |
 | `js/motdujour.js` | Mot du jour (5 lettres, 5 essais) |
 | `js/sauvegarde.js` | Télécharger et restaurer la progression |

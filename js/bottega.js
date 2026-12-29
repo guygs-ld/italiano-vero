@@ -7,11 +7,13 @@ const SERIE=5;                       // bonnes réponses pour remplir la tasse
 
 // Rayons. Le premier article de chacun est offert. [clé, nom italien, nom français, prix]
 const RAYONS=[
- {k:'t',nom:'Tables des cartes',a:[['legno','Legno','Table en bois',0],['marmo','Marmo','Table en marbre',40],['tovaglia','Tovaglia','Nappe à carreaux',40],['maiolica','Maiolica','Carreaux de faïence',60]]},
- {k:'p',nom:'Places des questions',a:[['giorno','Di giorno','La place en journée',0],['tramonto','Al tramonto','Au coucher du soleil',50],['notte','Di notte','La nuit',70],['neve','Sotto la neve','Sous la neige',70]]},
+ {k:'t',nom:'Tables des cartes',a:[['legno','Legno','Table en bois',0],['marmo','Marmo','Table en marbre',40],['tovaglia','Tovaglia','Nappe à carreaux',40],['maiolica','Maiolica','Carreaux de faïence',60],['mosaico','Mosaico','Mosaïque d’or de Ravenne',600]]},
+ {k:'p',nom:'Places des questions',a:[['giorno','Di giorno','La place en journée',0],['tramonto','Al tramonto','Au coucher du soleil',50],['notte','Di notte','La nuit',70],['neve','Sotto la neve','Sous la neige',70],['venezia','Venezia','Venise au crépuscule',1000]]},
  {k:'b',nom:'Boissons',a:[['espresso','Espresso','Une tasse de café',0],['cappuccino','Cappuccino','Café et mousse de lait',40],['moka','Moka','La cafetière italienne',60],['spritz','Spritz','L’apéritif vénitien',80]]},
  {k:'d',nom:'Douceurs',a:[['cantuccini','Cantuccini','Biscuits aux amandes',0],['cannoli','Cannoli','Rouleaux à la ricotta',50]]}];
 const article=c=>{for(const r of RAYONS)for(const a of r.a)if(a[0]===c)return {r:r.k,c,it:a[1],fr:a[2],prix:a[3]}};
+// Pièces rares : très chères, montrées en grand, avec le chemin parcouru.
+const rare=x=>x.prix>=500;
 const aMoi=c=>!article(c).prix||S.bar.a.includes(c);
 // Article en place dans un rayon ; à défaut (sauvegarde abîmée), celui qui est offert.
 const enPlace=k=>{const c=S.bar[k],x=c&&article(c);return x&&x.r===k&&aMoi(c)?c:RAYONS.find(r=>r.k===k).a[0][0]};
@@ -35,7 +37,13 @@ function carteJouee(ok){
  const avant=niveau();S.bar.s=ok?S.bar.s+1:0;
  const plein=ok&&S.bar.s%SERIE===0,gain=ok?gagne(GAINS.juste+(plein?GAINS.serie:0),S.bar.s):'';
  save();verse(avant,plein?SERIE:niveau());
+ if(plein&&enPlace('t')==='mosaico')scintille();
  return {gain,plein};
+}
+// Table en mosaïque : des tesselles d’or s’allument çà et là autour de la carte.
+function scintille(){
+ const s=V.querySelector('.stage');if(!s)return;
+ for(let i=0;i<26;i++){const e=document.createElement('i');e.className='tess';e.style.cssText=`left:${(Math.random()*98).toFixed(1)}%;top:${(i%3?52+Math.random()*46:Math.random()*98).toFixed(1)}%;animation-delay:${Math.round(i*70+Math.random()*200)}ms`;e.onanimationend=()=>e.remove();s.prepend(e)}   // en premier : la carte et les objets passent devant
 }
 const PLEIN={espresso:'Tasse pleine',cappuccino:'Tasse pleine',moka:'Moka pleine',spritz:'Verre plein'};
 function verse(a,b){
@@ -73,10 +81,12 @@ function vignette(x,grand){
  return `<span class="vig" data-table="${x.r==='t'?x.c:enPlace('t')}">${x.r==='t'?cadre(ART.table(b,d,SERIE),grand?'0 0 390 224':'0 0 390 230'):x.r==='b'?cadre(ART.table(x.c,d,SERIE),grand?'-45 6 270 192':'-34 10 240 184'):cadre(ART.table(b,x.c,SERIE),grand?'108 -10 184 144':'116 -6 168 136')}</span>`;
 }
 const etat=x=>enPlace(x.r)===x.c?`<span class="ett la">${ic('check')}En place</span>`:aMoi(x.c)?'<span class="ett">À toi</span>':`<span class="ett">${x.prix}${GRAIN}</span>`;
+// Pièce rare pas encore achetée : filet qui montre où en sont les grains.
+const chemin=x=>`<span class="chemin" role="img" aria-label="${S.bar.g} sur ${grains(x.prix)}"><i style="width:${Math.min(100,S.bar.g/x.prix*100).toFixed(1)}%"></i></span>`;
 function bottega(){
  V.innerHTML=`<div class="bot"><div class="caisse"><h2 lang="it">La bottega</h2><span class="solde" aria-label="${grains(S.bar.g)}">${S.bar.g}${GRAIN}</span></div>
   <p class="def">Une bonne réponse, un grain de café. Échange-les contre de nouveaux décors.</p>
-  ${RAYONS.map(r=>`<h3>${r.nom}</h3><div class="rayon">${r.a.map(a=>{const x=article(a[0]);return `<button class="art-b" data-c="${x.c}">${vignette(x)}<span class="lib"><strong lang="it">${x.it}</strong><span>${x.fr}</span>${etat(x)}</span></button>`}).join('')}</div>`).join('')}
+  ${RAYONS.map(r=>`<h3>${r.nom}</h3><div class="rayon">${r.a.map(a=>{const x=article(a[0]);return `<button class="art-b${rare(x)?' rare':''}" data-c="${x.c}">${vignette(x)}<span class="lib">${rare(x)?'<em>Pièce rare</em>':''}<strong lang="it">${x.it}</strong><span>${x.fr}</span>${etat(x)}${rare(x)&&!aMoi(x.c)?chemin(x):''}</span></button>`}).join('')}</div>`).join('')}
   <details class="card compte"><summary>Comment gagner des grains&nbsp;?</summary><ul>
    <li><span>Carte ou question juste</span><b>${GAINS.juste}</b></li><li><span>${SERIE} cartes justes de suite</span><b>+ ${GAINS.serie}</b></li><li><span>Forme conjuguée juste</span><b>${GAINS.forme}</b></li><li><span>Dictée sans faute</span><b>${GAINS.dictee}</b></li><li><span>Rédaction réussie</span><b>${GAINS.redaction}</b></li><li><span>Mot du jour trouvé</span><b>${GAINS.mot}</b></li></ul>
    <p class="def">Une erreur vide la tasse, mais ne retire jamais de grains.</p></details></div>`;
