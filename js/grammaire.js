@@ -2,40 +2,35 @@
 function verbSheets(){
  const vs=IRR.map(n=>CJ.find(v=>v.inf===n)).filter(Boolean).sort((a,b)=>a.inf.localeCompare(b.inf,'it'));
  return `<div id="vfl" style="margin-top:6px">${vs.map(v=>{const F=TN.map(t=>cjForms(v,t[0]));return `<details class="vb"><summary><span><b>${v.inf}</b> · ${v.fr}</span><span class="tools">${spk(v.inf)}</span></summary><div class="sb">${T([''].concat(TN.map(t=>t[1])),['io','tu','lui / lei','noi','voi','loro'].map((p,i)=>[p].concat(F.map(f=>f[i].show))))}</div></details>`}).join('')}</div>`}
-// Onglet Grammaire. Le HTML est préparé une seule fois ; le contenu d’une fiche n’est créé qu’à son ouverture.
+// Onglet Grammaire : les temps en affiches (js/tempi.js), puis les autres règles. Le HTML est préparé une seule fois ;
+// le contenu d’une section n’est créé qu’à son ouverture. tempo() : suite de la fiche d’un temps, après ses conjugaisons.
 let GRAM=null;
 function grammar(){
  if(!GRAM){
  const bodies=[];
  const sec=(t,d,b)=>{bodies.push(nb(`<p class="def">${d}</p>${GX[t]||""}${exs(t,b)}`));return `<details class="card sec" data-g="${bodies.length-1}"><summary><h2>${t}</h2></summary><div class="sb"></div></details>`};
- GRAM={bodies,html:
- sec("Presente","Action habituelle, action en cours, vérité générale, ou futur proche.",
-  "<h3>Verbes réguliers</h3>"+T(["","-are : parlare","-ere : vendere","-ire : dormire","-ire (-isc) : finire"],[["io","parlo","vendo","dormo","finisco"],["tu","parli","vendi","dormi","finisci"],["lui / lei","parla","vende","dorme","finisce"],["noi","parliamo","vendiamo","dormiamo","finiamo"],["voi","parlate","vendete","dormite","finite"],["loro","parlano","vendono","dormono","finiscono"]])+
-  "<h3>Irréguliers très fréquents</h3>"+T(["Verbe","io","tu","lui / lei","noi","voi","loro"],[["essere","sono","sei","è","siamo","siete","sono"],["avere","ho","hai","ha","abbiamo","avete","hanno"],["andare","vado","vai","va","andiamo","andate","vanno"],["fare","faccio","fai","fa","facciamo","fate","fanno"],["venire","vengo","vieni","viene","veniamo","venite","vengono"],["volere","voglio","vuoi","vuole","vogliamo","volete","vogliono"],["dire","dico","dici","dice","diciamo","dite","dicono"]])+
+ const tempi={},tempo=(t,b)=>{tempi[t]=nb(exs(t,b));return ''};
+ const altre=
+ tempo("Presente",
   "<p class=\"def\">Essere et avere se retrouvent aussi dans le tableau des auxiliaires de Passato prossimo.</p>"+
   "<h3>Emplois</h3>"+T(["Emploi","Exemple","Français"],[["Habitude","Mi alzo presto.","Je me lève tôt."],["Action en cours","Adesso leggo un libro.","En ce moment, je lis un livre."],["Futur proche","Domani vado a Roma.","Demain, je vais à Rome."]]))+
- sec("Passato prossimo","Action terminée : auxiliaire + participe passé.",
+ tempo("Passato prossimo",
   "<h3>Les deux auxiliaires au présent</h3>"+T(["","avere","essere"],[["io","ho","sono"],["tu","hai","sei"],["lui / lei","ha","è"],["noi","abbiamo","siamo"],["voi","avete","siete"],["loro","hanno","sono"]])+
   "<h3>Participe passé régulier</h3>"+T(["Infinitif","Participe","Exemple"],[["-are","-ato","parlare → parlato"],["-ere","-uto","vendere → venduto"],["-ire","-ito","finire → finito"]])+
   "<h3>Participes irréguliers courants</h3>"+T(["Infinitif","Participe","Sens"],[["fare","fatto","faire"],["vedere","visto","voir"],["prendere","preso","prendre"],["mettere","messo","mettre"],["scrivere","scritto","écrire"],["leggere","letto","lire"],["dire","detto","dire"],["aprire","aperto","ouvrir"],["essere","stato","être"]])+
   "<h3>Avere ou essere ?</h3>"+T(["Auxiliaire","Quand","Accord du participe"],[["avere","La plupart des verbes avec complément direct : mangiare, comprare, vedere","Non (sauf après lo, la, li, le)"],["essere","Mouvement (andare, venire, partire, arrivare), verbes pronominaux (alzarsi), changement d’état (diventare, nascere)","Oui, avec le sujet : lei è andata, loro sono andati"]]))+
- sec("Imperfetto","Habitude, description ou action en cours dans le passé.",
-  "<h3>Terminaisons</h3>"+T(["","parlare","vendere","finire"],[["io","parlavo","vendevo","finivo"],["tu","parlavi","vendevi","finivi"],["lui / lei","parlava","vendeva","finiva"],["noi","parlavamo","vendevamo","finivamo"],["voi","parlavate","vendevate","finivate"],["loro","parlavano","vendevano","finivano"]])+
-  "<h3>Quelques irréguliers</h3>"+T(["Verbe","io","tu","lui / lei","noi"],[["essere","ero","eri","era","eravamo"],["fare","facevo","facevi","faceva","facevamo"],["dire","dicevo","dicevi","diceva","dicevamo"],["bere","bevevo","bevevi","beveva","bevevamo"]])+
+ tempo("Imperfetto",
   "<h3>Passato prossimo ou imperfetto ?</h3>"+T(["","Passato prossimo","Imperfetto"],[["Idée","Événement précis, terminé","Habitude, décor, état, action en cours"],["Mots-signaux","ieri, ieri sera, un anno fa, nel 2019","sempre, di solito, mentre, da bambino"],["Exemple","Ieri sono andato al cinema.","Da bambino andavo al mare."]]))+
- sec("Futuro semplice","Action à venir, ou supposition sur le présent.",
-  "<h3>Terminaisons (le -a de -are devient -e)</h3>"+T(["","parlare","vendere","finire"],[["io","parlerò","venderò","finirò"],["tu","parlerai","venderai","finirai"],["lui / lei","parlerà","venderà","finirà"],["noi","parleremo","venderemo","finiremo"],["voi","parlerete","venderete","finirete"],["loro","parleranno","venderanno","finiranno"]])+
-  "<h3>Irréguliers fréquents</h3>"+T(["Verbe","io","tu","lui / lei","noi","voi","loro"],[["essere","sarò","sarai","sarà","saremo","sarete","saranno"],["avere","avrò","avrai","avrà","avremo","avrete","avranno"],["andare","andrò","andrai","andrà","andremo","andrete","andranno"],["venire","verrò","verrai","verrà","verremo","verrete","verranno"],["volere","vorrò","vorrai","vorrà","vorremo","vorrete","vorranno"],["fare","farò","farai","farà","faremo","farete","faranno"]])+
+ tempo("Futuro semplice",
   "<h3>Petites règles d’orthographe</h3>"+T(["Terminaison","Changement","Exemple"],[["-care, -gare","on ajoute h","cercare → cercherò"],["-ciare, -giare","le i disparaît","mangiare → mangerò"]])+
   "<h3>Emplois</h3>"+T(["Emploi","Exemple","Français"],[["Action future","Domani andrò a Roma.","Demain, j’irai à Rome."],["Supposition","Sarà stanco.","Il doit être fatigué."],["Futur proche (présent)","Domani vado a Roma.","Demain, je vais à Rome."]]))+
- sec('Imperativo','Ordre, conseil ou invitation : tu (informel) et Lei (poli).',
-  '<h3>Formation : tu et Lei</h3>'+T(['Groupe','tu','Lei'],[['-are : parlare','parla','parli'],['-ere : vendere','vendi','venda'],['-ire : dormire','dormi','dorma'],['-ire (-isc) : finire','finisci','finisca']])+
+ tempo('Imperativo',
   '<h3>Verbes utiles (consignes)</h3>'+T(['Verbe','Français','tu','Lei'],[['seguire','suivre','segui','segua'],['leggere','lire','leggi','legga'],['completare','compléter','completa','completi'],['spedire','envoyer','spedisci','spedisca'],['pagare','payer','paga','paghi'],['scrivere','écrire','scrivi','scriva'],['ripetere','répéter','ripeti','ripeta'],['guardare','regarder','guarda','guardi'],['ascoltare','écouter','ascolta','ascolti'],['firmare','signer','firma','firmi'],['compilare','remplir','compila','compili'],['inserire','insérer','inserisci','inserisca'],['controllare','vérifier','controlla','controlli'],['scegliere','choisir','scegli','scelga'],['cercare','chercher','cerca','cerchi'],['mandare','envoyer','manda','mandi'],['chiamare','appeler','chiama','chiami'],['aprire','ouvrir','apri','apra'],['chiudere','fermer','chiudi','chiuda'],['prendere','prendre','prendi','prenda']])+
   '<h3>Forme négative</h3>'+T(['','Règle','Exemple'],[['tu','non + infinitif','Non parlare!'],['Lei','non + forme Lei','Non parli!']])+
   '<h3>Irréguliers courants</h3>'+T(['Verbe','tu','Lei'],[['essere','sii','sia'],['avere','abbi','abbia'],['andare','va’ / vai','vada'],['fare','fa’ / fai','faccia'],['dire','di’','dica'],['dare','da’ / dai','dia'],['stare','sta’ / stai','stia'],['venire','vieni','venga']])+
   '<h3>Avec un pronom</h3>'+T(['','Place du pronom','Exemple'],[['tu','collé après le verbe','Dimmi! Guardalo!'],['Lei','avant le verbe','Mi dica! Lo guardi!']])+
   '<h3>Exemples</h3>'+T(['Italien','Français'],[['Mangia piano!','Mange doucement ! (tu)'],['Aspetti un momento, per favore.','Attendez un instant, s’il vous plaît. (Lei)'],['Mi scusi!','Excusez-moi ! (Lei)']]))+
- sec('Gerundio','Forme invariable : action en cours, simultanéité, manière ou cause.',
+ tempo('Gerundio',
   '<h3>Formation du gérondif</h3>'+T(['Infinitif','Gérondif','Exemple'],[['-are','-ando','parlare → parlando'],['-ere','-endo','vendere → vendendo'],['-ire','-endo','finire → finendo'],['essere','essendo','—'],['avere','avendo','—']])+
   '<h3>Gérondifs irréguliers</h3>'+T(['Infinitif','Gérondif','Sens'],[['fare','facendo','faire'],['dire','dicendo','dire'],['bere','bevendo','boire'],['porre','ponendo','poser'],['tradurre','traducendo','traduire'],['produrre','producendo','produire']])+
   '<h3>Stare + gérondif</h3>'+T(['Personne','stare','Exemple'],[['io','sto','Sto mangiando.'],['tu','stai','Stai leggendo?'],['lui / lei','sta','Sta dormendo.'],['noi','stiamo','Stiamo guardando un film.'],['voi','state','State parlando.'],['loro','stanno','Stanno lavorando.']])+
@@ -62,8 +57,9 @@ function grammar(){
   '<h3>De 0 à 21</h3>'+T(['Nombre','Italien','Nombre','Italien'],[['0','zero','11','undici'],['1','uno','12','dodici'],['2','due','13','tredici'],['3','tre','14','quattordici'],['4','quattro','15','quindici'],['5','cinque','16','sedici'],['6','sei','17','diciassette'],['7','sette','18','diciotto'],['8','otto','19','diciannove'],['9','nove','20','venti'],['10','dieci','21','ventuno']])+
   '<h3>Les dizaines, cent, mille</h3>'+T(['Nombre','Italien','Nombre','Italien'],[['30','trenta','70','settanta'],['40','quaranta','80','ottanta'],['50','cinquanta','90','novanta'],['60','sessanta','100','cento'],['1000','mille','2000','duemila']])+
   '<h3>Former un nombre</h3>'+T(['Règle','Exemple'],[['Dizaine + unité, collées','trenta + due = trentadue (32)'],['La voyelle finale tombe devant uno et otto','ventuno (21), ventotto (28)'],['Tre final prend un accent','ventitré (23)'],['Mille devient mila au pluriel','tremila (3000)']])+
-  '<h3>Emplois</h3>'+T(['Emploi','Exemple','Français'],[['Âge','Ho ventitré anni.','J’ai 23 ans.'],['Prix','Costa quarantacinque euro.','Ça coûte 45 euros.'],['Heure','Sono le otto.','Il est huit heures.']]))};
+  '<h3>Emplois</h3>'+T(['Emploi','Exemple','Français'],[['Âge','Ho ventitré anni.','J’ai 23 ans.'],['Prix','Costa quarantacinque euro.','Ça coûte 45 euros.'],['Heure','Sono le otto.','Il est huit heures.']]));
+ GRAM={bodies,tempi,html:`<h3 class="te-h">I tempi</h3><div class="te-hub">${TEMPI.map(t=>affiche(t)).join('')}</div><h3>Le altre regole</h3><div class="altre">${altre}</div>`};
  }
- V.innerHTML=GRAM.html;
+ V.innerHTML=GRAM.html;relie();
  V.querySelectorAll('details.sec[data-g]').forEach(d=>d.addEventListener('toggle',()=>{const b=d.querySelector('.sb');if(d.open&&!b.firstChild)b.innerHTML=GRAM.bodies[+d.dataset.g]}));
 }

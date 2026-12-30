@@ -1,0 +1,82 @@
+/* Les temps de la grammaire : affiches, puis fiche illustrée (js/tempi.js).
+   data-te choisit les couleurs : --top bas du paysage et titre · --fond papier · --acc terminaisons · --lin filets · --doux textes secondaires. */
+[data-te]{--on:#fbf4e2}
+[data-te=presente]{--top:#506b36;--fond:#f4f4e6;--acc:#3f6a1e;--lin:#d6dabb;--doux:#5f664b}
+[data-te=passato]{--top:#43323f;--fond:#f8eee6;--acc:#a13c2a;--lin:#e6d2c4;--doux:#74605a}
+[data-te=imperfetto]{--top:#6d5b40;--fond:#f7f1e3;--acc:#96560f;--lin:#e0d5bc;--doux:#6f634d}
+[data-te=futuro]{--top:#3f5a57;--fond:#eef3f0;--acc:#1c6a64;--lin:#cfdcd6;--doux:#566762}
+[data-te=imperativo]{--top:#121d2c;--fond:#eff1f4;--acc:#a8382c;--lin:#d5dae2;--doux:#586272}
+[data-te=gerundio]{--top:#82432f;--fond:#f9f1de;--acc:#a0451f;--lin:#e6d8b8;--doux:#75644a}
+[data-theme=dark] [data-te]{--fond:#1f1e1c;--lin:#3a3732;--doux:#aba598}
+[data-theme=dark] [data-te=presente]{--acc:#b2cf85}[data-theme=dark] [data-te=passato]{--acc:#f0a288}[data-theme=dark] [data-te=imperfetto]{--acc:#e6b873}
+[data-theme=dark] [data-te=futuro]{--acc:#8ccfc5}[data-theme=dark] [data-te=imperativo]{--acc:#f3a093}[data-theme=dark] [data-te=gerundio]{--acc:#f0ac7e}
+
+/* ---------- Affiches ---------- */
+.te-h{margin-top:4px}
+.te-hub,.te-nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:600px){.te-hub{grid-template-columns:repeat(3,1fr)}}
+.te-aff{display:flex;flex-direction:column;min-width:0;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--top);color:var(--on);font-family:inherit;text-align:left;cursor:pointer;transition:opacity .12s}
+.pays{overflow:hidden}.te-aff .pays{display:block;width:100%;height:clamp(112px,31vw,150px)}
+.te-aff>span{position:relative;display:block;margin-top:-2px;padding:9px 12px 14px;background:var(--top)}
+.te-aff strong{display:block;font:400 clamp(1rem,4.600vw,1.240rem)/1.15 var(--disp);text-wrap:balance}
+.te-aff small{display:block;margin-top:4px;font-size:.86rem;line-height:1.3;opacity:.92}
+.te-aff:active{opacity:.88}
+[data-theme=dark] :is(.te-aff,body[data-x=g] .stage){filter:brightness(.86)}
+/* Les autres règles : une seule carte, une ligne par règle. */
+.altre{border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface);overflow:hidden;box-shadow:var(--sh-1)}
+.altre .sec{margin:0;border:0;border-radius:0;box-shadow:none;background:none}.altre .sec+.sec{border-top:1px solid var(--line)}
+.altre .sec>summary h2{font:400 1.2rem/1.25 var(--disp);letter-spacing:0}
+
+/* ---------- Fiche ---------- */
+/* On y lit, on n’y joue pas : la barre d’onglets reste là, la fiche peut être longue. */
+body[data-x=g] nav{display:flex}
+body[data-x=g]{--pg:var(--fond);--accent:var(--acc);--it:var(--acc);--line:var(--lin);--mute:var(--doux)}
+[data-x=g] .stage{padding:0}
+.te-bar{position:absolute;z-index:1;top:calc(12px + env(safe-area-inset-top,0px));left:max(16px,calc(50vw - 324px))}
+[data-x=g] .xb{margin:0;border-radius:var(--rx);background:rgba(251,246,234,.94);color:#2b2f33}
+[data-x=g] .stage .pays{display:block;width:100%;height:calc(clamp(210px,62vw,300px) + env(safe-area-inset-top,0px))}
+.te-tit{position:relative;margin-top:-2px;padding:2px max(20px,calc(50vw - 320px)) 22px;background:var(--top)}
+.te-tit h2{margin:0;font:400 clamp(2.150rem,10.500vw,2.900rem)/1.1 var(--disp);letter-spacing:0;text-wrap:balance}
+.te-tit p{margin:9px 0 0;font-size:1.04rem;line-height:1.45;opacity:.94;text-wrap:pretty}
+@media (min-width:700px){[data-x=g] .stage{padding-top:20px}[data-x=g] .stage .pays{width:680px;height:370px;margin:0 auto;border-radius:12px 12px 0 0}.te-bar{top:34px;left:calc(50vw - 324px)}}
+.te-c{padding:18px 4px calc(118px + env(safe-area-inset-bottom,0px))}
+.te-c>h3{margin:30px 0 10px;font:400 1.360rem/1.25 var(--disp)}.te-c>h3::before{display:none}.te-pl{font:400 .9em/1 var(--sans)}.te-c>.def{margin:18px 0 0;font-size:.96rem;color:var(--doux)}
+/* Ligne du temps */
+.lt{display:block;width:100%;max-width:460px;margin:0 auto;overflow:visible;font:600 13px/1 var(--sans)}
+.lt path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.lt .ax{stroke:var(--doux);stroke-width:2;stroke-opacity:.75}.lt .on{stroke:var(--acc);stroke-width:5}.lt .qd{stroke:var(--ink);stroke-width:1.500;stroke-dasharray:3 4}
+.lt .pt{fill:var(--ink)}.lt .pt.a{fill:var(--acc)}.lt .ici{fill:var(--fond);stroke:var(--doux);stroke-width:2.500}.lt .ici.a{stroke:var(--acc)}
+.lt text{fill:var(--doux);font-weight:500}.lt text.a{fill:var(--acc);font-weight:650}.lt text.b{fill:var(--ink);font-weight:650}
+.te-lg{text-wrap:balance;margin:4px 0 0;text-align:center;font-size:.96rem;color:var(--doux)}
+.te-duo{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--lin);border-radius:var(--rx)}
+.te-duo div{padding:12px 14px 14px}.te-duo div+div{border-left:1px solid var(--lin)}
+.te-duo strong{display:block;font:400 1.7rem/1.1 var(--disp);color:var(--acc)}.te-duo span{display:block;margin-top:5px;font-size:.96rem;line-height:1.35;color:var(--ink-2)}
+/* Conjugaison : un verbe à la fois */
+.te-ch{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 6px}
+.te-ch button{min-height:44px;padding:0 clamp(11px,3.300vw,16px);border:1px solid color-mix(in srgb,var(--doux) 45%,transparent);border-radius:99px;background:none;color:var(--ink-2);font:500 clamp(.9rem,4vw,1rem)/1 var(--sans);cursor:pointer}
+.te-ch button[aria-pressed=true]{border-color:var(--top);background:var(--top);color:var(--on);font-weight:600}
+[data-theme=dark] .te-ch button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#1f1e1c}
+.te-cj{display:grid;grid-auto-flow:column;grid-template:repeat(var(--n),auto)/1fr 1fr;column-gap:20px;animation:te-in .22s ease-out}
+.te-cj button{min-width:0;padding:9px 0 10px;border:0;border-bottom:1px solid var(--lin);background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.te-cj button:active{opacity:.6}
+.te-cj small{display:block;font-size:.88rem;line-height:1.3;color:var(--doux)}
+.te-cj span{display:block;font-size:clamp(1.080rem,5.600vw,1.4rem);line-height:1.3;overflow-wrap:anywhere}
+[data-te=passato] .te-cj span,[data-te=gerundio] .te-cj span,[data-te=imperativo] .te-cj span{font-size:clamp(1rem,4.700vw,1.300rem)}
+.te-cj em{font-style:normal;font-weight:700;color:var(--acc)}
+.te-aide{margin:10px 0 0;font-size:.92rem;color:var(--doux)}
+@keyframes te-in{from{opacity:0}}
+.te-mots{display:flex;flex-wrap:wrap;gap:0 20px;margin:0}
+.te-mots button{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:400 1.260rem/1.3 var(--disp);cursor:pointer}
+/* Le reste de la fiche : explications, encadré, tableaux sans grille, exemples */
+.te-c .lead{margin:26px 0 14px;font-size:1.04rem;line-height:1.6}
+.te-c .rule{padding:16px 18px 14px;border:0;border-radius:var(--rx);background:color-mix(in srgb,var(--acc) 9%,var(--fond))}
+.te-c .rule b{margin-bottom:8px;font:400 1.200rem/1.2 var(--disp);letter-spacing:0;text-transform:none;color:var(--acc)}
+.te-c .rule ul{padding-left:18px}.te-c .rule li{margin:7px 0;font-size:1rem;line-height:1.5}.te-c .rule li::marker{color:var(--acc)}
+.te-c .tw{border:0;border-radius:0;background:none}
+.te-c table{font-size:1rem}
+.te-c th{padding:6px 14px 8px 0;background:none;color:var(--doux);font:500 .9rem/1.3 var(--sans);letter-spacing:0;text-transform:none;white-space:normal;vertical-align:bottom;border-bottom:1.500px solid color-mix(in srgb,var(--doux) 55%,transparent)}
+.te-c td{padding:10px 14px 10px 0;line-height:1.4;border-bottom:1px solid var(--lin)}.te-c :is(th,td):last-child{padding-right:0}
+.te-c .ex{margin-top:12px;padding:2px 0 2px 14px;border-left:3px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.te-c .ex .it{font:400 1.140rem/1.4 var(--disp);color:var(--ink)}.te-c .ex .fr{font-size:.96rem;color:var(--doux)}
+.te-c .spk{color:var(--acc)}
+.te-nav{margin-top:36px}.te-nav .pays{height:clamp(84px,24.500vw,130px)}.te-nav strong{font-size:1.080rem}.te-nav .te-aff>span{padding:6px 12px 11px}

@@ -30,6 +30,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Dessins des cartes (SVG) | `js/donnees/dessins.js` (400 Ko, ne pas le lire en entier : `grep -o "^'[^']*'"` donne les noms) |
 | Questions de grammaire (S’entraîner) | `js/donnees/questions.js` |
 | Fiches de grammaire (textes, exemples) | `js/donnees/grammaire.js` (`GX`, `EXS`) et la mise en page dans `js/grammaire.js` |
+| Temps de la grammaire (affiches et fiches) | `js/donnees/tempi.js` (textes, verbes modèles, mots), `js/tempi.js` (paysages, ligne du temps), `css/tempi.css` (couleurs `data-te`) ; la suite de chaque fiche est dans `js/grammaire.js` (`tempo()`) |
 | Conjugaisons | `js/donnees/conjugaison.js` |
 | Textes de rédaction | `js/donnees/redaction.js` |
 | État sauvegardé, thème, audio, onglets, haptique | `js/app.js` |
@@ -72,6 +73,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
   Au toucher du décor, un champ encore actif perd le curseur si le clavier est refermé (`clavier()`), sinon Android le rouvre.
 - Rédaction, clavier ouvert : le texte à traduire reste visible au-dessus de la feuille (voulu par Guy). `cale()` pose `data-ecrit` sur `<body>`,
   `suitPhrase()` fait ressortir la phrase à traduire et défile jusqu’à elle.
+- Temps de la grammaire (choix de Guy, 30/12, il trouvait l’onglet fade) : le même village au bord de la mer à six moments, l’image rappelle le sens du temps.
+  Terminaisons en couleur, un verbe à la fois, pas de grand tableau à faire défiler ; les irréguliers viennent de `conjugaison.js`. Le bas du paysage a la couleur `--top`.
 - Conjugaison : la lisibilité d’abord (Guy trouvait les fenêtres illisibles). Une ligne par personne, trois formes à écrire, terminaison en gras,
   police courante. L’aide « Comment se forme ce temps ? » est calculée pour chaque verbe par `formation(v,t)` : rien à rédiger pour un nouveau verbe.
 - Nouvel article de la bottega : une ligne dans `RAYONS`, puis son dessin : table → fond dans `css/bottega.css` (`data-table`) ; place → `MOMENTS` dans

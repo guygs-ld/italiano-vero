@@ -1,9 +1,9 @@
 // Cadre commun des exercices : chaque exercice a son décor (attribut data-x sur <body>, couleurs dans css/exercices.css).
 //   q : le portique au choix du thème, puis la place (questions, js/place.js)    c : la façade, puis le tableau (conjugaison)    v : les cartes (vocabulaire)
-//   d : la radio (dictée)          r : la correspondance (rédaction)
+//   d : la radio (dictée)          r : la correspondance (rédaction)          g : la fiche d’un temps (js/tempi.js, couleurs : data-te)
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
-function exo(x){if(x){document.body.dataset.x=x;V.classList.remove('enter')}else delete document.body.dataset.x;themeBar();cale()}
+function exo(x){if(x){document.body.dataset.x=x;V.classList.remove('enter')}else{delete document.body.dataset.x;delete document.body.dataset.te}themeBar();cale()}
 // Cartes sur téléphone : tout tient dans la fenêtre, sans défilement (css/exercices.css). Quand le clavier s’ouvre,
 // l’écran prend la hauteur restante : la carte et le champ restent visibles au-dessus du clavier.
 function cale(){

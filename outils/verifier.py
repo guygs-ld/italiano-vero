@@ -13,6 +13,28 @@ Usage : python3 outils/verifier.py            (sort avec le code 1 en cas de pro
 import pathlib, re, sys
 
 racine = pathlib.Path(__file__).resolve().parent.parent
+
+# Conjugaison régulière d’un verbe modèle, pour relire les fiches des temps (js/donnees/tempi.js).
+def modele(temps, inf):
+    r, g = inf[:-3], inf[-3:]
+    isc = inf == 'finire'
+    pres = {'are': 'o i a iamo ate ano', 'ere': 'o i e iamo ete ono', 'ire': 'isco isci isce iamo ite iscono' if isc else 'o i e iamo ite ono'}[g].split()
+    if temps == 'Presente':
+        return [r + x for x in pres]
+    if temps == 'Imperfetto':
+        return [inf[:-2] + x for x in 'vo vi va vamo vate vano'.split()]
+    if temps == 'Futuro semplice':
+        return [r + {'are': 'er', 'ere': 'er', 'ire': 'ir'}[g] + x for x in 'ò ai à emo ete anno'.split()]
+    if temps == 'Passato prossimo':
+        pp = r + {'are': 'at', 'ere': 'ut', 'ire': 'it'}[g]
+        if inf == 'andare':
+            return [f'{a} {pp}{f}' for a, f in zip('sono sei è siamo siete sono'.split(), ['o/a'] * 3 + ['i/e'] * 3)]
+        return [f'{a} {pp}o' for a in 'ho hai ha abbiamo avete hanno'.split()]
+    if temps == 'Gerundio':
+        return [f'{a} {r}{"ando" if g == "are" else "endo"}' for a in 'sto stai sta stiamo state stanno'.split()]
+    tu = r + ('a' if g == 'are' else 'isci' if isc else 'i')
+    lei = r + ('i' if g == 'are' else 'isca' if isc else 'a')
+    return [tu, lei, f'non {inf}', f'non {lei}']
 problemes = []
 
 # ---------- 1. Données de vocabulaire ----------
@@ -81,6 +103,39 @@ if sync_playwright:
                 page.screenshot(path=f'/tmp/promemoria-{t}.png')
 
         onglet('gram'); ouvrir_tout()
+        # ---- Les temps : chaque affiche ouvre sa fiche, chaque verbe s’affiche, et les formes sont celles de conjugaison.js ----
+        page.set_viewport_size({'width': 360, 'height': 640})
+        if page.locator('.te-hub .te-aff').count() != 6:
+            problemes.append('grammaire : six affiches de temps attendues')
+        for i in range(6):
+            page.evaluate('scrollTo(0,140)'); page.evaluate('i=>document.querySelectorAll(".te-hub .te-aff")[i].click()', i)
+            nom = page.inner_text('.te-tit h2')
+            for bloc in range(page.locator('.te-v').count()):
+                for v in range(page.locator('.te-v').nth(bloc).locator('.te-ch button').count()):
+                    page.evaluate('([b,v])=>document.querySelectorAll(".te-v")[b].querySelectorAll(".te-ch button")[v].click()', [bloc, v])
+                    faux = page.evaluate('''b=>{const d=document.querySelectorAll(".te-v")[b],inf=d.querySelector("[aria-pressed=true]").textContent,t={Presente:"pres","Passato prossimo":"pc",Imperfetto:"imp","Futuro semplice":"fut"}[document.querySelector(".te-tit h2").textContent],
+                      f=[...d.querySelectorAll(".te-cj span")].map(e=>e.textContent),v=CJ.find(x=>x.inf===inf),r=[];
+                      if(t&&v&&cjForms(v,t).map(c=>c.show).join()!==f.join())r.push(inf+" : "+f.join());
+                      if([...d.querySelectorAll(".te-cj span")].some(e=>e.offsetHeight>40))r.push(inf+" : une forme passe à la ligne");
+                      return r}''', bloc)
+                    problemes += [f'grammaire, {nom} : {x}' for x in faux]
+                    # Verbes modèles : formes recalculées ici, à part, à partir de l’infinitif.
+                    if bloc == 0:
+                        inf = page.inner_text('.te-v .te-ch [aria-pressed=true]'); lu = page.locator('.te-v').first.locator('.te-cj span').all_inner_texts()
+                        if lu != modele(nom, inf):
+                            problemes.append(f'grammaire, {nom} : {inf} → {lu}, attendu {modele(nom, inf)}')
+            texte = page.inner_text('#view')
+            problemes += [f'grammaire, {nom} : « {m} » affiché' for m in ['undefined', 'null', 'NaN', '[object'] if m in texte]
+            if page.evaluate('document.documentElement.scrollWidth>innerWidth'):
+                problemes.append(f'grammaire, {nom} : la page déborde en largeur')
+            if not page.is_visible('nav'):
+                problemes.append(f'grammaire, {nom} : la barre d’onglets doit rester visible')
+            if captures:
+                page.screenshot(path=f'/tmp/promemoria-tempo-{i}.png', full_page=True)
+            page.click('#bq'); page.wait_for_timeout(60)
+            if page.evaluate('scrollY!==140||!!document.body.dataset.te||!!document.body.dataset.x||!document.querySelector(".te-hub")'):
+                problemes.append(f'grammaire, {nom} : le retour doit ramener à la liste, au même endroit')
+        page.set_viewport_size({'width': 390, 'height': 844})
         onglet('vocab'); ouvrir_tout()
         texte = page.inner_text('#view')
         for mauvais in ['undefined', 'null', 'NaN', '[object']:
