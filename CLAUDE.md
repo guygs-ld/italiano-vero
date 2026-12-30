@@ -43,6 +43,7 @@ Tout ce qui est affiché est en français (sauf l’italien appris). Réponds à
 | Venise (pièce rare) : dessin et gestes (feu d’artifice, gondole, eau) | `js/venezia.js` |
 | Plage (table des cartes, pièce rare) : rivage, glace, ballon, carte postale, sable où écrire au doigt | `js/plage.js`, eau du large dans `css/bottega.css` |
 | Bottega : grains, série, articles et prix (`RAYONS`), gestes de la moka et du spritz | `js/bottega.js`, couleurs et fonds dans `css/bottega.css` |
+| Mots mêlés (une grille par catégorie ; un seul niveau, le difficile, et de grandes lettres : voulu par Guy ; kiosque `ART.edicola`) | `js/motsmeles.js`, `css/motsmeles.css` : une nouvelle catégorie de vocabulaire y apparaît toute seule dès 15 mots simples |
 | Mot du jour | `js/motdujour.js` |
 | Révision espacée | `js/revision.js` |
 | Dictée | `js/dictee.js` |
@@ -58,10 +59,10 @@ Les scripts sont de simples `<script>` chargés dans l’ordre de `index.html` e
 Registre voulu par Guy : **sobre et adulte, pas enfantin**. Couleurs sourdes, aplats, filets fins, angles discrets ; illustrations
 façon affiche de voyage ou planche botanique ; ni confettis, ni rebonds, ni boutons en relief, ni points d’exclamation dans les résultats.
 Chaque exercice a son lieu et sa couleur : q portique au choix du thème, puis place italienne (vert bouteille), c façade au choix du temps, puis tableau (brique), v table de café (bois sombre ; Guy n’aimait pas les citrons),
-d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardoise).
+d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardoise), e mots mêlés : magazine de jeux et edicola (prune).
 - `exoPage(x,{title,right,stage,body,back})` pose le décor : `data-x` sur `<body>` choisit les couleurs (`--top --on --pg --gb --gt`)
   et masque en-tête et onglets. `render()` et `jeu()` l’enlèvent. Version de nuit : `[data-theme=dark] [data-x=…]`.
-- Affiches de S’entraîner : six, en deux colonnes égales (trois sur ordinateur) ; sous-titre court, sur une ligne.
+- Affiches de S’entraîner : six, en deux colonnes égales (trois sur ordinateur), puis Mots mêlés sur toute la largeur ; sous-titre court, sur une ligne.
 - Dessins des cartes : mots concrets seulement (pas « secondario »), et **pas à chaque fois** : `DESSIN_CHANCE` dans `js/exercice.js`
   laisse une carte illustrable sur quatre sans dessin (variation voulue par Guy). Le dessin est au recto **dans les deux
   sens** : Guy apprend, l’image l’aide à découvrir un mot inconnu. Nouveau dessin : cadre 32 × 32, aplats, couleurs déjà utilisées dans le fichier.

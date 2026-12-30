@@ -1,0 +1,41 @@
+/* Mots mêlés (js/motsmeles.js) : une page de magazine de jeux posée sur une table prune. */
+[data-x=e]{--top:#54364b;--on:#f4ecdb;--pg:var(--bg);--gb:#54364b;--gt:#f4ecdb;--papier:#fbf6e8;--encre2:#2b2f33;--filet:#cfc3a6;--gris:#6d6552}
+[data-theme=dark] [data-x=e]{--top:#3d2836;--gb:#f4ecdb;--gt:#3d2836;--papier:#2d2628;--encre2:#f1e8d6;--filet:#544c40;--gris:#b5ab98}
+body[data-x=e]:has(.feuille){--pg:var(--top);--gb:#f4ecdb;--gt:#54364b}
+/* Affiche : la septième, sur toute la largeur. */
+.aff[data-x=e]{grid-column:1/-1}.aff[data-x=e] .art{height:clamp(118px,17svh,190px)}
+/* Choix du thème */
+[data-x=e] .intro .art{width:100vw;height:clamp(140px,22svh,210px);margin:10px 0 0 calc(50% - 50vw)}
+[data-x=e] .xbody .sc{border-radius:var(--rx);margin-top:16px}[data-x=e] .xbody .sc .chip{padding:11px 8px;border-radius:7px;font-size:.94rem}
+.mm-aide{text-wrap:balance;margin:4px 2px 0;font-size:.94rem;color:var(--ink-2)}
+.mm-th{margin-top:16px}.mm-th .th:not(.mix){display:flex;align-items:center;gap:10px;min-height:58px;padding:8px 12px}
+.mm-th .th svg{flex:none;width:19px;height:19px;color:var(--mute)}.mm-th .th strong{flex:1;min-width:0;font-size:clamp(.92rem,4.200vw,1.06rem);overflow-wrap:break-word;hyphens:auto}.mm-th .th i{font-style:normal;font-size:.84rem;color:var(--mute);white-space:nowrap}
+/* La feuille, d’un bord à l’autre de l’écran. --c : côté d’une case, calculé par mmTaille(). */
+[data-x=e] .stage:has(.feuille){display:flex;flex-direction:column;flex:1;min-height:100dvh}
+.stage:has(.feuille)~.xbody{display:none}
+.mm-ind{display:inline-flex;align-items:center;gap:7px;min-height:40px;border-color:rgba(244,236,219,.35);background:none;color:var(--on)}.mm-ind svg{width:17px;height:17px}
+.mm-k{font-size:.94rem;white-space:nowrap;opacity:.9}
+[data-x=e] .xbar:has(.mm-ind) .xt{font:400 clamp(1.1rem,5.200vw,1.360rem)/1.1 var(--disp)}
+.feuille{position:relative;align-self:center;width:min(100vw - 8px,552px);margin:4px 0 0;padding:6px 5px 10px;border-radius:3px;background:var(--papier);color:var(--encre2);box-shadow:0 1px 0 #d9ccae,3px 5px 14px rgba(20,8,16,.35)}
+.mm-g{position:relative;display:grid;grid-template:repeat(var(--h),var(--c,31px))/repeat(var(--n),var(--c,31px));width:max-content;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.mm-g svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mm-g line{stroke-width:.78;stroke-linecap:round;stroke-opacity:.62}#ms{color:var(--encre2)}#ms line{stroke-opacity:.17}
+.mm-g .neuf{animation:mm-n .4s ease-out}@keyframes mm-n{from{stroke-opacity:0;stroke-width:.3}}
+.mm-g button{position:relative;display:grid;place-items:center;min-width:0;padding:0;border:0;background:none;color:inherit;font:600 calc(var(--c,31px)*.56)/1 var(--sans);touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.mm-g .ici{animation:mm-i 2.4s ease-out}@keyframes mm-i{0%,70%{background:radial-gradient(circle,rgba(207,106,80,.55) 0 58%,transparent 60%)}}
+.mm-c{display:flex;align-items:center;justify-content:center;gap:0 8px;height:38px;margin:2px 8px 0;font-size:.98rem;line-height:1.25;text-align:center;color:var(--gris)}
+.mm-c b{font:400 1.16rem/1.2 var(--disp);color:var(--encre2)}.mm-c i{font-style:normal}.mm-c .mm-s{font:600 1.1rem/1.2 var(--sans);letter-spacing:.09em}
+.feuille .spk{color:var(--gris)}
+.mm-l{display:flex;flex-wrap:wrap;justify-content:center;gap:0 8px;margin:0 6px;padding-top:6px;border-top:4px double var(--filet)}
+.mm-l button{height:29px;padding:0;border:0;background:none;color:inherit;font:500 1rem/29px var(--sans);white-space:nowrap;cursor:pointer}
+.mm-l span{padding:2px 5px 3px;border-radius:4px}
+.mm-l .ok span{background:color-mix(in srgb,var(--m) 42%,transparent);color:color-mix(in srgb,var(--encre2) 78%,var(--papier))}
+.mm-m{flex:1 1 0;min-height:0;max-height:162px;width:min(100%,472px);margin:0 auto;container-type:size}.mm-m .art{height:100%;padding:6px 0}@container (max-height:62px){.mm-m .art{display:none}}
+[data-theme=dark] .feuille{box-shadow:3px 5px 14px rgba(0,0,0,.35)}
+/* Fin de grille */
+.feuille .vd{margin:12px 8px 0;border:1px solid var(--filet);animation:none}
+.mm-f{list-style:none;margin:10px 8px 0;padding:0}.mm-f li{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 0 4px 12px;border-bottom:1px solid var(--filet);box-shadow:inset 4px 0 0 var(--m)}.mm-f li:last-child{border:0}
+.mm-f b{font:400 1.14rem/1.25 var(--disp)}.mm-f li>span:last-child{margin-left:auto;text-align:right;color:var(--gris)}
+.mm-a{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-self:center;width:min(100vw - 8px,552px);margin:auto 0 0;padding-inline:8px}.mm-a .ghost{min-height:50px;border-radius:var(--rx);border-color:rgba(244,236,219,.4);background:var(--top);color:var(--on)}
+/* Sur un écran large, la scène garde sa hauteur et la rue se prolonge des deux côtés. */
+@media (min-width:480px){.aff[data-x=e] .art,[data-x=e] .intro .art{--h:clamp(118px,17svh,190px);width:calc(var(--h)*2.727);height:var(--h);margin-inline:auto;overflow:visible;clip-path:inset(0 -100vw)}[data-x=e] .intro .art{--h:clamp(140px,22svh,210px);margin-inline:calc(50% - var(--h)*1.3635)}[data-x=e] .stage:has(.intro){overflow:clip}}

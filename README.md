@@ -23,6 +23,7 @@ Aucune clé, aucun serveur : ce sont de simples fichiers.
 | `js/revision.js` | Révision espacée des mots |
 | `js/plage.js` | La plage, table des cartes (pièce rare) : mer, glace, ballon, carte postale, sable où écrire |
 | `js/tempi.js` | Les temps de la grammaire : paysages, affiches et fiches illustrées (styles : `css/tempi.css`, textes : `js/donnees/tempi.js`) |
+| `js/motsmeles.js` | Mots mêlés : fabrication des grilles, jeu et dessins (styles : `css/motsmeles.css`) |
 | `js/bottega.js` | Bottega : grains de café, série des cartes, articles et boutique (styles : `css/bottega.css`) |
 | `js/place.js` | Place italienne des questions : objets qui s'animent au toucher, heure en toutes lettres |
 | `js/venezia.js` | Venise au crépuscule, pièce rare de la bottega |

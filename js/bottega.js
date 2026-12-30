@@ -2,7 +2,7 @@
 // Aucune notion de jours, rien ne se perd (voulu par Guy) : une erreur vide la tasse, jamais les grains ni les achats.
 // État (S.bar) : g grains · a achats · t table · p place · b boisson · d douceur · s bonnes réponses de suite aux cartes
 
-const GAINS={juste:1,serie:5,forme:1,dictee:3,redaction:5,mot:5};
+const GAINS={juste:1,serie:5,forme:1,dictee:3,redaction:5,mot:5,meles:5};
 const SERIE=5;                       // bonnes réponses pour remplir la tasse
 
 // Rayons. Le premier article de chacun est offert. [clé, nom italien, nom français, prix, précision]
@@ -96,7 +96,7 @@ function bottega(){
   <p class="def">Une bonne réponse, un grain de café. Échange-les contre de nouveaux décors.</p>
   ${RAYONS.map(r=>`<h3>${r.nom}</h3>${r.k==='b'&&couvert()?'<p class="def note-r">La plage a ses propres objets : tes boissons et douceurs reviennent avec les autres tables.</p>':''}<div class="rayon">${r.a.map(a=>{const x=article(a[0]);return `<button class="art-b${rare(x)?' rare':''}" data-c="${x.c}">${vignette(x)}<span class="lib">${rare(x)?'<em>Pièce rare</em>':''}<strong lang="it">${x.it}</strong><span>${x.fr}</span>${etat(x)}${rare(x)&&!aMoi(x.c)?chemin(x):''}</span></button>`}).join('')}</div>`).join('')}
   <details class="card compte"><summary>Comment gagner des grains&nbsp;?</summary><ul>
-   <li><span>Carte ou question juste</span><b>${GAINS.juste}</b></li><li><span>${SERIE} cartes justes de suite</span><b>+ ${GAINS.serie}</b></li><li><span>Forme conjuguée juste</span><b>${GAINS.forme}</b></li><li><span>Dictée sans faute</span><b>${GAINS.dictee}</b></li><li><span>Rédaction réussie</span><b>${GAINS.redaction}</b></li><li><span>Mot du jour trouvé</span><b>${GAINS.mot}</b></li></ul>
+   <li><span>Carte ou question juste</span><b>${GAINS.juste}</b></li><li><span>${SERIE} cartes justes de suite</span><b>+ ${GAINS.serie}</b></li><li><span>Forme conjuguée juste</span><b>${GAINS.forme}</b></li><li><span>Dictée sans faute</span><b>${GAINS.dictee}</b></li><li><span>Rédaction réussie</span><b>${GAINS.redaction}</b></li><li><span>Grille de mots mêlés finie</span><b>${GAINS.meles}</b></li><li><span>Mot du jour trouvé</span><b>${GAINS.mot}</b></li></ul>
    <p class="def">Une erreur vide la tasse, mais ne retire jamais de grains.</p></details></div>`;
  V.querySelectorAll('.art-b').forEach(b=>b.onclick=()=>{haptic(8);fiche(article(b.dataset.c))});
 }

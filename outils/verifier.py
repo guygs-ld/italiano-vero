@@ -165,7 +165,7 @@ if sync_playwright:
             attendu(f'{quoi} : résultat {"juste" if ok else "faux"} attendu', page.locator('.vd.ok' if ok else '.vd.ko').count() == 1)
 
         onglet('quiz')
-        attendu('il manque une affiche', page.locator('.aff').count() == 6)
+        attendu('il manque une affiche', page.locator('.aff').count() == 7)
         ouvrir('q'); capture('questions-themes')
         for theme in page.eval_on_selector_all('[data-c]', 'b=>b.map(x=>x.dataset.c)'):
             for fmt in ['qcm', 'write']:
@@ -370,6 +370,41 @@ if sync_playwright:
         tel.touchscreen.tap(x, y); tel.wait_for_timeout(1700)
         attendu('sable : la vague doit effacer', tel.locator('.stage .sillons>g').count() == 0)
         tel.evaluate("S.bar=normState({}).bar;save();habille()"); tel.close()
+        # ---- Mots mêlés : grilles justes dans tous les thèmes, puis une partie jouée au doigt et au toucher ----
+        tel = ctx.new_page(); tel.on('pageerror', lambda e: problemes.append(f'erreur JavaScript (mots mêlés) : {e}'))
+        tel.goto((racine / 'index.html').as_uri()); tel.wait_for_timeout(150)
+        problemes += [f'mots mêlés : {m}' for m in tel.evaluate('''()=>{const r=[];
+          for(const k of mmThemes())for(let z=0;z<8;z++){const q=mmGrille(k),N=MMW;if(!q){r.push(k+" : pas de grille");continue}
+           if(q.mots.length!==MMNB||q.g.length!==MMW*MMH||q.g.some(c=>!/^[a-z]$/.test(c)))r.push(k+" : grille incomplète");
+           for(const w of q.mots){const p=[...mmPlaces(q.g,w.m)],dx=Math.sign(w.b%N-w.a%N),dy=Math.sign((w.b/N|0)-(w.a/N|0));
+            if(p.length!==1||p[0]!==Math.min(w.a,w.b)+"-"+Math.max(w.a,w.b))r.push(k+" : "+w.m+" est à "+p.length+" endroit(s)");
+            if(!WC[k].w.some(x=>x[0]===w.it&&x[1]===w.fr))r.push(k+" : "+w.it+" n’est pas de ce thème");
+            if(!MM8.some(d=>d[0]===dx&&d[1]===dy))r.push(k+" : mot hors ligne")}}
+          return r}''')]
+        doigt = ctx.new_cdp_session(tel); envoie = lambda g, p=(): doigt.send('Input.dispatchTouchEvent', {'type': g, 'touchPoints': [{'x': p[0], 'y': p[1]}] if p else []})
+        coin = lambda i, b: tel.evaluate("([i,b])=>{const r=document.querySelector(`#mg [data-i='${MM.p[MM.cur].mots[i][b]}']`).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]}", [i, b])
+        reste = lambda: tel.evaluate("MM.p[MM.cur]?MM.p[MM.cur].mots.length-MM.p[MM.cur].n:0")
+        for niv, langue in [('(liste italienne)', 'it'), ('(liste française)', 'fr')]:
+            tel.evaluate("selectTab('quiz')"); tel.tap('.aff[data-x=e]'); tel.tap(f'[data-l={langue}]'); tel.tap('.mm-th [data-k=animali]'); tel.wait_for_timeout(80)
+            attendu(f'mots mêlés {niv} : la page doit tenir dans l’écran', tel.evaluate('document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth'))
+            attendu(f'mots mêlés {niv} : lettres trop petites', tel.evaluate("document.querySelector('#mg button').offsetWidth") >= 30)
+            attendu(f'mots mêlés {niv} : le surlignage doit suivre les cases', tel.evaluate("(()=>{const g=document.querySelector('#mg').getBoundingClientRect(),b=document.querySelector('#mg [data-i=\"119\"]').getBoundingClientRect();return Math.abs(g.right-b.right)<1&&Math.abs(g.bottom-b.bottom)<1&&Math.abs(b.width-b.height)<.5})()"))
+            avant = tel.evaluate('S.bar.g'); n = reste()
+            tel.tap('#mi'); attendu(f'mots mêlés {niv} : l’indice doit montrer une lettre', tel.locator('#mg .ici').count() == 1)
+            (x, y), (X, Y) = coin(0, 'a'), coin(0, 'b')
+            envoie('touchStart', (x, y)); [envoie('touchMove', (x + (X - x) * k / 6, y + (Y - y) * k / 6)) for k in range(1, 7)]; envoie('touchEnd'); tel.wait_for_timeout(40)
+            attendu(f'mots mêlés {niv} : mot glissé non reconnu', reste() == n - 1 and tel.evaluate('scrollY') == 0)
+            tel.touchscreen.tap(*coin(1, 'b')); tel.touchscreen.tap(*coin(1, 'a')); tel.wait_for_timeout(40)      # touché, et de la fin vers le début
+            attendu(f'mots mêlés {niv} : mot touché non reconnu', reste() == n - 2)
+            tel.go_back(); tel.wait_for_timeout(100)
+            attendu(f'mots mêlés {niv} : grille commencée non signalée', f'2 sur {n}' in tel.inner_text('.mm-th [data-k=animali]'))
+            tel.tap('.mm-th [data-k=animali]'); tel.wait_for_timeout(60); attendu(f'mots mêlés {niv} : la grille doit reprendre', reste() == n - 2 and tel.locator('#mt line').count() == 2)
+            for i in range(2, n):
+                tel.touchscreen.tap(*coin(i, 'a')); tel.touchscreen.tap(*coin(i, 'b'))
+            tel.wait_for_selector('#mf', timeout=4000)
+            attendu(f'mots mêlés {niv} : grains de fin de grille', tel.evaluate('S.bar.g') == avant + 5 and tel.locator('.mm-f li').count() == n)
+            tel.tap('#mz'); tel.wait_for_timeout(60); attendu(f'mots mêlés {niv} : « Autre grille » doit en ouvrir une neuve', reste() == n)
+        tel.close()
         # ---- Bouton retour du téléphone : il recule d’un écran, comme la flèche en haut à gauche, sans quitter l’appli ----
         tel = ctx.new_page(); tel.on('pageerror', lambda e: problemes.append(f'erreur JavaScript (retour) : {e}'))
         tel.goto('about:blank'); tel.goto((racine / 'index.html').as_uri()); tel.wait_for_timeout(150)
@@ -379,7 +414,7 @@ if sync_playwright:
             attendu(f'retour : « {ou()} », attendu « {attendue} »', ou() == attendue)
         touche = lambda q: (lambda: tel.locator(q).first.tap())
         recule = lambda: tel.go_back()
-        for x, q in [('q', '.th'), ('c', '.tp'), ('r', '.tile'), ('v', None), ('d', None), ('m', None)]:
+        for x, q in [('q', '.th'), ('c', '.tp'), ('r', '.tile'), ('e', '.mm-th [data-k=animali]'), ('v', None), ('d', None), ('m', None)]:
             etape(touche(f'.aff[data-x={x}]'), f'quiz {x} 1 1 0')
             if q:
                 etape(touche(q), f'quiz {x} 2 2 0'); etape(recule, f'quiz {x} 1 1 0')

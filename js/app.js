@@ -48,7 +48,7 @@ const st=el.closest(".star");if(st){e.preventDefault();e.stopPropagation();const
 // ---------- Onglets ----------
 let tab="quiz",cat="mix",G=null,W={i:0,flip:false,deck:null};
 const enter=()=>{V.classList.remove("enter");void V.offsetWidth;V.classList.add("enter");clearTimeout(enter.t);enter.t=setTimeout(()=>V.classList.remove("enter"),400)};
-const selectTab=t=>{tab=t;G=null;W.cat=null;QS=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render();enter();scrollTo(0,0)};
+const selectTab=t=>{tab=t;G=null;W.cat=null;QS=null;MM.cur=null;document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===t));render();enter();scrollTo(0,0)};
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>selectTab(b.dataset.t));
 // Mode jeu (mot du jour) : la barre d’onglets est masquée pour laisser la place au clavier.
 const jeu=on=>{exo(null);document.body.classList.toggle('jeu',!!on)};

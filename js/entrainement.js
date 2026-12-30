@@ -1,12 +1,12 @@
 // Onglet S’entraîner (le premier, affiché à l’ouverture) : l’affiche de chaque exercice, puis questions, conjugaison et rédaction.
-// (Mot du jour : motdujour.js · Cartes : vocabulaire.js · Dictée : dictee.js · cadre commun et vues partagées : exercice.js)
-let QS=null;                 // exercice ouvert (q, c, v, d, r) ou null : les affiches
+// (Mot du jour : motdujour.js · Mots mêlés : motsmeles.js · Cartes : vocabulaire.js · Dictée : dictee.js · cadre commun et vues partagées : exercice.js)
+let QS=null;                 // exercice ouvert (q, c, v, d, r, e) ou null : les affiches
 let QM='mix',CT='all',RS={i:null,d:{},g:[]};
 const wr=q=>q.t||/\(.+\)/.test(q.q)||q.c==='pronomi';
 
-function quizHub(){QS=null;RS.i=null;quizHome()}
+function quizHub(){QS=null;RS.i=null;MM.cur=null;quizHome()}
 function quizHome(){
- if(QS){({q:qMenu,c:cMenu,v:words,d:dictee,r:rMenu})[QS]();return}
+ if(QS){({q:qMenu,c:cMenu,v:words,d:dictee,r:rMenu,e:mmMenu})[QS]();return}
  exo(null);const due=srsDue().length,st=wotdState(),fini=wotdDone(st);
  // Rappel discret : dernière sauvegarde absente ou vieille de plus de 30 jours.
  const rappel=(!S.bk||dayNumber(today())-dayNumber(S.bk)>30)&&Object.keys(S.srs).length>=20;
@@ -16,7 +16,8 @@ function quizHome(){
   ['c','Conjugaison',`${CJ.length} verbes, 4 temps`,'facade'],
   ['v','Cartes',due?`${due} mot${due>1?'s':''} à réviser`:'Tout le vocabulaire','cartes'],
   ['d','Dictée','Écoute, puis écris','radio'],
-  ['r','Rédaction',`${RED.length} textes à traduire`,'lettre']]
+  ['r','Rédaction',`${RED.length} textes à traduire`,'lettre'],
+  ['e','Mots mêlés',`Une grille par thème, ${mmThemes().length} thèmes`,'edicola']]
   .map(([x,t,s,a])=>`<button class="aff" data-x="${x}">${ART[a]}<span class="at"><strong>${t}</strong><span>${s}</span></span></button>`).join('')}</div>${rappel?'<p class="def note">Pense à <button class="link" id="br">sauvegarder ta progression</button> de temps en temps.</p>':''}`;
  V.querySelectorAll('.aff').forEach(b=>b.onclick=()=>{haptic(8);if(b.dataset.x==='m'){if(fini&&WOTD_ILLIMITE)wotdNext();motDuJour();scrollTo(0,0);return}QS=b.dataset.x;quizHome()});
  if($('#br'))$('#br').onclick=showBackup;
