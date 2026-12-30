@@ -3,7 +3,7 @@
 //   d : la radio (dictée)          r : la correspondance (rédaction)          g : la fiche d’un temps (js/tempi.js, couleurs : data-te)
 
 // Décor de l’exercice en cours (null : retour aux onglets). En-tête et barre d’onglets sont masqués pendant un exercice.
-function exo(x){if(x){document.body.dataset.x=x;V.classList.remove('enter')}else{delete document.body.dataset.x;delete document.body.dataset.te}themeBar();cale()}
+function exo(x){if(x){document.body.dataset.x=x;V.classList.remove('enter')}else{palier(0);delete document.body.dataset.x;delete document.body.dataset.te}themeBar();cale()}
 // Cartes sur téléphone : tout tient dans la fenêtre, sans défilement (css/exercices.css). Quand le clavier s’ouvre,
 // l’écran prend la hauteur restante : la carte et le champ restent visibles au-dessus du clavier.
 function cale(){
@@ -19,9 +19,9 @@ const HMAX={};
 function clavier(){const v=window.visualViewport,h=v?v.height*v.scale:innerHeight,w=innerWidth;HMAX[w]=Math.max(HMAX[w]||0,h);return HMAX[w]-h>140}
 clavier();addEventListener('resize',clavier);if(window.visualViewport)visualViewport.addEventListener('resize',clavier);
 
-// Page d’exercice. o : {title, right, back, stage (zone colorée), body (suite)}
+// Page d’exercice. o : {title, right, back, stage (zone colorée), body (suite)} · back : quizHub depuis un menu, sinon retour au menu
 function exoPage(x,o){
- exo(x);
+ exo(x);palier(o.back===quizHub?1:2);
  V.innerHTML=`<div class="stage"><div class="xbar"><button class="xb" id="bq" aria-label="Retour">${ic('left')}</button><h2 class="xt">${o.title}</h2>${o.right||''}</div>${o.stage||''}</div><div class="xbody">${o.body||''}</div>`;
  V.querySelector('.xb').onclick=o.back;scrollTo(0,0);
 }

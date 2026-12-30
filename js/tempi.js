@@ -82,7 +82,7 @@ const relie=()=>V.querySelectorAll('.te-aff').forEach(b=>b.onclick=()=>{haptic(8
 const tirets=h=>h.replace(/([\s(>])-(?=[a-zà-ú])/g,'$1\u2011').replace(/(<h3>[^<]*) \+ /g,'$1 <span class="te-pl">+</span> ');
 function ficheTemps(t){
  const n=TEMPI.indexOf(t),autre=d=>TEMPI[(n+d+TEMPI.length)%TEMPI.length];
- document.body.dataset.te=t.k;exo('g');
+ document.body.dataset.te=t.k;exo('g');palier(1);
  V.innerHTML=`<div class="stage"><div class="te-bar"><button class="xb" id="bq" aria-label="Retour">${ic('left')}</button></div>${paysage(t.k,'-30 -38 450 280')}<div class="te-tit"><h2 lang="it">${t.t}</h2><p>${nb(t.phrase)}</p></div></div>
  <div class="te-c">${ligneTemps(t)}${conjug('reg',t.reg.v.map(v=>v[0]))}${canSay?'<p class="te-aide">Touche une forme pour l’écouter.</p>':''}${exemples(t.reg.ex)}
  <h3>${t.titreMots||'Les mots qui vont avec'}</h3><p class="te-mots" lang="it">${t.mots.map(m=>`<button data-dire="${m}">${m}</button>`).join('')}</p>

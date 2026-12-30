@@ -370,6 +370,31 @@ if sync_playwright:
         tel.touchscreen.tap(x, y); tel.wait_for_timeout(1700)
         attendu('sable : la vague doit effacer', tel.locator('.stage .sillons>g').count() == 0)
         tel.evaluate("S.bar=normState({}).bar;save();habille()"); tel.close()
+        # ---- Bouton retour du téléphone : il recule d’un écran, comme la flèche en haut à gauche, sans quitter l’appli ----
+        tel = ctx.new_page(); tel.on('pageerror', lambda e: problemes.append(f'erreur JavaScript (retour) : {e}'))
+        tel.goto('about:blank'); tel.goto((racine / 'index.html').as_uri()); tel.wait_for_timeout(150)
+        ou = lambda: 'sorti' if tel.url == 'about:blank' else tel.evaluate("[tab,document.body.dataset.x||(document.body.classList.contains('jeu')?'m':'-'),ecran,etape(),document.querySelectorAll('dialog[open],#bb').length].join(' ')")
+        def etape(geste, attendue):
+            geste(); tel.wait_for_timeout(120)
+            attendu(f'retour : « {ou()} », attendu « {attendue} »', ou() == attendue)
+        touche = lambda q: (lambda: tel.locator(q).first.tap())
+        recule = lambda: tel.go_back()
+        for x, q in [('q', '.th'), ('c', '.tp'), ('r', '.tile'), ('v', None), ('d', None), ('m', None)]:
+            etape(touche(f'.aff[data-x={x}]'), f'quiz {x} 1 1 0')
+            if q:
+                etape(touche(q), f'quiz {x} 2 2 0'); etape(recule, f'quiz {x} 1 1 0')
+            etape(recule, 'quiz - 0 0 0')
+        etape(touche('#tabs [data-t=gram]'), 'gram - 0 0 0')
+        for i in range(6):
+            etape(touche(f'.te-hub .te-aff:nth-child({i + 1})'), 'gram g 1 1 0')
+            etape([recule, touche('#bq'), touche('#tabs [data-t=gram]')][i % 3], 'gram - 0 0 0')   # bouton, flèche ou onglet : même résultat
+        etape(touche('#tabs [data-t=bottega]'), 'bottega - 0 0 0')
+        etape(touche('.art-b'), 'bottega - 1 1 1'); etape(recule, 'bottega - 0 0 0')
+        etape(touche('.art-b'), 'bottega - 1 1 1'); etape(touche('#fx'), 'bottega - 0 0 0')
+        etape(lambda: tel.evaluate('showBackup()'), 'bottega - 1 1 1'); etape(recule, 'bottega - 0 0 0')
+        etape(touche('#tabs [data-t=quiz]'), 'quiz - 0 0 0'); etape(touche('.aff[data-x=q]'), 'quiz q 1 1 0'); etape(lambda: tel.reload(), 'quiz - 0 0 0')
+        etape(recule, 'sorti')   # depuis un onglet, le bouton quitte l’appli, comme partout ailleurs
+        tel.close()
         # ---- Série des cartes, grains et bottega ----
         bar = lambda: page.evaluate('JSON.parse(JSON.stringify(S.bar))')
         page.evaluate("S.bar=normState({}).bar;save();habille();selectTab('quiz');QS='v';W.dir='it';W.cat=null;W.dc='';W.deck=['il gatto','la casa','il pane','la porta','il treno','la notte','il cane'].map(wordByKey);W.i=0;words()")

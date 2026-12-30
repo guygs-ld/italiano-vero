@@ -53,6 +53,32 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>selectTab(b.d
 // Mode jeu (mot du jour) : la barre d’onglets est masquée pour laisser la place au clavier.
 const jeu=on=>{exo(null);document.body.classList.toggle('jeu',!!on)};
 
+// ---------- Bouton retour du téléphone ----------
+// Il fait la même chose que la flèche en haut à gauche, au lieu de fermer l’appli. Chaque écran annonce sa profondeur :
+//   palier(0) onglet · palier(1) menu, cartes, fiche d’un temps, mot du jour… · palier(2) exercice ouvert depuis un menu
+// L’historique du navigateur suit cette profondeur. Les étapes s’ajoutent pendant le toucher : Chrome saute celles ajoutées sans geste.
+let ecran=0,enRoute=0;
+const etape=()=>(history.state&&history.state.n)||0;
+function palier(n){ecran=n;if(!palier.prevu){palier.prevu=true;queueMicrotask(()=>{palier.prevu=false;accorde()})}}
+function accorde(){
+ if(enRoute)return;
+ try{
+  const p=etape();
+  for(let i=p+1;i<=ecran;i++)history.pushState({n:i},'');
+  if(ecran<p){enRoute=setTimeout(()=>{enRoute=0},800);history.go(ecran-p)}   // flèche à l’écran ou onglet : on retire les étapes en trop
+ }catch(e){}
+}
+function retour(){
+ const d=document.querySelector('dialog[open]'),b=V.querySelector('.xb,#wb,#bb');
+ if(d){d.close();palier(ecran-1)}else if(b)b.click();else palier(0);
+}
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('popstate',()=>{
+ if(enRoute){clearTimeout(enRoute);enRoute=0;accorde();return}
+ for(let i=0;i<3&&ecran>etape();i++)retour();
+ accorde();
+});
+
 // ---------- Retour haptique ----------
 // Android : vibration. iPhone (iOS 18 ou plus) : le clic sur un interrupteur natif caché fait vibrer.
 const HAP=(()=>{try{const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.id='hapsw';i.tabIndex=-1;i.setAttribute('aria-hidden','true');

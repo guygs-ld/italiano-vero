@@ -84,7 +84,7 @@ function wotdHints(st,ks){
 }
 
 function motDuJour(){
- jeu(true);
+ jeu(true);palier(1);
  const st=wotdState(),ans=st.w,done=wotdDone(st),rev=WREV;WREV=-1;
  const tap=WTAP;WTAP='';
  const pop=WPOP;WPOP=-1;

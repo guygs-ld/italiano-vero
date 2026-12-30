@@ -68,6 +68,8 @@ d radio en noyer (bleu nuit), r correspondance (vieux rose), m mot du jour (ardo
 - Cartes sur téléphone : tout tient dans la fenêtre, **aucun défilement** (voulu par Guy). `#view` est fixe, la carte (`--fc`) s’adapte à la hauteur,
   la table prend le reste ; clavier ouvert, `cale()` (`js/exercice.js`) réduit l’écran à la hauteur visible. Une seule ligne en haut (retour, catégorie, sens).
 - Questions : la place occupe tout l’espace libre sous les réponses (`placeCale()`), jamais derrière elles ; le résultat se pose par-dessus.
+- Bouton retour du téléphone (voulu par Guy, 30/12) : il fait comme la flèche en haut à gauche, il ne ferme pas l’appli. Tout nouvel écran avec une flèche annonce sa
+  profondeur par `palier(n)` (`js/app.js` ; `exoPage` le fait seul) et sa flèche s’appelle `.xb`, `#wb` ou `#bb` (voir `retour()`). Ne pas ajouter d’étape hors d’un toucher : Chrome la saute.
 - Dictée : la phrase ne se lit jamais toute seule (voulu par Guy), seulement au toucher de la radio.
 - Le clavier du téléphone ne s’ouvre jamais tout seul (voulu par Guy) : pour placer le curseur dans un champ, passer par `curseur(e)`, pas `e.focus()`.
   Au toucher du décor, un champ encore actif perd le curseur si le clavier est refermé (`clavier()`), sinon Android le rouvre.

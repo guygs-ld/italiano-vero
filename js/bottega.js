@@ -107,8 +107,8 @@ function fiche(x){
  const d=document.createElement('dialog'),mien=aMoi(x.c),la=enPlace(x.r)===x.c,manque=x.prix-S.bar.g;d.className='fiche';d.setAttribute('aria-label',x.fr);
  d.innerHTML=`${vignette(x,true)}<div class="fi"><strong lang="it">${x.it}</strong><p>${x.fr}</p>${x.plus?`<p class="def">${x.plus}</p>`:''}${mien?'':`<p class="def">${manque>0?`Il te manque ${grains(manque)}.`:`Tu as ${grains(S.bar.g)}, il t’en restera ${-manque}.`}</p>`}
   <button class="go big" id="fa"${la||(!mien&&manque>0)?' disabled':''}>${la?'En place':mien?'Mettre en place':`Acheter pour ${grains(x.prix)}`}</button><button class="ghost" id="fx">Fermer</button></div>`;
- document.body.appendChild(d);d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d)d.close()};
+ document.body.appendChild(d);d.onclose=()=>{d.remove();palier(0)};d.onclick=e=>{if(e.target===d)d.close()};
  d.querySelector('#fx').onclick=()=>d.close();
  d.querySelector('#fa').onclick=()=>{if(!aMoi(x.c)){if(S.bar.g<x.prix)return;S.bar.g-=x.prix;S.bar.a.push(x.c);haptic([14,60,14])}else haptic(12);d.close();installe(x)};
- d.showModal();
+ d.showModal();palier(1);
 }
